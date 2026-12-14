@@ -1,0 +1,321 @@
+origin,altitude,species,process,aroma,acidity,score
+Ethiopia,2075,Arabica,Washed / Wet,8.67,8.75,90.58
+Ethiopia,2075,Arabica,Washed / Wet,8.25,8.5,88.83
+Ethiopia,1635,Arabica,,8.67,8.42,88.42
+United States (Hawaii),609.6,Arabica,,8.33,8.25,87.92
+Ethiopia,,Arabica,,8.17,8.33,87.33
+Costa Rica,1300,Arabica,Washed / Wet,8.08,8.17,87.17
+Brazil,1250,Arabica,Natural / Dry,8.5,8,86.92
+Taiwan,1200,Arabica,Pulped natural / honey,8,8.25,86.58
+Ethiopia,1775,Arabica,Natural / Dry,8,8,86.25
+Ethiopia,,Arabica,,7.92,8.08,86.25
+Brazil,12,Arabica,,8.42,7.75,86.17
+Uganda,,Arabica,Semi-washed / Semi-pulped,8.08,7.92,86
+Ethiopia,1750,Arabica,,7.75,8.25,86
+Panama,1600,Arabica,Washed / Wet,8,8.08,85.83
+Ethiopia,,Arabica,Natural / Dry,7.83,8.17,85.75
+El Salvador,1350,Arabica,Semi-washed / Semi-pulped,7.83,7.75,85.58
+Ethiopia,1900,Arabica,Natural / Dry,7.83,7.92,85.5
+Uganda,1950,Arabica,Washed / Wet,8.08,7.67,85.42
+China,1700,Arabica,Natural / Dry,8,7.83,85.33
+Kenya,1200,Arabica,Washed / Wet,8,8.08,85.33
+Colombia,1550,Arabica,Washed / Wet,8.17,8,85.25
+Ethiopia,,Arabica,Natural / Dry,7.75,8,85.08
+Colombia,2136,Arabica,Natural / Dry,7.83,7.75,85.08
+Uganda,1800,Arabica,Washed / Wet,8.17,7.75,85
+Kenya,1580,Arabica,Washed / Wet,7.75,8.08,85
+Guatemala,1325.88,Arabica,,7.83,8,85
+Tanzania， United Republic Of,1620,Arabica,Washed / Wet,8,7.92,84.92
+Brazil,1000,Arabica,Natural / Dry,8,8,84.92
+United States (Hawaii),,Arabica,Natural / Dry,7.67,7.75,84.83
+Honduras,1450,Arabica,Washed / Wet,7.83,7.67,84.75
+Indonesia,1200,Arabica,Washed / Wet,7.92,7.75,84.67
+Costa Rica,1750,Arabica,Washed / Wet,8.17,7.17,84.67
+Costa Rica,,Arabica,Washed / Wet,8.08,7.83,84.67
+Guatemala,1310.64,Arabica,Washed / Wet,8,7.83,84.67
+Ethiopia,1750,Arabica,,7.42,8,84.67
+Kenya,1800,Arabica,Washed / Wet,7.83,7.75,84.58
+Colombia,1750,Arabica,Washed / Wet,7.75,7.75,84.58
+Colombia,1800,Arabica,Washed / Wet,7.42,7.75,84.58
+Uganda,1750,Arabica,Washed / Wet,7.92,7.75,84.5
+Guatemala,1310.64,Arabica,Washed / Wet,8.17,7.83,84.5
+Guatemala,,Arabica,Washed / Wet,7.67,8,84.5
+Indonesia,1400,Arabica,Other,7.67,7.58,84.42
+United States (Hawaii),,Arabica,Natural / Dry,7.92,7.83,84.42
+Honduras,1500,Arabica,,7.92,7.67,84.33
+Colombia,1800,Arabica,Washed / Wet,7.75,7.83,84.33
+Ethiopia,1493.52,Arabica,,7.75,7.75,84.33
+Colombia,2560,Arabica,Natural / Dry,7.83,7.58,84.25
+Colombia,1775,Arabica,Washed / Wet,7.67,7.75,84.25
+Tanzania， United Republic Of,1620,Arabica,Washed / Wet,7.83,7.83,84.25
+Mexico,1450,Arabica,Semi-washed / Semi-pulped,7.83,7.83,84.25
+Guatemala,1700,Arabica,Washed / Wet,7.75,7.83,84.17
+Guatemala,1565,Arabica,Washed / Wet,7.75,7.92,84.17
+Brazil,1150,Arabica,Natural / Dry,7.67,7.67,84.17
+Colombia,1530,Arabica,Washed / Wet,7.67,7.42,84.17
+Guatemala,1310.64,Arabica,Washed / Wet,7.92,7.67,84.17
+Indonesia,,Arabica,Natural / Dry,7.81,7.75,84.13
+Colombia,1775,Arabica,Washed / Wet,7.92,7.75,84.08
+Ethiopia,1800,Arabica,Natural / Dry,7.92,8,84.08
+Guatemala,1706.88,Arabica,Washed / Wet,7.67,7.92,84
+Colombia,1480,Arabica,Washed / Wet,7.67,7.67,84
+Colombia,1700,Arabica,Washed / Wet,7.67,7.75,84
+Uganda,1700,Arabica,Washed / Wet,7.92,7.67,84
+Thailand,1350,Arabica,Natural / Dry,7.67,7.67,83.92
+Colombia,,Arabica,,7.75,7.83,83.92
+Colombia,1775,Arabica,Washed / Wet,7.75,7.83,83.92
+Mexico,1400,Arabica,Washed / Wet,7.75,7.92,83.92
+Guatemala,1500,Arabica,Washed / Wet,7.75,7.75,83.83
+Ethiopia,1676.5,Arabica,Natural / Dry,7.75,7.67,83.83
+Brazil,1260,Arabica,Natural / Dry,7.92,7.67,83.83
+Mexico,1218,Arabica,Natural / Dry,7.67,7.42,83.83
+Ethiopia,,Arabica,,7.58,8,83.83
+Taiwan,750,Arabica,Natural / Dry,7.67,7.58,83.75
+Uganda,1400,Arabica,Natural / Dry,8,7.75,83.75
+Colombia,1750,Arabica,Washed / Wet,7.58,7.67,83.75
+Guatemala,1300,Arabica,Washed / Wet,7.67,7.67,83.75
+Kenya,1700,Arabica,Washed / Wet,8.08,7.58,83.67
+Taiwan,1200,Arabica,Natural / Dry,7.5,7.92,83.67
+Guatemala,1356.6648,Arabica,Washed / Wet,8,8,83.67
+Guatemala,1310.64,Arabica,Washed / Wet,7.83,7.67,83.67
+Mexico,1100,Arabica,Washed / Wet,7.67,7.33,83.67
+Guatemala,1128.3696,Arabica,Washed / Wet,7.75,7.83,83.58
+Mexico,1200,Arabica,Washed / Wet,7.75,7.58,83.58
+Colombia,1550,Arabica,Washed / Wet,7.67,7.58,83.58
+Mexico,1000,Arabica,Washed / Wet,7.83,7.58,83.58
+Taiwan,,Arabica,,7.58,7.17,83.5
+Tanzania， United Republic Of,1400,Arabica,Washed / Wet,7.75,7.67,83.5
+Colombia,1850,Arabica,Washed / Wet,8,7.58,83.5
+Colombia,1750,Arabica,Washed / Wet,7.58,7.67,83.5
+Mexico,1400,Arabica,Washed / Wet,7.75,7.75,83.5
+United States (Hawaii),,Arabica,,7.5,7.92,83.5
+Colombia,442,Arabica,Washed / Wet,7.67,7.67,83.42
+El Salvador,1330,Arabica,Washed / Wet,7.58,7.58,83.42
+Colombia,1813,Arabica,Washed / Wet,7.58,7.75,83.42
+United States (Hawaii),,Arabica,Natural / Dry,7.42,7.58,83.42
+Thailand,,Arabica,,7.58,7.92,83.42
+Colombia,,Arabica,Washed / Wet,7.83,7.58,83.33
+Mexico,1100,Arabica,Washed / Wet,7.67,7.67,83.33
+Peru,,Arabica,Washed / Wet,7.83,7.83,83.33
+United States (Hawaii),,Arabica,Natural / Dry,7.92,7.83,83.33
+United States (Hawaii),,Arabica,,7.58,7.5,83.33
+Guatemala,2100,Arabica,Washed / Wet,7.5,7.83,83.25
+Taiwan,1000,Arabica,Washed / Wet,7.67,7.5,83.25
+Colombia,1750,Arabica,Washed / Wet,7.83,7.33,83.25
+Mexico,1000,Arabica,Washed / Wet,7.75,7.92,83.25
+Colombia,1775,Arabica,Washed / Wet,7.67,7.5,83.25
+Brazil,890,Arabica,Natural / Dry,7.67,7.58,83.17
+Guatemala,1500,Arabica,Washed / Wet,7.67,7.75,83.17
+El Salvador,1350,Arabica,Washed / Wet,7.5,7.67,83.17
+Thailand,800,Arabica,Washed / Wet,7.67,7.75,83.17
+Colombia,,Arabica,Washed / Wet,7.58,7.58,83.17
+United States (Hawaii),,Arabica,Natural / Dry,7.5,7.42,83.17
+Mexico,1089,Arabica,Washed / Wet,7.58,7.67,83.17
+Mexico,1380,Arabica,Washed / Wet,7.5,7.58,83.17
+Brazil,1000,Arabica,Semi-washed / Semi-pulped,7.75,7.5,83.17
+Colombia,1799,Arabica,Washed / Wet,7.58,7.67,83.08
+Taiwan,750,Arabica,Natural / Dry,7.83,7.83,83.08
+Taiwan,1300,Arabica,Other,7.75,7.5,83.08
+United States (Hawaii),,Arabica,Washed / Wet,7.33,7.92,83.08
+Guatemala,,Arabica,,7.92,7.25,83.08
+Uganda,1473,Arabica,Washed / Wet,7.67,7.42,83
+Guatemala,1550,Arabica,Washed / Wet,7.67,7.92,83
+Uganda,1800,Arabica,Washed / Wet,7.83,7.5,83
+Brazil,1250,Arabica,Semi-washed / Semi-pulped,7.75,7.67,83
+Colombia,1000,Arabica,Natural / Dry,7.58,7.67,83
+Mexico,1200,Arabica,Washed / Wet,7.5,7.5,83
+Guatemala,1371.6,Arabica,Washed / Wet,7.5,7.67,83
+United States (Hawaii),,Arabica,,7.83,7.83,83
+Brazil,890,Arabica,Natural / Dry,7.67,7.58,82.92
+Ethiopia,2000,Arabica,Washed / Wet,7.58,7.5,82.92
+Mexico,1059,Arabica,Natural / Dry,7.83,7.58,82.92
+Uganda,1400,Arabica,Washed / Wet,7.75,7.5,82.92
+Colombia,1900,Arabica,Washed / Wet,7.58,7.33,82.92
+Vietnam,1040,Arabica,Natural / Dry,7.67,7.58,82.92
+Thailand,,Arabica,,7.42,7.17,82.92
+El Salvador,1250,Arabica,Washed / Wet,7.33,7.83,82.83
+Brazil,900,Arabica,Natural / Dry,7.58,7.67,82.83
+Colombia,1800,Arabica,Natural / Dry,7.5,7.5,82.83
+Guatemala,1310.64,Arabica,Washed / Wet,7.67,7.5,82.83
+Guatemala,1800,Arabica,Washed / Wet,7.58,7.58,82.75
+Indonesia,1500,Arabica,Other,7.5,7.58,82.75
+Costa Rica,1850,Arabica,Washed / Wet,7.58,7.67,82.75
+China,1500,Arabica,Washed / Wet,7.5,7.67,82.75
+United States (Hawaii),,Arabica,Natural / Dry,7.67,7.83,82.75
+Mexico,1200,Arabica,Washed / Wet,7.58,7.75,82.75
+United States (Hawaii),,Arabica,Washed / Wet,7.25,7.83,82.75
+Brazil,934,Arabica,Natural / Dry,7.5,7.67,82.67
+Colombia,,Arabica,Washed / Wet,7.75,7.58,82.67
+Taiwan,1200,Arabica,Washed / Wet,8,7.42,82.67
+Thailand,1500,Arabica,Washed / Wet,7.42,7.67,82.67
+Thailand,,Arabica,Washed / Wet,7.83,7.33,82.67
+United States (Hawaii),,Arabica,,7.83,7.67,82.67
+Guatemala,1219.2,Arabica,Washed / Wet,7.5,7.75,82.58
+Indonesia,1250,Arabica,Semi-washed / Semi-pulped,7.83,7.33,82.58
+Uganda,1650,Arabica,Natural / Dry,7.83,7.58,82.58
+Colombia,1750,Arabica,Washed / Wet,7.75,7.42,82.58
+Mexico,1150,Arabica,Washed / Wet,7.67,7.75,82.58
+Indonesia,1250,Arabica,Washed / Wet,7.83,7.5,82.5
+Tanzania， United Republic Of,1600,Arabica,Washed / Wet,7.67,7.58,82.5
+Guatemala,1310.64,Arabica,Washed / Wet,7.83,7.67,82.5
+Mexico,1100,Arabica,Washed / Wet,7.67,7.67,82.5
+Colombia,1775,Arabica,Washed / Wet,7.67,7.5,82.5
+Guatemala,1700,Arabica,Washed / Wet,7.58,7.75,82.42
+Colombia,1600,Arabica,Washed / Wet,5.08,7.75,82.42
+Guatemala,1400,Arabica,Washed / Wet,7.5,7.67,82.42
+Brazil,1260,Arabica,Natural / Dry,7.25,7.5,82.42
+Mexico,1560,Arabica,Washed / Wet,7.5,7.67,82.42
+Mexico,1300,Arabica,Washed / Wet,7.5,7.5,82.42
+Mexico,1450,Arabica,Washed / Wet,7.83,7.67,82.42
+Honduras,1396,Arabica,Washed / Wet,7.5,7.5,82.33
+Costa Rica,1850,Arabica,Washed / Wet,7.75,7.25,82.33
+Brazil,,Arabica,Natural / Dry,7.42,7.42,82.33
+Guatemala,1524,Arabica,Washed / Wet,7.58,7.58,82.33
+Taiwan,600,Arabica,Washed / Wet,7.5,7.5,82.33
+Guatemala,1752.6,Arabica,Washed / Wet,7.67,7.67,82.33
+Brazil,1100,Arabica,Natural / Dry,7.58,7.5,82.33
+Brazil,1100,Arabica,Washed / Wet,7.58,7.42,82.25
+El Salvador,1500,Arabica,Washed / Wet,7.58,7.67,82.25
+Taiwan,650,Arabica,Washed / Wet,7.5,7.5,82.25
+Mexico,1170,Arabica,Washed / Wet,7.5,7.67,82.25
+Mexico,900,Arabica,Washed / Wet,7.42,7.58,82.25
+Colombia,,Arabica,,7.17,7.25,82.25
+Tanzania， United Republic Of,1650,Arabica,Washed / Wet,7.58,7.33,82.17
+Honduras,1350,Arabica,Washed / Wet,7.67,7.42,82.17
+Mexico,1400,Arabica,Washed / Wet,7.5,7.42,82.17
+Mexico,1144,Arabica,Washed / Wet,7.5,7.5,82.17
+Colombia,1800,Arabica,,7.58,7.17,82.17
+Brazil,1,Arabica,Natural / Dry,7.25,7.58,82.08
+Colombia,,Arabica,Washed / Wet,7.5,7.42,82.08
+Mexico,1250,Arabica,Washed / Wet,7.67,7.58,82.08
+Colombia,1600,Arabica,,7.67,7.33,82.08
+Tanzania， United Republic Of,1650,Arabica,Washed / Wet,7.67,7.42,82
+Taiwan,600,Arabica,Washed / Wet,7.33,7.42,82
+Colombia,1900,Arabica,Washed / Wet,7.33,7.5,82
+Brazil,1050,Arabica,Semi-washed / Semi-pulped,7.42,7.5,82
+Colombia,1775,Arabica,,7.33,7.42,82
+Brazil,1020,Arabica,Natural / Dry,7.42,7.5,81.92
+Nicaragua,,Arabica,Washed / Wet,7.58,7.17,81.92
+Mexico,1300,Arabica,Washed / Wet,7.58,7.58,81.92
+Mexico,1000,Arabica,Washed / Wet,7.67,7.83,81.92
+Brazil,973,Arabica,Natural / Dry,7.42,7.5,81.83
+Brazil,1,Arabica,Natural / Dry,7.58,6.92,81.83
+Costa Rica,1300,Arabica,Washed / Wet,7.67,7.25,81.83
+Brazil,1100,Arabica,Natural / Dry,7.33,7.17,81.83
+United States (Hawaii),,Arabica,Natural / Dry,7.83,8,81.83
+Brazil,925,Arabica,,7.33,7.5,81.83
+Vietnam,1040,Arabica,Washed / Wet,7,7.5,81.75
+Mexico,1250,Arabica,Washed / Wet,7.42,7.67,81.75
+Colombia,1750,Arabica,Washed / Wet,7.33,7.33,81.75
+Guatemala,1219.2,Arabica,Washed / Wet,7.42,7.67,81.67
+Brazil,1,Arabica,Natural / Dry,7.25,7.42,81.67
+Indonesia,,Arabica,Semi-washed / Semi-pulped,7.17,7.42,81.67
+Taiwan,150,Arabica,Semi-washed / Semi-pulped,7.5,7.25,81.67
+Mexico,1650,Arabica,Washed / Wet,7.25,7.67,81.67
+Mexico,940,Arabica,Semi-washed / Semi-pulped,7.75,7.17,81.67
+Costa Rica,13,Arabica,Washed / Wet,7.58,7.17,81.58
+Brazil,1260,Arabica,Washed / Wet,7.42,7.33,81.58
+Mexico,1650,Arabica,Natural / Dry,7.67,7.58,81.58
+Guatemala,1219.2,Arabica,Washed / Wet,7.67,7.42,81.5
+Taiwan,180,Arabica,Natural / Dry,7.5,7.08,81.5
+Taiwan,900,Arabica,Washed / Wet,7.42,7.33,81.5
+Mexico,1150,Arabica,Washed / Wet,7.33,7.42,81.5
+Mexico,1250,Arabica,Washed / Wet,7.42,7.17,81.5
+Guatemala,,Arabica,Washed / Wet,7.33,7.42,81.5
+Guatemala,1371.6,Arabica,Washed / Wet,7.42,7.58,81.42
+Brazil,1100,Arabica,Natural / Dry,7.25,7.17,81.42
+Guatemala,1310.64,Arabica,Washed / Wet,7.42,7.42,81.42
+Colombia,1880,Arabica,,7.75,7,81.42
+Mexico,1130,Arabica,,7.67,7.42,81.33
+Philippines,1400,Arabica,Washed / Wet,7.08,7.33,81.33
+Brazil,1100,Arabica,Natural / Dry,7.5,7.5,81.33
+Honduras,1400,Arabica,Washed / Wet,7.42,7.5,81.25
+Guatemala,1524,Arabica,Washed / Wet,7.5,7.58,81.25
+Mexico,1200,Arabica,Washed / Wet,7.75,7.25,81.17
+Philippines,1200,Arabica,Natural / Dry,7.25,7.08,81.17
+Brazil,,Arabica,Natural / Dry,7.42,7.42,81.17
+Ethiopia,,Arabica,Natural / Dry,7.42,7.33,81.08
+Tanzania， United Republic Of,1456,Arabica,Washed / Wet,7.42,7.25,81.08
+Mexico,1300,Arabica,Washed / Wet,7.33,7.42,81.08
+Brazil,,Arabica,Pulped natural / honey,7.25,7.5,81
+Colombia,1600,Arabica,Washed / Wet,7.67,5.25,81
+Tanzania， United Republic Of,1525,Arabica,Washed / Wet,7.33,7.42,81
+Mexico,950,Arabica,Washed / Wet,7.08,7.33,81
+Kenya,1600,Arabica,Washed / Wet,7.17,7.5,80.92
+Tanzania， United Republic Of,1700,Arabica,Washed / Wet,7.33,7.25,80.92
+Nicaragua,1050,Arabica,Washed / Wet,7.33,7,80.92
+Mexico,1186,Arabica,Washed / Wet,7.58,7.5,80.92
+Mexico,1210,Arabica,Semi-washed / Semi-pulped,7.17,7.42,80.83
+Colombia,1800,Arabica,,7.33,6.83,80.83
+Nicaragua,110000,Arabica,Washed / Wet,7.25,7.25,80.75
+Honduras,1450,Arabica,Natural / Dry,7.25,7.5,80.75
+Taiwan,,Arabica,Other,7.33,7.08,80.67
+Malawi,995,Arabica,Washed / Wet,7.5,7.17,80.67
+Guatemala,,Arabica,Washed / Wet,7,7.33,80.67
+Nicaragua,,Arabica,,7.08,7.25,80.58
+Guatemala,1383.792,Arabica,Natural / Dry,7.17,7.5,80.58
+Honduras,1650,Arabica,Washed / Wet,7.58,7.17,80.5
+Guatemala,1219.2,Arabica,Washed / Wet,7.5,7.5,80.5
+Mexico,1450,Arabica,Washed / Wet,7.25,7.33,80.5
+China,1700,Arabica,Washed / Wet,7.25,7.17,80.42
+Burundi,1700,Arabica,,7.08,7.33,80.33
+Mexico,940,Arabica,Semi-washed / Semi-pulped,7.25,7.33,80.33
+Honduras,1400,Arabica,Natural / Dry,7.25,7,80.25
+Nicaragua,900,Arabica,Washed / Wet,7.08,7.25,80.25
+Guatemala,1400,Arabica,Washed / Wet,7,7.33,80.25
+Honduras,1400,Arabica,Washed / Wet,7.25,7.17,80.17
+Guatemala,1310.64,Arabica,Washed / Wet,7.33,7.33,80.17
+Nicaragua,,Arabica,Natural / Dry,7.25,7.25,80.08
+Mexico,1300,Arabica,Washed / Wet,7.33,7.08,80.08
+Mexico,1400,Arabica,Washed / Wet,7.58,7.5,80
+Mexico,1100,Arabica,Washed / Wet,7.08,7.33,80
+Mexico,1300,Arabica,Washed / Wet,7.33,7.33,79.92
+Mexico,1250,Arabica,Washed / Wet,7.17,7.58,79.92
+Nicaragua,1250,Arabica,Washed / Wet,6.83,6.92,79.83
+Taiwan,1000,Arabica,Natural / Dry,7.75,7.33,79.75
+Costa Rica,1100,Arabica,Washed / Wet,7.58,7.75,79.75
+Mexico,1450,Arabica,Washed / Wet,7.25,7.08,79.75
+El Salvador,1250,Arabica,Washed / Wet,7.25,6.83,79.67
+Mexico,975,Arabica,Washed / Wet,7.33,6.75,79.67
+Mexico,1550,Arabica,Washed / Wet,7.25,7.33,79.58
+Taiwan,700,Arabica,Natural / Dry,6.92,7,79.5
+Guatemala,1219.2,Arabica,Washed / Wet,7.08,7.58,79.42
+Mexico,950,Arabica,Washed / Wet,7,7.33,79.33
+Mexico,1000,Arabica,Washed / Wet,7,7.17,79.25
+Guatemala,1550,Arabica,Washed / Wet,7.25,7.25,79.17
+Mexico,1200,Arabica,,6.75,7.25,79.17
+Mexico,1100,Arabica,Washed / Wet,7.25,7.33,79.08
+Peru,1400,Arabica,Washed / Wet,7.67,7.25,79
+Mexico,1300,Arabica,Washed / Wet,7.33,7.08,78.92
+Guatemala,1310.64,Arabica,Washed / Wet,7.33,7.25,78.75
+China,1850,Arabica,Washed / Wet,7,7.17,78.67
+Guatemala,1219.2,Arabica,Washed / Wet,7.33,7.58,78.58
+Mexico,1600,Arabica,Washed / Wet,7.25,6.92,78.5
+Mexico,1500,Arabica,Washed / Wet,7.58,7.17,78.42
+Mexico,1300,Arabica,Natural / Dry,7.25,7.5,78.33
+Indonesia,1300,Arabica,Washed / Wet,6.92,6.92,78.17
+United States (Hawaii),,Arabica,Natural / Dry,7.58,7.42,78
+Colombia,,Arabica,,7.42,7.17,78
+Nicaragua,1000,Arabica,,7.42,7.17,77.83
+United States (Hawaii),,Arabica,Natural / Dry,7.58,7.67,77.58
+Guatemala,1219.2,Arabica,Washed / Wet,7.33,7.17,77.33
+Mexico,1200,Arabica,Washed / Wet,7.08,7.25,77.17
+Mexico,1100,Arabica,Washed / Wet,7.17,7,76.42
+United States (Hawaii),,Arabica,Natural / Dry,7.5,7.58,76.17
+Honduras,1350,Arabica,Natural / Dry,6.83,6.83,76
+Guatemala,,Arabica,Washed / Wet,6.67,7,75.58
+Mexico,1280,Arabica,Washed / Wet,7.17,7.17,75.17
+Guatemala,,Arabica,Washed / Wet,6.75,7,74.75
+Mexico,1140,Arabica,Washed / Wet,7,6.83,74.33
+Brazil,,Arabica,,7.25,7,73.5
+United States (Hawaii),,Arabica,Natural / Dry,6.92,7.5,72.58
+Mexico,1800,Arabica,Washed / Wet,6.5,7.17,71
+Honduras,1450,Arabica,Washed / Wet,7,6.67,69.17
+Guatemala,1417.32,Arabica,Washed / Wet,7.5,7.67,59.83
+India,1000,Robusta,,7.92,8,83.25
+India,750,Robusta,,7.67,7.83,82.58
+Uganda,1095,Robusta,,7.58,7.83,81.75
+Uganda,1488,Robusta,,8,7.5,81.5
+Uganda,1200,Robusta,,7.75,7.58,80.5
+Ecuador,,Robusta,,7.75,7.58,78.75
+Vietnam,,Robusta,Natural / Dry,6.75,6.83,73.75
