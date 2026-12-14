@@ -1,0 +1,30 @@
+{
+  "id": "virginis-orbit",
+  "name": "约翰·赫歇尔双星室女座 γ 跨越百年的位置角观测（1718–1832）",
+  "group": "天文行星",
+  "org": "Sir John F. W. Herschel (1833)",
+  "period": "1718–1832",
+  "fields": [
+    "epoch_year",
+    "pos_angle_deg",
+    "sep_arcsec",
+    "weight",
+    "observer"
+  ],
+  "units": [
+    "观测历元（十进制年份）",
+    "伴星相对主星位置角，度",
+    "角距离，角秒（早期缺测留空）",
+    "赫歇尔赋予的观测可靠性权重",
+    "历代天文观测者署名"
+  ],
+  "brief": "牛顿万有引力定律统治太阳系行星运动已被证实，但在遥远的恒星世界它是否同样有效？1833 年，英国天文学家约翰·赫歇尔爵士（John Herschel）搜集了从 1718 年庞德、布拉德利、老赫歇尔（威廉·赫歇尔）到斯特鲁维和自己跨越 114 年对双星“室女座 γ（东上相）”的 18 次方位观测，发明了用手工平滑曲线代替脆弱代数消元的方法拟合出椭圆轨道，并成功预言两星将在数年内急速掠过近星点——这是人类证明引力定律普适于太阳系外的里程碑。",
+  "question": "当两颗子星在 1830 年前后越靠越近时，伴星方位角旋转的角速度是否如开普勒面积定律预言的那样显著加快？",
+  "steps": "按时间顺序计算相邻历元间的年均位置角变化率（度/年），对照角距离（sep_arcsec）缩小的过程检验角速度与距离平方反比关系（开普勒第二定律），并比较按赫歇尔权重加权与等权平滑的差异。",
+  "caution": "18 世纪早期（布拉德利与庞德）仅有连线方位角估计而无测微计角距离读数；且 1836 年近星点擦肩而过发生在本表发表三年之后。",
+  "credit": "Sir John F. W. Herschel (1833) · HistData::Virginis · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Virginis.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Virginis.csv",
+  "plate": 14,
+  "plot": "pos_angle_deg"
+}

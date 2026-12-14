@@ -1,0 +1,28 @@
+{
+  "id": "classic-rock",
+  "name": "全美 25 家经典摇滚电台曲库点播频次与发行年代分布",
+  "group": "文学艺术",
+  "org": "Walt Hickey · FiveThirtyEight (2014)",
+  "period": "1955–2014",
+  "fields": [
+    "song",
+    "artist",
+    "release_year",
+    "play_count"
+  ],
+  "units": [
+    "歌曲名称",
+    "乐队或歌手名称",
+    "歌曲首次发行年份（未核实留空）",
+    "五天监测期内 25 台合计播放次数"
+  ],
+  "brief": "什么是“经典摇滚”——它是像“二十年前的音乐”那样随世代滚动更新的滑动窗口，还是被永久冻结在特定历史年代的文化琥珀？2014 年记者沃尔特·希基（Walt Hickey）抓取了全美 25 个城市主流经典摇滚调频广播电台连续五天的全部实时播放清单（近 3.77 万次播出，归并为 2,229 首独立曲目），揭示出商业广播电台极度依赖少数七十年代末经典老歌的“曲库固化”现象。该表曲名大量包含英文逗号与引号，也是标准 RFC 4180 CSV 解析的天然试金石。",
+  "question": "“经典摇滚（Classic Rock）”电台是随着时间推移不断接纳二十年前的新老歌，还是永远停留在 1970–1985 年那十五年的黄金断层里？",
+  "steps": "剔除发行年份缺失曲目，分别按“入榜曲目首数”和“按播放次数（play_count）加权的总广播时段份额”统计各年代（1960s/1970s/1980s/1990s+）的占比，并计算前 5% 头部乐队与金曲垄断了多少播放总次数（帕累托集中度）。",
+  "caution": "约四分之一冷门或重制曲目缺少自动匹配的首次发行年份（留空）；歌名与乐队名含英文逗号与双引号，按 RFC 4180 标准转义。",
+  "credit": "Walt Hickey · FiveThirtyEight (2014) · fivethirtyeight::classic_rock_song_list · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/classic_rock_song_list.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/fivethirtyeight/classic_rock_song_list.csv",
+  "plate": 23,
+  "plot": "play_count"
+}

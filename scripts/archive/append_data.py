@@ -1,5 +1,5 @@
 from blocks import *
-groups={d["group"] for d in catalog}|{"体育竞技","文学艺术","历史社会"}
+groups={"生物生态","天文行星","地球环境","海洋水文","气候气象","农业食物","人口健康","城市社会","教育文化","科技传播","能源交通","经济贸易","文学艺术","历史社会","体育竞技"}
 for path in sorted((root/'catalog/additions').glob("*.json")):
  d=js(path)
  if path.is_symlink() or path.with_suffix(".csv").is_symlink() or not re.fullmatch('[a-z0-9_-]{1,64}',path.stem) or path.stem!=d['id']:raise ValueError(path)
@@ -12,7 +12,7 @@ for path in sorted((root/'catalog/additions').glob("*.json")):
  vals=[r[idx] for r in rows if r[idx]!=""]
  if len(rows)>400:d["brief"]+=" 任务包沿记录顺序等距抽样。"
  add(**d,img=img,rows=rows,small=sample_for(rows,320) if len(rows)>400 else rows,values=vals,metric=d['units'][idx]+'，按记录顺序')
-order=['whale','cherry','shijing','saturn','titanic','butterfly','is-rrs-pasg-km','snowfall','songs','berkeley','sun','sp-urb-totl-in-zs','epica','book-titles','penguins','mars','kepler' ,'it-net-user-zs','faithful','ice','nyc_marathon','michelson','ag-yld-crel-kg','earth','treering','spaceflight','lunar','volcano','carbon','exo','sea-level','nile']
+order=['whale','cherry','shijing','barley','nightingale','challenger','berkeley','cholera-london','whickham','galton','saturn','titanic','titanic-lifeboats','enso-pacific','greenhouse-gases','guerry-france','minard-march','cavendish','mayer-moon','stars-hr','penguins','mars','kepler','wdi-demographics','wdi-energy-transition','australian-athletes','paralympic-1500','epica','sun','book-titles','butterfly','snowfall','songs','faithful','ice','nyc_marathon','michelson','treering','spaceflight','lunar','volcano','exo','sea-level','nile']
 catalog.sort(key=lambda x:order.index(x['id']) if x['id'] in order else 150)
 assert len(set(d['id'] for d in catalog))==len(catalog)
 # The CSV digest is independent of editorial updates. Derive coverage from the full file.

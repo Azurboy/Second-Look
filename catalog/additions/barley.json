@@ -1,0 +1,28 @@
+{
+  "id": "barley",
+  "name": "明尼苏达六试验站大麦品种双年产量",
+  "group": "农业食物",
+  "org": "Immer, Hayes & Powers (1934)",
+  "period": "1931–1932",
+  "fields": [
+    "site",
+    "variety",
+    "year",
+    "yield"
+  ],
+  "units": [
+    "农业试验站名称",
+    "大麦品种名称",
+    "收获年份",
+    "小区折算产量，蒲式耳/英亩"
+  ],
+  "brief": "1931 至 1932 年，农学家伊默（F. R. Immer）等人在美国明尼苏达州六个农业试验站试种十个大麦品种，旨在筛选高产稳产品种。罗纳德·费希尔等统计大师分析了这份数据长达六十年却未觉异常，直到 1993 年威廉·克利夫兰（William Cleveland）用分面点图“重新看了一眼”，才震惊地发现莫里斯站所有品种在两年的高低顺序与其他五站完全相反——这正是数据科学史上最著名的“Second Look”公案。",
+  "question": "六个试验站从 1931 到 1932 年的产量变化方向一致吗？哪一个站点的品种曲线全部反了过来？",
+  "steps": "按试验站与年份配对计算十个大麦品种的产量差（1932 减 1931），对比莫里斯（Morris）站与其他五站的方向及幅度差异，检验将莫里斯站年份对调后的残差变化。",
+  "caution": "莫里斯站两年记录反向究竟源于档案录入颠倒还是局部极端反常气候，学界曾有专门考证，不宜不加检验地直接删改。",
+  "credit": "Immer, Hayes & Powers (1934) · lattice::barley · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/lattice/barley.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/lattice/barley.csv",
+  "plate": 15,
+  "plot": "yield"
+}

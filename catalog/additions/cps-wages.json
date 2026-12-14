@@ -1,0 +1,42 @@
+{
+  "id": "cps-wages",
+  "name": "1985 年美国当前人口调查（CPS）534 名雇员教育、工龄、工会与小时工资",
+  "group": "经济贸易",
+  "org": "US Census Bureau · Berndt (1991)",
+  "period": "1985",
+  "fields": [
+    "hourly_wage_usd",
+    "edu_years",
+    "experience_years",
+    "age",
+    "gender",
+    "ethnicity",
+    "south",
+    "occupation",
+    "sector",
+    "union_member",
+    "married"
+  ],
+  "units": [
+    "小时工资，1985 年美元",
+    "受教育年限，年",
+    "潜在工作经验年数（年龄 - 教育 - 6）",
+    "年龄，岁",
+    "性别（male / female）",
+    "族裔分组（cauc / hisp / other）",
+    "是否美国南部地区（south / other）",
+    "六类职业分组",
+    "行业部门（manufacturing / construction / other）",
+    "是否参加工会（yes / no）",
+    "是否已婚（yes / no）"
+  ],
+  "brief": "劳动经济学家雅各布·明瑟（Jacob Mincer）提出人力资本工资方程后，“多读一年书、多工作一年、加入工会究竟能带来多少工资回报”成为实证经济学的基石课题。麻省理工学院计量经济学家恩斯特·伯恩特（Ernst Berndt, 1991）从 1985 年 5 月美国人口普查局“当前人口调查（CPS）”微观样本中随机抽取了这 534 名在职劳动者，成为检验教育回报率、工龄倒 U 型曲线、工会溢价与性别薪酬差异的标准微观样本。",
+  "question": "在受教育年限、工作经验与职业类别相同的条件下，工会成员溢价与性别工资差距在对数工资模型（明瑟方程）下各有多大？",
+  "steps": "对比原始美元时薪与取自然对数 log(wage) 后的偏度变化（并检查是否存在极高时薪离群点如 44.5 美元/小时），拟合经典明瑟工资方程（教育 + 经验 + 经验平方），检验加入职业、行业与工会身份前后性别系数与工会溢价的敏感性。",
+  "caution": "工作经验（experience）由 age - education - 6 推算，对因生育照护中断过职业生涯的女性群体可能高估实际在岗工龄。",
+  "credit": "US Census Bureau · Berndt (1991) · AER::CPS1985 · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1985.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CPS1985.csv",
+  "plate": 26,
+  "plot": "hourly_wage_usd"
+}

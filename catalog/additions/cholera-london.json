@@ -1,0 +1,40 @@
+{
+  "id": "cholera-london",
+  "name": "法尔 1849 年伦敦 38 区霍乱死亡率、海拔与供水公司档案",
+  "group": "人口健康",
+  "org": "William Farr (1852)",
+  "period": "1849",
+  "fields": [
+    "district",
+    "region",
+    "water_supply",
+    "population",
+    "elevation_ft",
+    "cholera_deaths",
+    "cholera_rate_10k",
+    "all_cause_rate",
+    "pop_density",
+    "poor_rate"
+  ],
+  "units": [
+    "伦敦登记分区",
+    "泰晤士河岸/方位大区",
+    "主要供水来源分组",
+    "分区人口数",
+    "高于泰晤士高潮位海拔，英尺",
+    "1849 年霍乱死亡人数",
+    "每万人霍乱死亡数",
+    "平常年份每万人全死因死亡率",
+    "每英亩人口密度",
+    "济贫税估值贫困指标"
+  ],
+  "brief": "在细菌学说确立前，英国总登记局首席统计师威廉·法尔（William Farr）深信霍乱由低洼河谷沉积的“瘴气（miasma）”引起。1852 年他耗费巨力编纂了 1849 年伦敦 38 个分区的霍乱死亡率、海拔高度、人口密度、房产税负与供水公司台账，试图证明著名的“海拔反比定律”。极具戏剧性的是，正是他严谨保留在同一张表里的“供水公司”字段，随后帮助约翰·斯诺（John Snow）推翻了瘴气说，证实被粪便污染的饮用水才是真凶。",
+  "question": "固定同一供水来源后，威廉·法尔坚信的“低海拔瘴气致死定律”还能解释多少霍乱死亡率差异？",
+  "steps": "先复现法尔的海拔与霍乱死亡率强负相关曲线，再引入供水来源（取泰晤士下游污水的南岸供水 vs 上游清洁水）与贫困率做分层和偏相关检验，观察海拔效应缩减了多少。",
+  "caution": "分区层面存在生态学谬误风险；低洼河岸区往往恰好由抽取泰晤士河污染河段的水厂供水，海拔与水源高度共线。",
+  "credit": "William Farr (1852) · HistData::Cholera · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Cholera.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Cholera.csv",
+  "plate": 7,
+  "plot": "cholera_rate_10k"
+}

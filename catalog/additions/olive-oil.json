@@ -1,0 +1,40 @@
+{
+  "id": "olive-oil",
+  "name": "意大利九大产区橄榄油八种脂肪酸化学图谱",
+  "group": "农业食物",
+  "org": "Forina et al. (1983)",
+  "period": "1983 文献",
+  "fields": [
+    "region",
+    "area",
+    "palmitic",
+    "palmitoleic",
+    "stearic",
+    "oleic",
+    "linoleic",
+    "linolenic",
+    "arachidic",
+    "eicosenoic"
+  ],
+  "units": [
+    "三大地理大区",
+    "九个具体产区",
+    "棕榈酸占比，百分比",
+    "棕榈油酸占比，百分比",
+    "硬脂酸占比，百分比",
+    "油酸占比，百分比",
+    "亚油酸占比，百分比",
+    "亚麻酸占比，百分比",
+    "花生酸占比，百分比",
+    "二十碳烯酸占比，百分比"
+  ],
+  "brief": "高价特级初榨橄榄油长期面临以次充好与跨产区冒充的欺诈难题。意大利热那亚大学食品化学家福里纳（Michele Forina）团队为此采集了意大利三大地理区、九个法定产区的正宗橄榄油，用气相色谱测定八种脂肪酸组成，开创了用化学指纹进行食品地理溯源（化学计量学）的经典范式。",
+  "question": "仅凭二十碳烯酸与亚油酸两项指标，能否把南意大利、撒丁岛和北意大利的橄榄油彻底分开？",
+  "steps": "检查二十碳烯酸在南意大利以外产区的取值分布（接近检出下限的截断现象），再用无信息泄漏的交叉验证比较双变量阈值规则与全特征分类在九个小产区上的误判率。",
+  "caution": "部分痕量脂肪酸在北意大利与撒丁岛被统一记为检出限低值（如 0.01–0.03%），并非连续正态分布。",
+  "credit": "Forina et al. (1983) · dslabs::olive · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/olive.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/dslabs/olive.csv",
+  "plate": 9,
+  "plot": "oleic"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dactyl-virgil",
+  "name": "埃奇沃思 1885 年对维吉尔史诗《埃涅阿斯纪》六音步诗行格律的统计表",
+  "group": "文学艺术",
+  "org": "Francis Ysidro Edgeworth (1885)",
+  "period": "公元前19年作品 / 1885计量",
+  "fields": [
+    "line_block",
+    "metrical_foot",
+    "dactyl_count"
+  ],
+  "units": [
+    "第 11 卷诗行区段（每段 5 行，共 75 行）",
+    "诗行内的音步位置（第 1 至第 4 音步）",
+    "该 5 行区段在该音步位置出现长短短格（扬抑抑格）的次数（0–5）"
+  ],
+  "brief": "远在罗纳德·费希尔正式创立“方差分析（ANOVA）”四十年前，英国经济学家兼统计学家弗朗西斯·埃奇沃思（Francis Ysidro Edgeworth）在 1885 年突发奇想：能否像天文学家检验望远镜误差那样，检验古罗马诗人维吉尔在史诗《埃涅阿斯纪》中的节奏变化究竟是随兴随机起伏，还是在不同音步位置与叙事段落间存在系统结构？他逐行清点了第 11 卷开篇 75 行拉丁诗前四个音步中的“长短短格（dactyl）”数量，完成了科学史上第一次双因素方差波动分解暨最早的计算文体学实验之一。",
+  "question": "维吉尔在六音步长诗的前四个音步里使用轻快“长短短格（dactyl）”的频率，在不同音步位置之间与不同诗段之间谁的差异显著超出了二项随机波动？",
+  "steps": "将 60 行还原为 15 个五诗行区段（行）× 4 个音步位置（列）的二维方差表，分别计算按音步位置（第 1 音步明显偏爱长短短格 vs 第 4 音步偏庄重长长格）与按段落推进的方差分量，复现埃奇沃思 1885 年比费希尔早四十年的双向方差分解思想。",
+  "caution": "拉丁六音步诗第 5 音步按格律几乎固定为长短短格、第 6 音步固定为双音节，故埃奇沃思仅统计可自由替换的前 4 个音步；每格上限为 5。",
+  "credit": "Francis Ysidro Edgeworth (1885) · HistData::Dactyl · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Dactyl.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Dactyl.csv",
+  "plate": 21,
+  "plot": "dactyl_count"
+}

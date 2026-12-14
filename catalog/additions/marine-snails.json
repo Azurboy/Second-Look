@@ -1,0 +1,32 @@
+{
+  "id": "marine-snails",
+  "name": "潮间带两种海螺在受控温度、湿度与暴露周数下的脱水存活实验",
+  "group": "海洋水文",
+  "org": "University of Adelaide Zoology · MASS",
+  "period": "受控生态生理实验",
+  "fields": [
+    "species",
+    "weeks",
+    "humidity_pct",
+    "temp_c",
+    "tested",
+    "deaths"
+  ],
+  "units": [
+    "海螺物种组（A / B）",
+    "离水暴露周数（1–4 周）",
+    "相对湿度，百分比",
+    "环境温度，°C",
+    "该实验组受试海螺总数",
+    "死亡海螺数"
+  ],
+  "brief": "生活在海岸潮间带岩石上的海螺在退潮和风暴移位时必须长时间承受烈日与干燥空气的脱水考验。动物生理学家设计了这套严谨的 2 物种 × 3 温度 × 4 湿度 × 4 暴露时长的全因子受控实验（每格 20 只海螺，共 1,920 只），精确测绘海洋无脊椎动物抵御陆地干燥胁迫的生理耐受曲面。",
+  "question": "潮间带海螺离水暴露时，高温低湿的致死效应在暴露第几周突然跨过临界点，物种 B 比物种 A 的耐旱阈值低多少？",
+  "steps": "计算各实验组死亡率（deaths / tested），按暴露周数（1–4 周）、温度（10/15/20°C）和相对湿度（60%–75.8%）绘制两组海螺的致死边界，检验暴露早期大量零死亡组对二项逻辑斯蒂回归斜率稳定性的影响。",
+  "caution": "第 1–2 周几乎所有组均为 0 死亡（存在近完全分离现象），普通最大似然逻辑回归可能高估极端斜率或标准误。",
+  "credit": "University of Adelaide Zoology · MASS · MASS::snails · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/snails.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/snails.csv",
+  "plate": 29,
+  "plot": "deaths"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "wdi-transport",
+  "name": "全球铁路网、民航客货与集装箱港口综合运输面板",
+  "group": "能源交通",
+  "org": "World Bank · UIC · ICAO · UNCTAD",
+  "period": "1970–2024",
+  "fields": [
+    "economy",
+    "year",
+    "rail_lines_km",
+    "rail_passenger_mkm",
+    "rail_freight_mtkm",
+    "air_passengers",
+    "air_freight_mtkm",
+    "port_teu"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "铁路运营里程，线路千米",
+    "铁路客运周转量，百万人千米",
+    "铁路货运周转量，百万吨千米",
+    "民航客运量，人次",
+    "航空货运周转量，百万吨千米",
+    "集装箱港口吞吐量，标准箱，TEU"
+  ],
+  "brief": "铁路、航空与远洋集装箱船重塑了现代经济的空间距离，但不同国家选择了截然不同的交通演化路径：有的拆除了支线铁路转向公路航空，有的建成高密度客运高铁，有的成为全球海空转运枢纽。国际铁路联盟、国际民航组织与联合国贸发会议联合汇集的这套立体运输台账，记录了陆海空三类运力的长期消长。",
+  "question": "民航客运量快速增长的三十年里，主要经济体的铁路客运周转量是被航空替代萎缩还是分化演进？",
+  "steps": "筛选铁路与民航均有 20 年以上重叠记录的经济体，比较单位铁路里程的客运与货运密度变化，对比欧美货运主导型铁路与亚洲高铁客运扩张型的分化。",
+  "caution": "民航统计按承运航空公司注册国归属（枢纽小国承运量可远超本国人口），内陆经济体无海港集装箱吞吐量。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 16,
+  "plot": "rail_passenger_mkm"
+}

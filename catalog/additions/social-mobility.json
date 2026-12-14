@@ -1,0 +1,32 @@
+{
+  "id": "social-mobility",
+  "name": "英美五阶层代际职业流动配对调查（英国 1949 与美国 1973）",
+  "group": "历史社会",
+  "org": "Glass (1954) · Featherman & Hauser (1978)",
+  "period": "1949–1973",
+  "fields": [
+    "survey",
+    "father_tier",
+    "son_tier",
+    "father_raw",
+    "son_raw",
+    "count"
+  ],
+  "units": [
+    "调查国别与年份",
+    "对齐五阶层父辈等级",
+    "对齐五阶层子辈等级",
+    "原表父辈类别名",
+    "原表子辈类别名",
+    "父子配对频数"
+  ],
+  "brief": "“美国是否比等级森严的欧洲拥有更高的阶层流动性？”这是二十世纪社会学争论最久的问题之一。1949 年大卫·格拉斯（David Glass）团队在英格兰与威尔士开展了现代史上第一次全国代表性代际职业流动抽样（3,497 对父子），1973 年费瑟曼与豪泽（Featherman & Hauser）又在美国实施了大规模职业变化调查（19,912 对父子）。将两张著名的五阶层列联表并置，可直接检验两国究竟只是工业化职业结构不同，还是相对阶层壁垒真有差异。",
+  "question": "扣除父子两代职业结构变迁（边缘分布差异）后，美国 1973 年的代际阶层流动性真的高于英国 1949 年吗？",
+  "steps": "分别按国别计算对角线（子承父业）绝对占比、向上流动占比，再用优势比（odds ratio）或边际标准化比较两国的净关联强度，特别检查顶层与底层的代际锁定效应。",
+  "caution": "两国底层第 5 级构成不同（美国单列农业劳动者 Farm，英国为非熟练工人 Unskilled），跨国比较时应同时检验剔除第 5 级后的四阶层子表稳健性；样本仅含男性父子配对。",
+  "credit": "David V. Glass (1954) Social Mobility in Britain & Featherman and Hauser (1978) Opportunity and Change · vcdExtra",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcdExtra/Hauser79.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/vcdExtra/Hauser79.csv",
+  "plate": 25,
+  "plot": "count"
+}

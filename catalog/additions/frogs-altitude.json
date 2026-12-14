@@ -1,0 +1,34 @@
+{
+  "id": "frogs-altitude",
+  "name": "澳大利亚雪山地区极危科罗澳拟蟾高山水塘栖息地调查",
+  "group": "生物生态",
+  "org": "Hunter & Osborne · Snowy Mountains",
+  "period": "野外普查",
+  "fields": [
+    "present",
+    "altitude_m",
+    "nearest_dist_m",
+    "pool_count",
+    "spring_rain_mm",
+    "mean_min_c",
+    "mean_max_c"
+  ],
+  "units": [
+    "是否检出科罗澳拟蟾（1 存在 / 0 未检出）",
+    "水塘海拔，米",
+    "距最近已知繁殖水塘距离，米",
+    "水塘群内小水池数量",
+    "繁殖季平均降雨量，毫米",
+    "年均最低气温，°C",
+    "年均最高气温，°C"
+  ],
+  "brief": "黑黄条纹相间的南方科罗澳拟蟾（Pseudophryne corroboree）是澳大利亚最濒危的高山两栖动物之一，仅分布在雪山亚高山泥炭沼泽的季节性融雪水塘中。保护生态学家亨特与奥斯本（David Hunter & Will Osborne）踏勘了科修斯科山脉 212 处潜在水塘，记录微气候、水池规模与空间连通距离，旨在查明限制该物种扩散与复壮的生境瓶颈。",
+  "question": "在海拔与气温适宜的高山水塘中，离最近已知繁殖群的距离超过多少米后科罗澳拟蟾几乎不再出现？",
+  "steps": "绘制并分段统计不同海拔带与最近邻距离（对数尺度）下的检出率，检验空间隔离度（nearest_dist_m）与水池数量在控制海拔气温后的边际解释力。",
+  "caution": "海拔与年均最高/最低气温及降雨量高度共线（海拔每升高百米气温同步下降），回归建模时不可机械解释单一温度系数。",
+  "credit": "Hunter & Osborne · Snowy Mountains · DAAG::frogs · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/frogs.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/frogs.csv",
+  "plate": 4,
+  "plot": "altitude_m"
+}

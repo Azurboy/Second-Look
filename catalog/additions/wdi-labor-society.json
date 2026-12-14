@@ -1,0 +1,34 @@
+{
+  "id": "wdi-labor-society",
+  "name": "全球就业结构、收入分配基尼指数与女性参政",
+  "group": "城市社会",
+  "org": "World Bank · ILO · IPU",
+  "period": "1963–2025",
+  "fields": [
+    "economy",
+    "year",
+    "unemployment_pct",
+    "female_labor_pct",
+    "service_emp_pct",
+    "gini_index",
+    "female_parliament_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "失业率，占劳动力的百分比",
+    "女性劳动参与率，占15岁及以上女性的百分比",
+    "服务业就业占比，占总就业的百分比",
+    "收入或消费分配基尼指数，指数，0至100",
+    "女性议员占比，占国家议会席位的百分比"
+  ],
+  "brief": "经济结构向服务业转型时，谁进入了劳动力市场、收入差距扩大还是缩小、政治代表性是否同步演进？国际劳工组织、各国住户调查团队与各国议会联盟为此分别追踪了就业、分配与议会性别构成，合并后可直接检验发展经济学中的性别 U 型曲线与库兹涅茨分配假说。",
+  "question": "服务业就业占比上升的经济体，女性劳动参与率是否随之呈 U 型或单调上升？",
+  "steps": "按服务业就业占比分层，检验女性劳动参与率的横截面与组内变化轨迹（克劳迪娅·戈尔丁 U 型假说），并对照基尼指数与女性议员席位占比。",
+  "caution": "基尼指数部分经济体基于收入调查、部分基于消费调查，不可未经区分直接混同排名；劳动力指标采用国际劳工组织统一口径模型估计。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 25,
+  "plot": "female_labor_pct"
+}

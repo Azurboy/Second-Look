@@ -1,0 +1,34 @@
+{
+  "id": "wdi-telecom",
+  "name": "全球通信技术代际更替与互联网普及",
+  "group": "科技传播",
+  "org": "World Bank · ITU",
+  "period": "1960–2025",
+  "fields": [
+    "economy",
+    "year",
+    "fixed_phone_100",
+    "mobile_100",
+    "broadband_100",
+    "internet_users_pct",
+    "secure_servers_1m"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "固定电话普及率，每百人订阅数",
+    "移动通信普及率，每百人订阅数",
+    "固定宽带普及率，每百人订阅数",
+    "互联网使用率，占人口的百分比",
+    "安全互联网服务器密度，每百万人服务器数"
+  ],
+  "brief": "通信基础设施是现代技术史上最典型的“代际跨越”现场：许多地区尚未铺满铜线固话，便直接进入蜂窝移动与移动互联网时代。国际电信联盟（ITU）与 Netcraft 长期跟踪从固定电话线、移动蜂窝订阅、固定宽带到网民比例与 TLS 安全服务器的演进全貌。",
+  "question": "有多少发展中经济体在固定电话从未超过每百人 20 线的情况下，直接跃迁至高移动与互联网普及率？",
+  "steps": "计算各经济体历史最高固定电话普及率与移动电话突破每百人 80 户的年份，对比“跨越式发展”组与传统固网先行组的固定宽带和互联网渗透轨迹。",
+  "caution": "移动电话按活跃 SIM 卡计，一人多卡会使每百人订阅数超过 100；安全服务器按证书注册地归属，受云服务托管集聚影响。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN.P2?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 24,
+  "plot": "internet_users_pct"
+}

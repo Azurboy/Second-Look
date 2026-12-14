@@ -1,0 +1,30 @@
+{
+  "id": "darwin-maize",
+  "name": "达尔文玉米异花授粉与自花授粉同盆配对株高实验",
+  "group": "生物生态",
+  "org": "Charles Darwin (1876)",
+  "period": "1876",
+  "fields": [
+    "pot",
+    "pair",
+    "cross_height_in",
+    "self_height_in",
+    "diff_in"
+  ],
+  "units": [
+    "花盆编号（1–4）",
+    "同盆对称配对序号（1–15）",
+    "异花授粉植株高度，英寸",
+    "自花授粉植株高度，英寸",
+    "异花减自花高度差，英寸"
+  ],
+  "brief": "查尔斯·达尔文晚年为验证“异花授粉优于自交”的演化假说，在温室花盆两侧对称种下同时发芽的异花与自花授粉玉米幼苗以抵消光照与土壤差异，并向表弟高尔顿求助如何从这 15 对参差不齐的数据中下结论。半个世纪后，罗纳德·费希尔（R. A. Fisher）在 1935 年名著《实验设计》中正是拿达尔文这 15 对玉米，向世界首次示范了非参数随机化置换检验与配对设计的思想。",
+  "question": "15 对玉米中有 13 对异花授粉更高、却有 2 对在第四号花盆里显著反超——用配对 t 检验与费希尔精确置换检验得到的显著性差多少？",
+  "steps": "核对 15 对株高差值在不同花盆间的分布，精确枚举 2^15=32,768 种正负号置换下的均值差分布，与常规配对 t 检验、符号秩检验以及剔除第 4 盆异常对后的结果逐一对照。",
+  "caution": "样本仅 15 对且分栽于 4 个花盆内（第 4 盆含 5 对且出现明显负差离群值），差值分布重尾偏斜。",
+  "credit": "Charles Darwin (1876) · HistData::ZeaMays · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/ZeaMays.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/ZeaMays.csv",
+  "plate": 15,
+  "plot": "diff_in"
+}

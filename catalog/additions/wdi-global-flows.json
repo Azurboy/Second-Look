@@ -1,0 +1,34 @@
+{
+  "id": "wdi-global-flows",
+  "name": "全球对外贸易、外商投资、侨汇流入与入境旅游",
+  "group": "经济贸易",
+  "org": "World Bank · IMF · UN Tourism",
+  "period": "1960–2025",
+  "fields": [
+    "economy",
+    "year",
+    "trade_gdp_pct",
+    "exports_gdp_pct",
+    "fdi_inflow_gdp_pct",
+    "remittances_gdp_pct",
+    "tourist_arrivals"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "对外贸易依存度，进出口总额占GDP的百分比",
+    "货物与服务出口，占GDP的百分比",
+    "外商直接投资净流入，占GDP的百分比",
+    "个人汇款流入，占GDP的百分比",
+    "国际旅游入境，人次"
+  ],
+  "brief": "全球化不仅体现为集装箱与商品贸易，还同时由跨国企业直接投资、海外劳工寄回故乡的侨汇以及跨境旅行者共同构成。国际货币基金组织《国际收支手册》与联合国旅游组织建立这套跨境流量账本，使研究者能比较不同形态的外部资金与人员流动在危机中的顺周期或逆周期特征。",
+  "question": "在全球金融危机或疫情冲击年份，发展中经济体的个人侨汇流入是否比外商直接投资更具韧性？",
+  "steps": "聚焦中低收入经济体在 1998、2009、2020 等冲击前后的外商直接投资占比与个人汇款占比波动率及下行幅度，同时对照货物服务出口与入境游客回撤。",
+  "caution": "离岸金融中心的外商直接投资含大量过境资本，占 GDP 比重可出现极端正负值；贸易额为总额口径，转口贸易经济体贸易依存度可超过 200%。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 26,
+  "plot": "trade_gdp_pct"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "pima-diabetes",
+  "name": "亚利桑那皮马印第安女性代谢指标与二型糖尿病筛查",
+  "group": "人口健康",
+  "org": "NIDDK · NIH",
+  "period": "长期队列",
+  "fields": [
+    "age",
+    "pregnancies",
+    "glucose",
+    "blood_pressure",
+    "triceps_skin",
+    "bmi",
+    "pedigree",
+    "diabetic"
+  ],
+  "units": [
+    "年龄，岁",
+    "既往妊娠次数",
+    "口服葡萄糖耐量试验 2 小时血浆血糖，mg/dL",
+    "舒张压，mmHg",
+    "肱三头肌皮褶厚度，毫米",
+    "体重指数，kg/m²",
+    "家族糖尿病遗传谱系得分",
+    "WHO 标准糖尿病诊断（Yes / No）"
+  ],
+  "brief": "美国亚利桑那州吉拉河流域的皮马印第安人因二十世纪生活方式与饮食结构剧变，成为全球二型糖尿病患病率最高的群体之一。美国国立糖尿病、消化和肾脏疾病研究所（NIDDK）自 1965 年起对该社区居民开展每两年一次的标准化体检；统计学家里普利（Brian Ripley）从原始记录中剔除了用 0 冒充缺失值的污染条目，保留了这 200 例生理测量完备的女性样本。",
+  "question": "在体重指数（BMI）和年龄相近的前提下，家族遗传谱系得分与餐后两小时血糖谁对糖尿病检出更有区分度？",
+  "steps": "对比阳性组（Yes）与阴性组（No）在七项生理指标上的标准化均值差与中位数差，按 BMI 是否达到肥胖阈值（30）和年龄分层，检验遗传谱系得分的独立增量信息。",
+  "caution": "本表采用 MASS 经严格剔除生理不可能零值（原 UCI 版本曾用 0 编码缺失血压与 BMI）后的 200 例完整训练样本，仅代表高易感特定人群队列。",
+  "credit": "NIDDK · NIH · MASS::Pima.tr · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Pima.tr.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/Pima.tr.csv",
+  "plate": 25,
+  "plot": "glucose"
+}

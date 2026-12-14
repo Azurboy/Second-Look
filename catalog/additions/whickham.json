@@ -1,0 +1,26 @@
+{
+  "id": "whickham",
+  "name": "英国威克姆 1,314 名女性吸烟状态与二十年生存随访",
+  "group": "人口健康",
+  "org": "Appleton, French & Vanderpump (1996)",
+  "period": "1972–1994",
+  "fields": [
+    "age",
+    "smoker",
+    "outcome"
+  ],
+  "units": [
+    "基线调查时年龄，岁",
+    "基线是否吸烟（Yes / No）",
+    "二十年后生存结局（Alive / Dead）"
+  ],
+  "brief": "1972 至 1974 年，英国泰恩河畔纽卡斯尔附近的威克姆（Whickham）开展了一项甲状腺与心血管社区普查，二十年后医学团队回访核实受访者的生死结局。统计学家阿普尔顿等人在 1996 年将其中 1,314 名基线明确吸烟或从不吸烟的女性整理成经典教学档案：如果不看年龄直接算总账，吸烟者死亡率反而更低；一旦按年龄分层，几乎每个年龄段吸烟者的死亡率都更高——成为临床流行病学混杂偏倚的教科书范本。",
+  "question": "直接汇总全表时吸烟者的二十年死亡率竟然低于不吸烟者（23.9% 对 31.4%）——按年龄段拆开后发生了什么？",
+  "steps": "先计算未分层的吸烟组与不吸烟组死亡率差，再按基线年龄每 10 岁（或 <45、45–64、65+）分层重算各层死亡率与年龄标准化死亡率，揭示高龄组不吸烟者占比极高造成的辛普森悖论。",
+  "caution": "仅含基线仍在世且被抽中的女性（高龄吸烟者可能在基线调查前已过世，存在左截断生存偏差），且未记录二十年间的戒烟变化。",
+  "credit": "Appleton, French & Vanderpump (1996) · mosaicData::Whickham · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/mosaicData/Whickham.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/mosaicData/Whickham.csv",
+  "plate": 25,
+  "plot": "age"
+}

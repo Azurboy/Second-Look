@@ -1,0 +1,36 @@
+{
+  "id": "wdi-innovation",
+  "name": "全球研发投入、科技论文、专利与高技术出口",
+  "group": "科技传播",
+  "org": "World Bank · UNESCO · WIPO · NSF",
+  "period": "1980–2024",
+  "fields": [
+    "economy",
+    "year",
+    "rd_spend_gdp",
+    "researchers_1m",
+    "journal_articles",
+    "resident_patents",
+    "nonresident_patents",
+    "hightech_export_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "研发支出强度，占GDP的百分比",
+    "研发人员密度，每百万人中的研发人员数",
+    "科技期刊论文产量，篇",
+    "居民专利申请，件",
+    "非居民专利申请，件",
+    "高技术产品出口，占制成品出口的百分比"
+  ],
+  "brief": "衡量一个国家的科技创新能力不能只看单一的经费或论文数：上游需要经费与研究人员投入，中游体现为学术论文与专利布局，下游则反映在制成品出口的技术含量。世界知识产权组织、美国国家科学基金会与联合国教科文组织的数据在此合流，供研究者审视“投入—产出—产业化”链条上的耦合与断层。",
+  "question": "研发支出强度提高后，科技论文、本国居民专利与高技术产品出口是否同步增长？",
+  "steps": "对比研发支出占 GDP 比重上升最快经济体的论文产出、居民与非居民专利比值变化，检验是否存在“高组装出口但低本土专利”（代工型高技术出口）的背离。",
+  "caution": "高技术出口按联合国商品贸易目录分类（含电子组装品），不直接等于本土研发附加值；各国专利审查制度与申请激励差异较大。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 24,
+  "plot": "rd_spend_gdp"
+}

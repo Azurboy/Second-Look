@@ -1,0 +1,28 @@
+{
+  "id": "wdi-fisheries",
+  "name": "全球野生捕捞渔业与人工水产养殖产量转型",
+  "group": "农业食物",
+  "org": "World Bank · FAO Fisheries",
+  "period": "1960–2024",
+  "fields": [
+    "economy",
+    "year",
+    "capture_tonnes",
+    "aquaculture_tonnes"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "捕捞渔业产量，公吨",
+    "水产养殖产量，公吨"
+  ],
+  "brief": "二十世纪八十年代末以来，全球海洋野生渔业捕捞逐渐触及生态天花板，人类水产蛋白供给发生了一场静默的革命——从“猎捕海洋”转向“耕牧水域”。联合国粮农组织渔业与水产养殖司建立的这套配对档案，完整记录了各国捕捞停滞与养殖崛起的剪刀差时刻。",
+  "question": "全球及主要水产大国的养殖产量是在哪一年首次追平并反超野生捕捞产量的？",
+  "steps": "逐年汇总全部有记录经济体的野生捕捞与水产养殖吨数及各国养殖占比，找出全球交叉年份，并衡量水产养殖的区域集中度。",
+  "caution": "产量按活体等值重量（吨）计，包含鱼类、甲壳类、软体动物等水生动物，不含鲸豚海兽与部分国家分开统计的水生植物。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/ER.FSH.CAPT.MT?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 29,
+  "plot": "aquaculture_tonnes"
+}

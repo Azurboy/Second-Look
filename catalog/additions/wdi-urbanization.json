@@ -1,0 +1,34 @@
+{
+  "id": "wdi-urbanization",
+  "name": "全球城乡人口变迁、密度与跨国净迁移",
+  "group": "城市社会",
+  "org": "World Bank · UN DESA",
+  "period": "1960–2025",
+  "fields": [
+    "economy",
+    "year",
+    "urban_share",
+    "rural_population",
+    "pop_density",
+    "net_migration",
+    "basic_water_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "城镇化率，占总人口的百分比",
+    "农村人口，人",
+    "人口密度，每平方千米陆地面积的人口数",
+    "净迁移人数，人",
+    "基本饮水服务覆盖率，占人口的百分比"
+  ],
+  "brief": "二十世纪下半叶以来，人类居住格局经历了史上最大规模的城乡转移与跨境流动。为评估城市扩张是否伴随基础设施脱节或农村空心化，联合国人居与人口机构联合供水监测计划构建了这套空间集聚与基础服务追踪档案。",
+  "question": "快速城镇化时期，基本饮水服务覆盖率能否跟上城镇人口占比的扩张速度？",
+  "steps": "筛选十年内城镇化率提升超过 8 个百分点的经济体，比较同期基本饮水覆盖率变化、农村绝对人口增减与跨境净迁移方向。",
+  "caution": "“城镇”定义沿用各国统计局各自口径（行政建制、人口门槛或密度），跨国横向比较需注意划界调整带来的阶跃。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 17,
+  "plot": "urban_share"
+}

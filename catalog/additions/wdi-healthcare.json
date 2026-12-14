@@ -1,0 +1,30 @@
+{
+  "id": "wdi-healthcare",
+  "name": "全球医疗卫生投入与医师床位资源",
+  "group": "人口健康",
+  "org": "World Bank · WHO",
+  "period": "1960–2024",
+  "fields": [
+    "economy",
+    "year",
+    "health_spend_gdp",
+    "physicians_per_1k",
+    "beds_per_1k"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "经常性医疗支出，占GDP的百分比",
+    "医师密度，每千人医师数",
+    "医院床位密度，每千人床位数"
+  ],
+  "brief": "钱花在医疗上，究竟转化成了人力还是硬件？世界卫生组织与世界银行为衡量各国卫生体系筹资能力与服务供给能力，建立了国家卫生账户与医疗资源台账，用以区分“高费用低覆盖”与“高基层人力配置”的不同医疗模式。",
+  "question": "医疗支出占 GDP 比重更高的经济体，配置了更多医生还是更多医院床位？",
+  "steps": "在三项指标同时非空的经济体—年份截面上比较医疗支出占比与医师密度、床位密度的秩相关，并对比近二十年床位缩减与医师增长的分化趋势。",
+  "caution": "各国医师执业统计口径（全科与专科、公立与私立）及床位范围（是否含长期护理床位）不尽一致，年度报告存在跳跃性间断。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 25,
+  "plot": "health_spend_gdp"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "temp-carbon",
+  "name": "工业革命以来全球海陆表面温度距平与化石燃料碳排放（1751–2018）",
+  "group": "气候气象",
+  "org": "NOAA NCEI · CDIAC",
+  "period": "1751–2018",
+  "fields": [
+    "year",
+    "global_anom_c",
+    "land_anom_c",
+    "ocean_anom_c",
+    "carbon_mt"
+  ],
+  "units": [
+    "公历年份",
+    "全球海陆综合表面气温距平（相对20世纪均值），°C",
+    "全球陆地表面气温距平，°C",
+    "全球海洋表面温度距平，°C",
+    "全球化石燃料与水泥生产碳排放量，百万公吨碳"
+  ],
+  "brief": "气候物理学核心定律之一指出，由于二氧化碳在大气—海洋系统中存留数百年，全球升温幅度近似取决于工业革命以来人类排入大气的“累计碳总量”，而非某一年的单年排放高低。本档案将美国橡树岭国家实验室二氧化碳信息分析中心（CDIAC）追溯至 1751 年的化石燃料碳排放台账，与 NOAA 自 1880 年起的全球陆地、海洋及综合表面温度距平精确拼合，供直接验证累计碳预算与海陆增温比。",
+  "question": "在 1880 年以来的器测记录中，全球气温距平与“当年碳排放量”更线性同步，还是与“工业化以来累计碳排放总量”高度线性正比？",
+  "steps": "从 1751 年起逐年累加 carbon_mt 构造累计碳排放序列，在 1880–2014 重叠区间内分别对比气温距平对“当年排放率”和“历史累计碳排放”（TCRE 瞬态气候对累计碳排放响应假说）的线性度，同时比较陆地增温幅度相对海洋增温的倍数。",
+  "caution": "1751–1879 年仅含历史煤炭与工业碳排放估算，全球器测温度距平自 1880 年起开始，碳排放列在最后 4 年（2015–2018）为空；注意碳质量（MtC）换算为 CO₂ 质量需乘 3.664。",
+  "credit": "NOAA NCEI · CDIAC · dslabs::temp_carbon · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/temp_carbon.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/dslabs/temp_carbon.csv",
+  "plate": 31,
+  "plot": "carbon_mt"
+}

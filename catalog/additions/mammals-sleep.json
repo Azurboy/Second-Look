@@ -1,0 +1,38 @@
+{
+  "id": "mammals-sleep",
+  "name": "83 种哺乳动物每日睡眠时长、快速眼动周期与脑体质量",
+  "group": "生物生态",
+  "org": "Savage & West (2007) · PNAS",
+  "period": "跨物种汇编",
+  "fields": [
+    "species_name",
+    "order",
+    "diet",
+    "conservation",
+    "sleep_hours",
+    "rem_hours",
+    "cycle_hours",
+    "brain_kg",
+    "body_kg"
+  ],
+  "units": [
+    "物种英文俗名",
+    "生物分类目名",
+    "食性（carni 肉食 / herbi 草食 / omni 杂食 / insecti 食虫）",
+    "IUCN 保护状态缩写",
+    "每日总睡眠时长，小时",
+    "每日快速眼动（REM）睡眠，小时",
+    "单次睡眠周期长度，小时",
+    "成年平均脑重，千克",
+    "成年平均体重，千克"
+  ],
+  "brief": "动物在睡眠中既不能觅食也难以防备天敌，为什么演化没有淘汰长时间睡眠？理论生物物理学家萨维奇与韦斯特（Van Savage & Geoffrey West, 2007）在艾莉森与西凯蒂经典汇编基础上扩充了 83 种哺乳动物的神经生理睡眠监测与脑重、体重数据，用以检验代谢异速标度律（大脑单位质量耗氧与突触修复需求）能否解释动物界悬殊的睡眠节律。",
+  "question": "为什么棕蝠一天睡近 20 小时而长颈鹿和非洲象只睡两三小时——决定哺乳动物睡眠长短的主要是体重代谢还是被捕食风险（食性）？",
+  "steps": "在双对数尺度上拟合总睡眠时长、REM 占比与体重及脑重的关系，再按食性（草食动物 vs 肉食/食虫动物）分组比较同体重区间的睡眠时长差异，并检查缺失 REM 物种的分布偏差。",
+  "caution": "圈养实验室脑电监测与野外自然睡眠存在差异；部分大型或水生物种缺少 REM 和睡眠周期数据，且跨物种比较受系统发育亲缘关系影响。",
+  "credit": "Savage & West (2007) · PNAS · ggplot2::msleep · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/msleep.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/msleep.csv",
+  "plate": 0,
+  "plot": "sleep_hours"
+}

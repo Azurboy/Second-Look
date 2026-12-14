@@ -1,0 +1,34 @@
+{
+  "id": "pulitzer-press",
+  "name": "美国 50 家大型日报普利策新闻奖入围获奖数与纸媒时代发行量变化",
+  "group": "教育文化",
+  "org": "Nate Silver · FiveThirtyEight (2014)",
+  "period": "1990–2014",
+  "fields": [
+    "newspaper",
+    "circ_2004",
+    "circ_2013",
+    "circ_change_pct",
+    "pulitzers_90_03",
+    "pulitzers_04_14",
+    "pulitzers_total"
+  ],
+  "units": [
+    "报纸名称",
+    "2004 年日均发行量，份",
+    "2013 年日均发行量，份",
+    "2004–2013 年发行量变化百分比",
+    "1990–2003 年普利策获奖及入围总数",
+    "2004–2014 年普利策获奖及入围总数",
+    "1990–2014 年普利策获奖及入围累计总数"
+  ],
+  "brief": "当互联网浪潮席卷传统纸媒、地方报业纷纷裁撤调查记者以压缩成本时，新闻界争论的核心问题是：“高质量原创报道究竟是昂贵的奢侈品，还是留住付费读者的护城河？”2014 年数据新闻学者内特·西尔弗（Nate Silver）收集了全美发行量前 50 大日报跨越二十五年的普利策奖入围与获奖名单，并与美媒审计联盟（Alliance for Audited Media）的发行量变化配对，供检验新闻品质与商业存续的关系。",
+  "question": "重金投入深度调查报道（赢得更多普利策奖）真的帮报纸抵御了互联网时代的发行量滑坡，还是仅仅依赖于《纽约时报》《华尔街日报》两三个全国性巨头？",
+  "steps": "计算全部 50 家报纸普利策总数（或每十万份发行量奖数）与 2004–2013 发行量涨跌幅的线性相关，随后逐一剔除《纽约时报》《华尔街日报》《今日美国》三大全国性报纸重算斜率，检验普通地方大报中该关联是否依然成立。",
+  "caution": "发行量含部分电子订阅折算口径（2013 年审计规则调整利好全国大报），且报纸财力与读者结构同时影响获奖数与留存率。",
+  "credit": "Nate Silver · FiveThirtyEight (2014) · fivethirtyeight::pulitzer · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/pulitzer.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/fivethirtyeight/pulitzer.csv",
+  "plate": 21,
+  "plot": "circ_change_pct"
+}

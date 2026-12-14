@@ -1,0 +1,32 @@
+{
+  "id": "challenger",
+  "name": "挑战者号事故前 24 次航天飞机发射气温与助推器 O 型环热损伤档案",
+  "group": "科技传播",
+  "org": "Presidential Commission · Dalal et al. (1989)",
+  "period": "1981–1986",
+  "fields": [
+    "flight",
+    "temp_f",
+    "leak_check_psi",
+    "any_failure",
+    "failed_rings",
+    "damage_index"
+  ],
+  "units": [
+    "航天飞机任务序号",
+    "发射台环境温度，华氏度（°F）",
+    "发射前气密检漏测试压力，psi",
+    "是否发生 O 型密封环热侵蚀或吹穿（yes / no）",
+    "受损 O 型环数量（每架次共 6 个主环）",
+    "热损伤严重度综合评分"
+  ],
+  "brief": "1986 年 1 月 28 日清晨，佛罗里达发射台气温骤降至 31°F（-0.6°C），挑战者号升空 73 秒后因右侧固体火箭助推器橡胶 O 型密封环低温硬化失效而解体。总统调查委员会（费曼参与的罗杰斯委员会）事后发现：前一夜承包商工程师提交的 13 张图表只画出了曾出现热损伤的 7 次发射，在这张残缺的图上看不出明显的温度趋势；而一旦把另外 16 次在 66°F 以上安全无损的“零故障观测”画回横轴，低温必致失效的曲线触目惊心——这是工程与统计学史上关于“遗漏零值样本致命代价”的最沉痛教材。",
+  "question": "如果像发射前夜简报那样只看“曾发生过损伤的 7 次发射”，温度与故障几乎无关；把其余 17 次零故障发射加回来后结论如何彻底逆转？",
+  "steps": "先仅在 nFailures > 0（且非缺失）的 7 次有故障任务上检验温度与损伤数的关系（复现当年掩盖风险的选择偏差），再纳入全部 23 次有效回收任务（含 17 次零损伤温暖发射）建立二项或泊松回归，外推 31°F（-0.6°C）发射晨温下的故障概率与置信区间。",
+  "caution": "第 4 次任务（STS-4）固体助推器坠海遗失，因此故障列为空值（缺失而非零故障）；外推至 31°F 超出了历史最低观测温度 53°F。",
+  "credit": "Presidential Commission · Dalal et al. (1989) · vcd::SpaceShuttle · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcd/SpaceShuttle.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/SpaceShuttle.csv",
+  "plate": 24,
+  "plot": "temp_f"
+}

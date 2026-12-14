@@ -1,0 +1,40 @@
+{
+  "id": "hawks",
+  "name": "北美迁徙猛禽三物种野外环志与体型测量",
+  "group": "生物生态",
+  "org": "Cornell College Raptor Project",
+  "period": "1992–2003",
+  "fields": [
+    "year",
+    "month",
+    "species",
+    "age_class",
+    "sex",
+    "wing_mm",
+    "weight_g",
+    "culmen_mm",
+    "hallux_mm",
+    "tail_mm"
+  ],
+  "units": [
+    "环志年份",
+    "捕获月份",
+    "猛禽物种（RT 赤尾鵟 / CH 库氏鹰 / SS 纹腹鹰）",
+    "羽色年龄组（A 成鸟 / I 亚成鸟）",
+    "性别（F 雌 / M 雄，未鉴定留空）",
+    "初级飞羽翅长，毫米",
+    "体重，克",
+    "上喙嘴峰长，毫米",
+    "后趾爪长，毫米",
+    "尾羽长，毫米"
+  ],
+  "brief": "每年秋季猛禽沿密西西比河谷南迁时，爱荷华州康奈尔学院（Cornell College）师生与博物学者在麦布莱德湖（Lake MacBride）山脊布设观测站，对过境的赤尾鵟、库氏鹰与纹腹鹰进行无损捕获、环志、称重和精细羽毛爪喙测量。十余年积累的近千只个体档案，既可用于物种与年龄无监督判别，也生动呈现了猛禽界独特的“雌大雄小”反向两性体型演化。",
+  "question": "许多猛禽展现与哺乳动物相反的“反向两性异形（雌鸟比雄鸟更大）”——在库氏鹰和纹腹鹰中雌雄体型差距有多悬殊？",
+  "steps": "先按物种统计性别缺失比例（为何赤尾鵟极少鉴定出性别而库氏鹰与纹腹鹰几乎都能区分性别？），再在有性别记录的两个鹰属物种中比较雌雄翅长、体重与爪长的分布重叠度。",
+  "caution": "赤尾鵟（RT）雌雄外观重叠大，野外环志中性别字段大量留空（缺失机制与物种强相关，绝非随机缺失）。",
+  "credit": "Cornell College Raptor Project · Stat2Data::Hawks · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Hawks.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Hawks.csv",
+  "plate": 4,
+  "plot": "weight_g"
+}

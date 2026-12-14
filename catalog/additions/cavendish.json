@@ -1,0 +1,28 @@
+{
+  "id": "cavendish",
+  "name": "卡文迪许 1798 年扭秤实验“称量地球”29 次密度测定",
+  "group": "地球环境",
+  "org": "Henry Cavendish (1798)",
+  "period": "1797–1798",
+  "fields": [
+    "run",
+    "density_published",
+    "density_corrected",
+    "wire_stiff_only"
+  ],
+  "units": [
+    "实验测定次序（1–29）",
+    "卡文迪许原文发表的地球相对水密度",
+    "贝利 1821 年核校算术笔误后的密度值",
+    "更换较硬悬丝后的后 23 次测定（前 6 次留空）"
+  ],
+  "brief": "牛顿算出了行星轨道的相对比例，却不知道地球究竟有多重（也即不知道万有引力常数 G）。1797 至 1798 年，英国自然哲学家亨利·卡文迪许（Henry Cavendish）将约翰·米切尔遗留的扭秤装置封入密闭木屋以隔绝气流温差，在屋外用望远镜观测两颗 348 磅大铅球对小铅球产生的毫厘引力偏转。这 29 次精妙绝伦的实验测出地球平均密度约为水的 5.48 倍，与两百年后的现代测量值误差不足百分之一。",
+  "question": "卡文迪许在第 6 次实验后发现铜镀银悬丝太软并换上了更硬的悬丝——前后两批实验的均值与离散度发生了怎样的变化？",
+  "steps": "对比前 6 次（软悬丝）与后 23 次（硬悬丝）测定值的均值、中位数与标准差，再检查卡文迪许原文算术笔误（density 与 density2 的差异）以及实验结果与现代公认地球平均密度（5.514 g/cm³）的偏差。",
+  "caution": "前 6 次与后 23 次使用了弹性模量不同的两根扭丝，属于两套仪器状态下的测量序列。",
+  "credit": "Henry Cavendish (1798) · HistData::Cavendish · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Cavendish.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Cavendish.csv",
+  "plate": 5,
+  "plot": "density_corrected"
+}

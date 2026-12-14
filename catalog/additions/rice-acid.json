@@ -1,0 +1,30 @@
+{
+  "id": "rice-acid",
+  "name": "野生型与转基因水稻幼苗酸铝胁迫温室试验",
+  "group": "农业食物",
+  "org": "ANU Plant Science · DAAG",
+  "period": "温室试验",
+  "fields": [
+    "block",
+    "variety",
+    "nutrient",
+    "shoot_dry_mg",
+    "root_dry_mg"
+  ],
+  "units": [
+    "温室区组（1–3）",
+    "品系（wt 野生型 / ANU843 突变品系）",
+    "营养液配方（F10 / NH4Cl / NH4NO3）",
+    "地上部茎叶干重，毫克",
+    "地下部根系干重，毫克"
+  ],
+  "brief": "酸性土壤与不同形态的氮源（纯铵盐 vs 硝酸铵）会强烈抑制水稻根系伸长。澳大利亚国立大学植物生理团队设计了这组双品系×三营养液的区组温室试验，通过分别烘干称量地上茎叶与地下根系，检验耐受品系究竟是维持了总生长量还是改变了营养向根部的分配策略。",
+  "question": "转换铵态氮与硝态氮配方时，转基因/突变品系与野生型水稻是同步减产，还是根冠比（根重/茎叶重）发生了反转？",
+  "steps": "计算每株幼苗的根冠比（root_dry_mg / shoot_dry_mg）与总生物量，按品系×营养液双因子比较三个区组的一致性与交互效应。",
+  "caution": "温室盆栽控制试验周期短，幼苗期干重分配不能直接等同于大田成熟期籽粒产量。",
+  "credit": "ANU Plant Science · DAAG · DAAG::rice · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/rice.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/rice.csv",
+  "plate": 15,
+  "plot": "shoot_dry_mg"
+}

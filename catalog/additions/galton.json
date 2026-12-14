@@ -1,0 +1,34 @@
+{
+  "id": "galton",
+  "name": "高尔顿 205 个英国家庭父母与成年子女身高遗传档案",
+  "group": "生物生态",
+  "org": "Francis Galton (1886)",
+  "period": "1884–1886",
+  "fields": [
+    "family_id",
+    "father_in",
+    "mother_in",
+    "midparent_in",
+    "family_children",
+    "child_sex",
+    "child_in"
+  ],
+  "units": [
+    "家庭编号",
+    "父亲身高，英寸",
+    "母亲身高，英寸",
+    "折算父母中值身高，英寸",
+    "该家庭录入成年子女总数",
+    "子女性别（male / female）",
+    "成年子女实测身高，英寸"
+  ],
+  "brief": "1884 年，达尔文的表弟弗朗西斯·高尔顿（Francis Galton）在伦敦国际卫生博览会设奖征集英国家庭完整的父母与成年子女身高记录，试图解开数量性状如何代际遗传的谜题。1886 年他在交叉列表中发现：高个父母的孩子虽仍偏高，但平均更靠近人群均值，他将这一现象命名为“向平庸回归（regression towards mediocrity）”——统计学中最核心的术语“回归（Regression）”正由此诞生。",
+  "question": "为什么极高父母的子女平均比父母矮，而极矮父母的子女平均比父母高——反向用子女身高预测父母身高时也会“向均值回归”吗？",
+  "steps": "分别按子女性别拟合子女对父母中值身高的斜率，再反过来以子女身高分组计算其父母平均身高（检验对称的向均值回归现象），同时用家庭聚类重抽样修正同一家庭多名子女的相关性。",
+  "caution": "934 行来自 205 个家庭，同胞兄弟姐妹共享父母，不可把 934 行视为彼此独立的家庭抽样；高尔顿计算的 midparentHeight 预先将母亲身高乘以了 1.08。",
+  "credit": "Francis Galton (1886) · HistData::GaltonFamilies · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/GaltonFamilies.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/GaltonFamilies.csv",
+  "plate": 25,
+  "plot": "child_in"
+}

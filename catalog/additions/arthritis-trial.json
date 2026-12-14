@@ -1,0 +1,28 @@
+{
+  "id": "arthritis-trial",
+  "name": "类风湿性关节炎药物双盲随机对照临床试验",
+  "group": "人口健康",
+  "org": "Koch & Edwards (1988)",
+  "period": "临床试验",
+  "fields": [
+    "treatment",
+    "sex",
+    "age",
+    "improved"
+  ],
+  "units": [
+    "试验分组（Treated 用药组 / Placebo 安慰剂组）",
+    "受试者性别",
+    "受试者年龄，岁",
+    "症状改善等级（None 无 / Some 部分 / Marked 显著）"
+  ],
+  "brief": "在慢性疼痛与自身免疫疾病临床试验中，安慰剂往往也能带来相当比例的“部分好转”主观感受，因此疗效通常被记录为“无改善、部分改善、显著改善”等有序等级而非简单二值。生物统计学家科赫与爱德华兹（Koch & Edwards, 1988）整理了这组 84 名类风湿性关节炎患者的双盲试验档案，作为有序分类临床结局（比例优势模型）评估药物净获益的标准样本。",
+  "question": "治疗组相对安慰剂的“显著改善”优势，在男性与女性、年轻与年长患者之间是否同样明显？",
+  "steps": "构建用药组与安慰剂组在三个有序疗效等级（无改善、部分改善、显著改善）上的比例分布，再按性别和年龄中位数分层检验疗效优势比与样本量边界。",
+  "caution": "男性受试者仅 25 人（女性 59 人），性别亚组交互检验统计功效有限，需明确区分效应方向与样本不足。",
+  "credit": "Koch & Edwards (1988) · vcd::Arthritis · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcd/Arthritis.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/Arthritis.csv",
+  "plate": 25,
+  "plot": "age"
+}

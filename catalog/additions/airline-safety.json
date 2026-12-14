@@ -1,0 +1,36 @@
+{
+  "id": "airline-safety",
+  "name": "全球 56 家主要航空公司前后十五年事故与致命空难对比（1985–2014）",
+  "group": "能源交通",
+  "org": "Aviation Safety Network · Nate Silver (2014)",
+  "period": "1985–2014",
+  "fields": [
+    "airline",
+    "weekly_ask",
+    "incidents_85_99",
+    "fatal_acc_85_99",
+    "fatalities_85_99",
+    "incidents_00_14",
+    "fatal_acc_00_14",
+    "fatalities_00_14"
+  ],
+  "units": [
+    "航空公司名称（带星号含区域子公司）",
+    "每周可用座公里运力（ASK）",
+    "1985–1999 年安全事件数",
+    "1985–1999 年致命空难起数",
+    "1985–1999 年遇难总人数",
+    "2000–2014 年安全事件数",
+    "2000–2014 年致命空难起数",
+    "2000–2014 年遇难总人数"
+  ],
+  "brief": "每逢重大空难发生，乘客往往凭历史事故榜单挑选“安全航司”。2014 年马航事件后，数据科学家内特·西尔弗（Nate Silver）从航空安全网（Aviation Safety Network）调取了全球运力排名前 56 家航空公司整整三十年的事故档案，将其切分为 1985–1999 与 2000–2014 两个等长十五年窗口并按座公里运力折算：究竟历史死亡人数具有持续预测力，还是罕见单次灾难完全受随机性与均值回归支配？",
+  "question": "一家航空公司在 1985–1999 年出过致命空难，真的能预测它在 2000–2014 年也更容易发生致命空难吗？",
+  "steps": "先将所有事故、致命空难和遇难人数除以每周可用座公里（weekly_ask）标准化为单位运力事故率，再分别检验非致命安全事件率（incidents）、致命空难率（fatal_acc）和遇难人数率在前后两个十五年窗口间的跨期秩相关与线性相关，并区分恐袭劫机事件与运营安全。",
+  "caution": "遇难人数受单次巨型空难或恐怖袭击（如 2001 年 9·11 事件涉及的美航、美联航及 2014 年马航两起事件）极端单点支配；周运力采用期末快照折算。",
+  "credit": "Aviation Safety Network · Nate Silver (2014) · fivethirtyeight::airline_safety · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/airline_safety.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/fivethirtyeight/airline_safety.csv",
+  "plate": 16,
+  "plot": "incidents_85_99"
+}

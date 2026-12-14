@@ -1,0 +1,26 @@
+{
+  "id": "cuckoos",
+  "name": "大杜鹃寄生不同宿主鸟巢时的卵长与卵宽拟态测量",
+  "group": "生物生态",
+  "org": "O. H. Latter (1902) · Biometrika",
+  "period": "1902",
+  "fields": [
+    "host_species",
+    "egg_length_mm",
+    "egg_breadth_mm"
+  ],
+  "units": [
+    "被寄生的宿主鸟类",
+    "杜鹃卵长度，毫米",
+    "杜鹃卵宽度，毫米"
+  ],
+  "brief": "欧洲大杜鹃自己不筑巢，而是把蛋偷偷产进芦苇莺、草地鹨、知更鸟甚至体型极小的鹪鹩巢中代孵。为了检验“同一个物种的雌杜鹃是否分化出了专门针对特定宿主卵大小进行拟态的母系氏族（gentes）”，英国生物学家奥斯瓦尔德·拉特（O. H. Latter）于 1902 年在《Biometrika》创刊号次卷发表了 120 枚杜鹃卵的卡尺精测数据，成为早期生物统计学检验演化适应的经典证据。",
+  "question": "大杜鹃产在体型娇小的鹪鹩（wren）巢里的蛋，真的比产在草地鹨或知更鸟巢里的蛋显著更小吗？",
+  "steps": "按六种宿主鸟分组比较杜鹃卵长度、宽度与长宽比的中位数和方差，检验剔除鹪鹩（wren）这一极端小型宿主后其余五种宿主巢内的杜鹃卵是否仍有显著差异。",
+  "caution": "标本采集自自然博物馆藏卵，已被宿主识破并推出巢外的失败寄生卵未被计入（存在自然选择幸存者筛选效应）。",
+  "credit": "O. H. Latter (1902) · Biometrika · DAAG::cuckoos · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/cuckoos.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/cuckoos.csv",
+  "plate": 4,
+  "plot": "egg_length_mm"
+}

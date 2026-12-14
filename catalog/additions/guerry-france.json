@@ -1,0 +1,42 @@
+{
+  "id": "guerry-france",
+  "name": "盖里 1833 年法国 86 省识字率、犯罪、自杀与慈善捐赠“道德统计”档案",
+  "group": "历史社会",
+  "org": "André-Michel Guerry (1833)",
+  "period": "1825–1830",
+  "fields": [
+    "dept_code",
+    "department",
+    "region",
+    "pop_1831_k",
+    "literacy_pct",
+    "pop_per_person_crime",
+    "pop_per_prop_crime",
+    "pop_per_suicide",
+    "pop_per_donation",
+    "pop_per_outwedlock",
+    "tax_rank"
+  ],
+  "units": [
+    "法国省份编号",
+    "法国省份名称",
+    "方位分区（N 北 / S 南 / E 东 / W 西 / C 中）",
+    "1831 年总人口，千人",
+    "新兵能读写比例，百分比",
+    "每起人身犯罪对应人口数（数值越大犯罪率越低）",
+    "每起财产犯罪对应人口数（数值越大犯罪率越低）",
+    "每起自杀对应人口数（数值越大自杀率越低）",
+    "每笔济贫慈善捐赠对应人口数",
+    "每名非婚生婴儿对应人口数",
+    "人均财产税富裕排名（1 最富至 86 最穷）"
+  ],
+  "brief": "1833 年，法国律师安德烈-米歇尔·盖里（André-Michel Guerry）与比利时天文学家凯特勒几乎同时开启了现代定量社会科学的大门。当时法国自由派政治家普遍断言贫困与文盲是犯罪之源、建学校就能减少犯罪；盖里利用法国司法部新建立的全国刑事审判档案、征兵文化测试和财政记录，编制了覆盖全法 86 省的《法国道德统计论》专题地图集，意外揭示出受教育程度和富裕度更高的地区财产犯罪与自杀率反而更高，且各省社会指标年复一年惊人地稳定。",
+  "question": "19 世纪法国改革派坚信“普及教育能消灭犯罪”——为什么盖里却发现识字率越高的北方省份，财产犯罪率反而系统性更高？",
+  "steps": "注意盖里时代的指标多以“每起事件对应多少居民”表示（数值越小代表发生率越高，可先取倒数换算为每十万人发生率）。分别计算识字率与人身暴力犯罪率、财产犯罪率及自杀率在全法及五大区域内部的相关方向，并控制富裕税负排名（Wealth）检验混杂。",
+  "caution": "Crime_pers、Crime_prop、Suicides、Donations、Infants 原表均为“每起事件对应的人口数”（倒数指标），解读方向务必核对，切勿把数值大误读为犯罪率高！科西嘉岛部分指标原缺省已滤除，共 85/86 省。",
+  "credit": "André-Michel Guerry (1833) · HistData::Guerry · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Guerry.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv",
+  "plate": 19,
+  "plot": "literacy_pct"
+}

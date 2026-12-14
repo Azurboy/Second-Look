@@ -48,7 +48,7 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
   } while (cursor !== null);
   const count = new Set(all.map((d) => d.id)).size;
   const archive = require("../lib/archive.json");
-  assert.ok(count >= 207);
+  assert.ok(count >= 163);
   assert.equal(count, archive.length);
   const total = all.reduce((t, v) => t + v.rows, 0);
   assert.equal(
@@ -86,9 +86,14 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
   assert.equal(listedSize("travel"), "210 名旅客");
   assert.equal(listedSize("tempo"), "20 名参与者");
   assert.equal(listedSize("cherry"), "827 个年份");
-  assert.equal(listedSize("is-rrs-pasg-km"), "107 个经济体");
+  assert.equal(listedSize("wdi-transport"), "208 个经济体");
+  assert.equal(listedSize("social-mobility"), "23,412 对父子记录");
+  assert.equal(listedSize("nightingale"), "24 个战地月份");
+  assert.equal(listedSize("barley"), "120 组小区产量");
   assert.equal(listedSize("whale"), "159 个观测日");
   assert.equal((await json("list_datasets", { q: "Bickel" })).items[0].id, "berkeley");
+  assert.equal((await json("list_datasets", { q: "南丁格尔" })).items[0].id, "nightingale");
+  assert.equal((await json("list_datasets", { q: "Cleveland" })).items[0].id, "barley");
   const cited = new Set();
   let withStudies = 0;
   let pages = 0;
@@ -101,6 +106,8 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
       assert.ok(meta[k] && task.includes(meta[k]), d.id + ": " + k);
       assert.equal(meta[k], pub[k]);
     }
+    assert.ok(meta.brief.length >= 80, d.id + ": brief too short");
+    assert.ok(meta.collection.length >= 45, d.id + ": collection too short");
     assert.equal(d.coverage, meta.coverage);
     assert.equal(d.rowUnit, meta.rowUnit);
     assert.equal(d.studyCount, meta.studies.length);
@@ -121,10 +128,14 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     const full = readFileSync("public" + d.file, "utf8");
     assert.equal(crypto.createHash("sha256").update(full).digest("hex"), meta.sha256);
     const lines = splitCSVRecords(full);
-    if (d.id === "pdo-index") {
-      assert.equal(lines.length, 933);
-      assert.equal(lines.at(-1), "2025,8,-2.71");
-      assert.ok(lines.slice(1).every((row) => Number(row.split(",")[2]) !== -9.9));
+    if (d.id === "enso-pacific") {
+      assert.equal(lines.length, 948);
+      assert.ok(lines.some((row) => row.startsWith("2025,8,") && row.endsWith(",-2.71")));
+      assert.ok(
+        lines
+          .slice(1)
+          .every((row) => row.split(",").slice(2).every((v) => !v || (Number(v) !== -9.9 && Number(v) !== -99.99))),
+      );
     }
     const lineset = new Set(lines);
     for (const row of splitCSVRecords(csv)) assert.ok(lineset.has(row));

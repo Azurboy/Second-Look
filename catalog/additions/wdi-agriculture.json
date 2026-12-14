@@ -1,0 +1,42 @@
+{
+  "id": "wdi-agriculture",
+  "name": "全球耕地禀赋、化肥投入与粮畜生产效率",
+  "group": "农业食物",
+  "org": "World Bank · FAO",
+  "period": "1961–2025",
+  "fields": [
+    "economy",
+    "year",
+    "agri_land_pct",
+    "arable_ha_pc",
+    "cereal_area_ha",
+    "cereal_prod_mt",
+    "cereal_yield_kgha",
+    "fertilizer_kgha",
+    "food_prod_idx",
+    "livestock_prod_idx",
+    "agri_emp_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "农用地比例，占土地面积的百分比",
+    "人均耕地面积，每人公顷",
+    "谷物种植面积，公顷",
+    "谷物总产量，公吨",
+    "谷物单产，每公顷千克",
+    "单位耕地化肥用量，每公顷耕地千克",
+    "食品生产指数，2014至2016年平均值为100",
+    "畜牧业生产指数，2014至2016年平均值为100",
+    "农业就业占比，占总就业的百分比"
+  ],
+  "brief": "在人均耕地持续缩减、农业劳动力不断向城市转移的半个多世纪里，地球如何养活翻了一倍多的人口？联合国粮农组织（FAO）自绿色革命前夕起持续汇总全球土地用途、谷物面积、单产、化肥施用强度与粮畜指数，使研究者能拆解现代农业增产究竟来自“开垦土地”还是“单位土地集约化”。",
+  "question": "全球谷物总产量翻倍的进程中，各大陆主要靠扩大播种面积还是靠提升单产与化肥投入？",
+  "steps": "将各经济体谷物总产量对数增长精确分解为收获面积变化与单产变化两部分，对比撒哈拉以南非洲、南亚、东亚和欧美的贡献结构及单位化肥边际产出变化。",
+  "caution": "化肥用量仅统计氮磷钾商品化肥（不含农家有机肥），谷物仅统计收获干粮的作物（不含青贮饲料与块根薯类）。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 15,
+  "plot": "cereal_yield_kgha"
+}

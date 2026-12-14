@@ -1,0 +1,40 @@
+{
+  "id": "wdi-education",
+  "name": "全球各级教育普及、师资负担与公共教育投入",
+  "group": "教育文化",
+  "org": "World Bank · UNESCO UIS",
+  "period": "1970–2025",
+  "fields": [
+    "economy",
+    "year",
+    "adult_literacy",
+    "primary_enroll",
+    "secondary_enroll",
+    "tertiary_enroll",
+    "primary_completion",
+    "pupil_teacher_ratio",
+    "edu_spend_gdp",
+    "gender_parity"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "成人识字率，占15岁及以上人口的百分比",
+    "小学毛入学率，百分比",
+    "中学毛入学率，百分比",
+    "高等教育毛入学率，百分比",
+    "小学完成率，占相应年龄组人口的百分比",
+    "小学师生比，每名教师对应的小学生人数",
+    "公共教育支出，占GDP的百分比",
+    "中小学入学性别平等指数，女生与男生毛入学率之比"
+  ],
+  "brief": "入学人数增加并不自动等于完成学业，财政拨款增加也未必转化为课堂师资改善。联合国教科文组织统计研究所（UIS）自二十世纪七十年代起按国际教育标准分类法（ISCED）统一采集全球学龄人口、各级入学、毕业、师资与财政经费，旨在完整刻画从识字扫盲到高等教育扩张的梯队漏斗。",
+  "question": "公共教育支出占 GDP 比例相近的经济体，小学师生比与完成率能相差多大？",
+  "steps": "将公共教育支出占 GDP 比重按四分位分组，在同投入水平内比较小学师生比、小学完成率与中小学性别平等指数，识别投入转化效率的离群样本。",
+  "caution": "毛入学率分子含超龄补读与留级学生，因此可能超过 100%；成人识字率仅在人口普查或专项调查年份有值。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 18,
+  "plot": "secondary_enroll"
+}

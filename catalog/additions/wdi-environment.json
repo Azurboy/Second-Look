@@ -1,0 +1,42 @@
+{
+  "id": "wdi-environment",
+  "name": "全球森林与海洋保护区、淡水资源压力、PM2.5 与资源租金",
+  "group": "地球环境",
+  "org": "World Bank · FAO · UNEP · GBD",
+  "period": "1961–2025",
+  "fields": [
+    "economy",
+    "year",
+    "forest_pct",
+    "protected_land_pct",
+    "protected_marine_pct",
+    "pm25_ugm3",
+    "freshwater_pc_m3",
+    "water_withdrawal_bcm",
+    "agri_water_pct",
+    "water_stress_pct",
+    "resource_rent_gdp_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "森林覆盖率，占土地面积的百分比",
+    "陆地保护区占比，占陆地面积的百分比",
+    "海洋保护区占比，占领海面积的百分比",
+    "细颗粒物年均暴露，每立方米微克",
+    "人均可再生内陆淡水资源，每人立方米",
+    "淡水取用总量，十亿立方米",
+    "农业用水占比，占淡水取用量的百分比",
+    "淡水资源压力，取水量占可用淡水资源的百分比",
+    "自然资源租金，占GDP的百分比"
+  ],
+  "brief": "经济增长依赖透支多少自然资本？为了把生态底线纳入宏观发展评估，联合国环境规划署、粮农组织 AQUASTAT 水资源库、全球疾病负担（GBD）空气污染组与世界银行财富核算团队分别构建了森林、保护区、淡水压力、细颗粒物暴露及矿产油气森林资源租金指标，共同勾勒各国的生态环境账本。",
+  "question": "自然资源租金占 GDP 比重较高的经济体，森林覆盖率与淡水压力在过去三十年里恶化得更快吗？",
+  "steps": "按自然资源租金占 GDP 均值分组，对比森林覆盖率净变化、淡水取用压力及人口加权 PM2.5 暴露浓度的跨期轨迹。",
+  "caution": "人均可再生内陆淡水不含上游邻国跨境流入水量；PM2.5 为卫星遥感与地面站点融合的人口加权估算值。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 9,
+  "plot": "forest_pct"
+}

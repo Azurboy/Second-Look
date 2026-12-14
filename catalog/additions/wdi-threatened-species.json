@@ -1,0 +1,32 @@
+{
+  "id": "wdi-threatened-species",
+  "name": "全球各地区受威胁哺乳动物、鸟类、鱼类与高等植物统计",
+  "group": "生物生态",
+  "org": "World Bank · IUCN Red List",
+  "period": "2018–2022",
+  "fields": [
+    "economy",
+    "year",
+    "mammals",
+    "birds",
+    "fishes",
+    "plants"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "受威胁哺乳动物，物种数",
+    "受威胁鸟类，物种数",
+    "受威胁鱼类，物种数",
+    "受威胁高等植物，物种数"
+  ],
+  "brief": "生物多样性危机在不同类群间的地理分布并不总是重合：陆地大型兽鸟受栖息地破碎化威胁，淡水与近海鱼类受水坝与过度捕捞冲击，而特有植物往往高度集中在海岛与山地热点。世界自然保护联盟（IUCN）濒危物种红色名录按地区统计易危（VU）、濒危（EN）与极危（CR）四大类群物种数，用于识别多类群交叉保护热点。",
+  "question": "受威胁哺乳动物和鸟类最多的地区，也是受威胁鱼类和高等植物最集中的地方吗？",
+  "steps": "计算四个生物类群受威胁物种数在各经济体间的斯皮尔曼秩相关，找出在植物或鱼类受威胁榜上排名远高于兽鸟排名的岛屿与热带水系热点。",
+  "caution": "同一受威胁物种若跨多个经济体分布，会同时计入各分布地，因此不可将各行直接相加作为全球独立物种总数；同时受各类群评估完整度影响。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/EN.MAM.THRD.NO?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 4,
+  "plot": "plants"
+}

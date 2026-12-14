@@ -1,0 +1,36 @@
+{
+  "id": "wdi-macroeconomy",
+  "name": "全球经济增长、通胀、国民储蓄与制造业比重",
+  "group": "经济贸易",
+  "org": "World Bank · IMF · OECD",
+  "period": "1960–2025",
+  "fields": [
+    "economy",
+    "year",
+    "gdp_per_capita_usd",
+    "gdp_growth_pct",
+    "inflation_cpi_pct",
+    "manufacturing_gdp_pct",
+    "gross_savings_gdp_pct",
+    "official_fx_rate"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "人均实际国内生产总值，2015年不变美元",
+    "实际经济增长率，年增长率百分比",
+    "消费价格通胀率，年变化百分比",
+    "制造业增加值，占GDP的百分比",
+    "国民总储蓄，占GDP的百分比",
+    "官方汇率，本币单位每美元，年平均"
+  ],
+  "brief": "二战后各国国民经济核算体系（SNA）的确立，使人类第一次能在统一框架下追踪长期增长、价格稳定、资本积累与工业化进程。本表汇集实际人均产出、经济增速、通胀率、制造业份额、国民总储蓄率与官方汇率，直接支持对追赶增长、高储蓄驱动与去工业化拐点的跨国检验。",
+  "question": "后发经济体的制造业占 GDP 比重见顶回落时，对应的人均实际 GDP 是否普遍低于早期工业国（早熟去工业化）？",
+  "steps": "找出各经济体制造业增加值占比达到历史峰值的年份及当年 2015 年不变价美元人均 GDP，比较不同工业化批次经济体的峰值高度与对应收入门槛。",
+  "caution": "官方汇率为本币兑美元名义年均值，经历货币改制或恶性通胀经济体跨期数值跨度极大，不可直接横向比大小。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 26,
+  "plot": "gdp_per_capita_usd"
+}

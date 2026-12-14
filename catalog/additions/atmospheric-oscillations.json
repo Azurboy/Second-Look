@@ -1,0 +1,34 @@
+{
+  "id": "atmospheric-oscillations",
+  "name": "全球主要大气环流遥相关与平流层风场月度序列（NAO / AO / PNA / AAO / QBO）",
+  "group": "气候气象",
+  "org": "NOAA · PSL",
+  "period": "1948–2026",
+  "fields": [
+    "year",
+    "month",
+    "nao",
+    "ao",
+    "pna",
+    "aao",
+    "qbo_wind"
+  ],
+  "units": [
+    "年份",
+    "月份",
+    "北大西洋涛动指数",
+    "北极涛动（北半球环状模）指数",
+    "太平洋—北美遥相关型指数",
+    "南极涛动（南半球环状模）指数",
+    "赤道 30 hPa 平流层纬向风速，米/秒"
+  ],
+  "brief": "中高纬度冬季为何有时极地冷空气锁在北极、有时却大举南下席卷欧亚与北美？气象学家通过气压场主成分与遥相关分析，提炼出北极涛动（AO）、北大西洋涛动（NAO）、太平洋—北美型（PNA）和南极涛动（AAO），并发现赤道上空平流层每隔约 28 个月反转一次的东西风（QBO）能跨层影响极涡稳定性。本表把对流层四大遥相关模态与平流层风场收于一处，供检验跨纬度与跨圈层大气动力学假说。",
+  "question": "赤道平流层东西风准两年交替（QBO）处于东风位相的冬季，北极涛动（AO）与北大西洋涛动（NAO）是否更常陷入负位相寒潮态？",
+  "steps": "提取北半球冬季（12–2 月）记录，计算赤道平流层 QBO 东西风周期分布，再分组比较 QBO 东风与西风年冬季 AO、NAO 及 PNA 的中位数与极端负值频率（Holton-Tan 效应检验）。",
+  "caution": "南极涛动（AAO）可靠卫星同化记录自 1979 年起才有值，此前年份为空；北大西洋涛动与北极涛动在北大西洋扇区存在空间重叠。",
+  "credit": "NOAA Physical Sciences Laboratory (PSL) & Climate Prediction Center · Coupled Monthly Climate Indices",
+  "page": "https://psl.noaa.gov/data/climateindices/list/",
+  "direct": "https://psl.noaa.gov/data/correlation/nao.data",
+  "plate": 22,
+  "plot": "nao"
+}

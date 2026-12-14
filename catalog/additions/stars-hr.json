@@ -1,0 +1,28 @@
+{
+  "id": "stars-hr",
+  "name": "96 颗邻近与明亮恒星绝对星等、表面温度与光谱分类（赫罗图档案）",
+  "group": "天文行星",
+  "org": "Harvard / Hipparcos Teaching Catalog · dslabs",
+  "period": "现代天体物理编目",
+  "fields": [
+    "star_name",
+    "spectral_type",
+    "surface_temp_k",
+    "abs_magnitude"
+  ],
+  "units": [
+    "恒星名称",
+    "哈佛光谱型（O / B / A / F / G / K / M / DA 等）",
+    "恒星有效表面温度，开尔文（K）",
+    "绝对目视星等（数值越小光度越亮）"
+  ],
+  "brief": "二十世纪初，丹麦天文学家赫茨普龙（Ejnar Hertzsprung）与美国天文学家罗素（Henry Norris Russell）各自独立把恒星的真实发光本领（绝对星等）与表面温度（颜色/光谱型）画在同一张散点图上，意外发现恒星并非随机散布，而是聚成斜贯对角线的“主序带”、右上角的红巨星以及左下角炽热却极暗的白矮星，一举揭开了恒星从氢核聚变到衰老演化的一生。本表汇集包括太阳、天狼星 B、参宿四在内的 96 颗代表性恒星，供重现这一天体物理学奠基发现。",
+  "question": "如果把全部 96 颗恒星混在一起算温度与亮度的相关性，为什么白矮星和红超巨星会掩盖主序星的严格幂律？",
+  "steps": "注意天文学绝对星等越小代表真实光度越高（每差 5 等光度相差 100 倍）。先算全样本温度对绝对星等的相关，再用无监督聚类或光谱/温等区间分离主序星、白矮星与红巨星/超巨星三支并估计主序带斜率。",
+  "caution": "样本特意兼顾了明亮巨星（如参宿四 Betelgeuse、参宿七 Rigel）与暗弱邻近红矮星、白矮星以完整展示赫罗图分支，并非固定空间体积内的无偏恒星普查。",
+  "credit": "Harvard / Hipparcos Teaching Catalog · dslabs · dslabs::stars · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/stars.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/dslabs/stars.csv",
+  "plate": 14,
+  "plot": "surface_temp_k"
+}

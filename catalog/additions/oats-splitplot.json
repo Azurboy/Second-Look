@@ -1,0 +1,28 @@
+{
+  "id": "oats-splitplot",
+  "name": "罗森姆斯特德燕麦品种与氮肥梯度裂区试验",
+  "group": "农业食物",
+  "org": "Yates (1935) · Rothamsted",
+  "period": "1930s",
+  "fields": [
+    "block",
+    "variety",
+    "nitrogen",
+    "yield"
+  ],
+  "units": [
+    "田间区组编号（I–VI）",
+    "燕麦品种",
+    "施氮水平，英担/英亩",
+    "小区产量，四分之一磅"
+  ],
+  "brief": "农业田间试验中，播种机很难在几平方米的小格子里频繁更换种子，但人工撒化肥却能轻松切分小块。英国罗森姆斯特德试验站统计学家弗兰克·耶茨（Frank Yates）在 1935 年整理这批燕麦试验，专门用来阐明“裂区设计（split-plot design）”如何防止研究者把同一整块地里的重复子块误当成独立样本。",
+  "question": "把整块田随机分给品种、再在品种块内细分氮肥梯度时，三个燕麦品种对增施氮肥的增产斜率有显著差别吗？",
+  "steps": "对比忽略主区结构（把 72 行当作完全随机独立观测）与按“区组×品种”主区聚合后的品种显著性差异，检验氮肥从 0 到 0.6cwt 的边际增产递减幅度。",
+  "caution": "品种分配在较大的主区（共 18 个主区）而非 72 个独立副区，若误用普通单层方差分析会严重低估品种比较的标准误。",
+  "credit": "Yates (1935) · Rothamsted · MASS::oats · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/oats.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/oats.csv",
+  "plate": 15,
+  "plot": "yield"
+}

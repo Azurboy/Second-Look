@@ -1,0 +1,39 @@
+district,region,water_supply,population,elevation_ft,cholera_deaths,cholera_rate_10k,all_cause_rate,pop_density,poor_rate
+Newington,Kent,Battersea,63074,-2,907,144,232,101,0.075
+Rotherhithe,Kent,Battersea,17208,0,352,205,277,19,0.143
+Bermondsey,Kent,Battersea,50900,0,836,164,267,180,0.089
+St George Southwark,Kent,Battersea,45500,0,734,161,264,66,0.134
+St Olave,Kent,Battersea,19278,2,349,181,281,114,0.079
+St Saviour,Kent,Battersea,35227,2,539,153,292,141,0.076
+Westminster,West,Battersea,64109,2,437,68,260,70,0.039
+Lambeth,Kent,Battersea,134768,3,1618,120,233,34,0.072
+Camberwell,Kent,Battersea,51704,4,504,97,197,12,0.038
+Greenwich,Kent,New River,95954,8,718,75,238,18,0.081
+Poplar,South,New River,44103,10,313,71,241,15,0.06
+Chelsea,West,Battersea,53379,12,247,46,287,62,0.067
+"Hammersmith, Brompton, Kensington and Fulham",West,Kew,68425,12,225,33,228,11,0.039
+St George East,South,New River,47334,15,199,42,289,195,0.08
+Stepney,South,New River,106988,16,501,47,242,85,0.066
+Belgrave,West,Battersea,37918,19,105,28,194,65,0.018
+Wandsworth,Kent,Battersea,48446,22,484,100,198,4,0.072
+West London,Central,New River,28829,28,278,96,302,212,0.067
+Whitechapel,South,New River,78590,28,506,64,290,194,0.075
+Lewisham,Kent,New River,32299,28,96,30,173,2,0.049
+St Martin-in-the-Fields,West,New River,24557,35,91,37,240,81,0.039
+Bethnal Green,South,New River,87263,36,789,90,239,115,0.136
+London City,Central,New River,55816,38,213,38,214,129,0.056
+East London,Central,New River,43495,42,197,45,259,284,0.088
+St James Westminster,West,Kew,36426,43,57,16,212,222,0.023
+Shoreditch,South,New River,104122,48,789,76,251,161,0.082
+St Luke,Central,New River,53234,48,183,34,276,242,0.081
+Hanover Square & Mayfair,West,Kew,33196,49,26,8,179,57,0.018
+Strand,Central,New River,44254,50,156,35,242,254,0.047
+Holborn,Central,New River,46134,53,161,35,266,235,0.034
+Hackney,North,New River,55152,55,139,25,197,14,0.074
+Clerkenwell,Central,New River,63499,63,121,19,242,202,0.057
+St Giles,Central,New River,54062,68,285,53,269,221,0.052
+Paddington,West,Kew,41267,76,35,8,197,32,0.039
+St Pancras,North,New River,160122,80,360,22,222,59,0.042
+Islington,North,New River,86761,88,187,22,200,28,0.03
+Marylebone,North,Kew,153960,100,261,17,227,102,0.043
+Hampstead,North,Kew,11572,350,9,8,202,5,0.045

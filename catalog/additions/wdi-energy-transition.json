@@ -1,0 +1,38 @@
+{
+  "id": "wdi-energy-transition",
+  "name": "全球电力普及、人均用电与清洁能源发电转型",
+  "group": "能源交通",
+  "org": "World Bank · IEA · IRENA",
+  "period": "1990–2025",
+  "fields": [
+    "economy",
+    "year",
+    "elec_access_pct",
+    "elec_kwh_pc",
+    "renew_final_pct",
+    "renew_elec_pct",
+    "hydro_elec_pct",
+    "nuclear_elec_pct",
+    "energy_net_import_pct"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "通电人口比例，占人口的百分比",
+    "人均用电量，每人每年千瓦时",
+    "可再生能源消费，占最终能源消费的百分比",
+    "可再生能源发电，占总发电量的百分比",
+    "水力发电，占总发电量的百分比",
+    "核能发电，占总发电量的百分比",
+    "能源净进口，占能源使用量的百分比"
+  ],
+  "brief": "在能源统计中，“可再生能源占比高”可能指向两种完全相反的现实：一种是缺乏电网、依赖薪柴做饭的能源贫困，另一种是风光水核高度发达的现代低碳电网。国际能源署（IEA）、国际可再生能源署（IRENA）与世界银行追踪通电率、人均用电、电源结构与能源对外依存度，正是为了区分这两场截然不同的能源转型。",
+  "question": "为什么许多终端可再生能源消费占比极高的低收入经济体，人均用电量反而极低？",
+  "steps": "对比终端可再生能源占比（含传统薪柴生物质）与电力系统内非水可再生发电占比（总可再生发电减水电占比），再检验风光核电扩张对能源净进口率的影响。",
+  "caution": "终端可再生能源消费含农村传统薪柴与生物质燃料，不可直接等同于现代清洁电力；能源净进口率为负值代表能源净出口国。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 22,
+  "plot": "elec_kwh_pc"
+}

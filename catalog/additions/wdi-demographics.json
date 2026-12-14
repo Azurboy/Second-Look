@@ -1,0 +1,40 @@
+{
+  "id": "wdi-demographics",
+  "name": "全球人口转型与生命统计面板",
+  "group": "人口健康",
+  "org": "World Bank · UN Population Division",
+  "period": "1960–2025",
+  "fields": [
+    "economy",
+    "year",
+    "population",
+    "life_expectancy",
+    "fertility_rate",
+    "birth_rate",
+    "death_rate",
+    "infant_mortality",
+    "elderly_share",
+    "dependency_ratio"
+  ],
+  "units": [
+    "来源表三位经济体代码",
+    "年份",
+    "总人口，人",
+    "出生时预期寿命，年",
+    "总和生育率，每名妇女的生育数",
+    "粗出生率，每千人出生数",
+    "粗死亡率，每千人死亡数",
+    "婴儿死亡率，每千名活产婴儿死亡数",
+    "老年人口占比，占总人口的百分比",
+    "年龄抚养比，每百名劳动年龄人口对应的被抚养人数"
+  ],
+  "brief": "为了跨国追踪人类从“高出生、高死亡”向“低生育、长寿命、老龄化”演进的人口转型过程，联合国与世界银行整合了跨越六十余年的全球生命统计面板。将生育、死亡、寿命与年龄结构并置，才能看清人口红利何时开启、抚养负担何时反转。",
+  "question": "生育率跌破更替水平与预期寿命跨过 70 岁，在不同地区谁先发生、相隔多少年？",
+  "steps": "按经济体追踪总和生育率首次低于 2.1 与预期寿命首次达到 70 岁的年份，比较先后顺序、间隔分布及婴儿死亡率下降斜率。",
+  "caution": "各国户籍登记完整度不同，部分年份来自人口普查插值与联合国模型重估；缺测留空不代表零。",
+  "credit": "World Bank World Development Indicators (WDI) · Multi-indicator panel compiled from primary UN/WHO/FAO/ITU/UNESCO/IEA series",
+  "page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "direct": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960:2025&format=json&per_page=20000",
+  "plate": 25,
+  "plot": "life_expectancy"
+}

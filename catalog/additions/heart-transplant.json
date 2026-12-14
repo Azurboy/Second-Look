@@ -1,0 +1,34 @@
+{
+  "id": "heart-transplant",
+  "name": "斯坦福大学早期人类心脏移植队列与等待期生存记录",
+  "group": "人口健康",
+  "org": "Crowley & Hu (1977) · Stanford",
+  "period": "1967–1974",
+  "fields": [
+    "accept_year",
+    "age",
+    "prior_surgery",
+    "group",
+    "wait_days",
+    "survival_days",
+    "status"
+  ],
+  "units": [
+    "入组年份（两位数，67 代表 1967）",
+    "入组年龄，岁",
+    "既往是否做过开胸搭桥手术（yes / no）",
+    "是否接受移植（treatment / control）",
+    "从入组到接受手术等待天数",
+    "从入组起算的总生存天数",
+    "随访截止时结局（alive / dead）"
+  ],
+  "brief": "1967 年人类首例心脏移植问世后，斯坦福大学医学院随即启动了备受瞩目的心脏移植临床计划，但也引发了“手术究竟延长了生命，还是仅仅挑出了能撑过等待期的较轻患者”的激烈医学争论。统计学家克劳利与胡（Crowley & Hu, 1977）整理了 1967–1974 年间全部 103 名候选患者的入组、等待供体天数与生存结局，由此催生了现代生存分析中处理“时间依赖协变量”与“永生时间偏倚（immortal time bias）”的核心方法。",
+  "question": "如果直接对比已移植组与未移植组的平均生存天数，为什么会严重夸大移植疗效（永生时间偏倚）？",
+  "steps": "对比朴素分组生存率与控制等待天数后的结果：注意未移植组包含许多刚入组几天还没等到供体就去世的危重病人，而移植组根据定义至少活过了等待期（wait_days）。尝试用界标分析（如仅比较入组满 30 天仍存活的患者）重估生存差异。",
+  "caution": "随访截止时仍存活（alive）患者的 survival_days 为右删失时间，不可直接当作死亡寿命；且是否等到供体并非随机分配。",
+  "credit": "Crowley & Hu (1977) · Stanford · openintro::heart_transplant · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/heart_transplant.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/heart_transplant.csv",
+  "plate": 25,
+  "plot": "survival_days"
+}

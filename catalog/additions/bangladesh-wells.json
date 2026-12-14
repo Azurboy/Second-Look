@@ -1,0 +1,30 @@
+{
+  "id": "bangladesh-wells",
+  "name": "孟加拉国阿莱哈扎尔 3,020 户家庭高砷地下水改井决策调查",
+  "group": "地球环境",
+  "org": "Columbia Earth Institute · Gelman et al. (2004)",
+  "period": "2000–2002",
+  "fields": [
+    "switched",
+    "arsenic_100ug",
+    "dist_meters",
+    "edu_years",
+    "community_org"
+  ],
+  "units": [
+    "随访时是否改用安全水井（yes / no）",
+    "原自家管井砷浓度，百微克/升（0.5 即 50 μg/L 安全上限）",
+    "距最近已知安全水井的步行距离，米",
+    "户主受教育年限，年",
+    "家庭成员是否参与社区组织（yes / no）"
+  ],
+  "brief": "二十世纪末，孟加拉国数百万口为避免地表水霍乱而打下的浅层手压管井，被意外查出天然沉积物溶出的剧毒类金属“砷”严重超标，酿成人类历史上最大规模的饮水慢性中毒危机。哥伦比亚大学地球研究所与孟加拉科研团队逐井化验并漆上红（超标）绿（安全）标识，随后回访了阿莱哈扎尔地区 3,020 户红标井家庭，旨在查明风险严重度、步行挑水距离与教育水平如何共同左右农户的生死改井决策。",
+  "question": "当最近的安全水井远在 100 米开外时，多高的井水砷超标程度才能抵消每天远路挑水的阻力？",
+  "steps": "按距离分箱（<25m、25–50m、50–100m、>100m）与砷浓度对数分层计算家庭实际改井率（switched='yes'），检验距离与砷浓度、户主教育年限之间是否存在交互非线性效应。",
+  "caution": "本表仅纳入基线井水砷浓度超过孟加拉国国家安全标准（50 微克/升，即表内 arsenic > 0.5）的 3,020 户危险井家庭，不含原本安全的水井户。",
+  "credit": "Columbia Earth Institute · Gelman et al. (2004) · carData::Wells · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/Wells.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Wells.csv",
+  "plate": 7,
+  "plot": "arsenic_100ug"
+}

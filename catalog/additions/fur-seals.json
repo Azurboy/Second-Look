@@ -1,0 +1,38 @@
+{
+  "id": "fur-seals",
+  "name": "南非海角毛皮海豹体重与主要内脏器官异速生长解剖记录",
+  "group": "海洋水文",
+  "org": "Stewardson et al. · Cape Fur Seal Study",
+  "period": "海洋哺乳类解剖样本",
+  "fields": [
+    "age_months",
+    "body_kg",
+    "heart_g",
+    "lung_g",
+    "liver_g",
+    "spleen_g",
+    "stomach_g",
+    "kidneys_g",
+    "intestines_g"
+  ],
+  "units": [
+    "估计月龄，月",
+    "总体重，千克",
+    "心脏重，克",
+    "肺重，克",
+    "肝脏重，克",
+    "脾脏重，克",
+    "胃重，克",
+    "双肾总重，克",
+    "肠道重，克"
+  ],
+  "brief": "海角毛皮海豹（Arctocephalus pusillus pusillus）需要在冰冷的本格拉寒流海域反复深潜捕鱼，其心肺循环、肝脏代谢与脾脏储血系统的发育比例直接决定了潜水生理极限。海洋生物学家斯特沃德森（C. L. Stewardson）团队利用渔业误捕标本系统测量了从幼兽到成年海豹各脏器的精确重量，为海洋哺乳动物器官异速生长（allometry）提供了珍贵的实测剖面。",
+  "question": "海洋潜水哺乳动物从幼崽长成百公斤成体时，储存氧气的血液库（脾脏）和动力泵（心脏、肺）哪个相对体重的增长指数最高？",
+  "steps": "在双对数坐标下对心脏、肺、肝脏、脾脏、双肾等器官质量分别关于总体重（body_kg）做幂律异速生长拟合（organ = a * body^b），比较哪些器官呈等速生长（b≈1）、哪些呈负异速（b<1）以及脾脏的极端离散性。",
+  "caution": "样本来自渔网误捕或搁浅解剖的 30 头个体，脾脏在潜水应激收缩与舒张状态下储血重量变化极大。",
+  "credit": "Stewardson et al. · Cape Fur Seal Study · DAAG::cfseal · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/cfseal.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/cfseal.csv",
+  "plate": 0,
+  "plot": "heart_g"
+}

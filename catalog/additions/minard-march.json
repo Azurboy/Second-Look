@@ -1,0 +1,30 @@
+{
+  "id": "minard-march",
+  "name": "米纳尔 1812 年拿破仑侵俄大军进军与寒冬撤退兵力折损轨迹",
+  "group": "历史社会",
+  "org": "Charles Joseph Minard (1869)",
+  "period": "1812–1813",
+  "fields": [
+    "corps_group",
+    "direction",
+    "longitude",
+    "latitude",
+    "troops"
+  ],
+  "units": [
+    "军团支路编号（1 主力 / 2 与 3 侧翼支队）",
+    "行军方向（A 进攻向东 / R 撤退向西）",
+    "轨迹点经度，东经（°）",
+    "轨迹点纬度，北纬（°）",
+    "该节点存留兵力，人"
+  ],
+  "brief": "1869 年，88 岁的法国退休土木工程师查尔斯·约瑟夫·米纳尔（Charles Joseph Minard）绘制了统计图形史上公认的巅峰杰作——拿破仑 1812 年俄罗斯战役流向图，在一张纸上同时融合了地理经纬、进退方向、三路军团分合、兵力宽度衰减与撤退严寒气温，借此发出反战警世之音。将图中精确量化的 51 个兵力坐标节点还原为数据表，读者会发现一个反直觉的历史事实：远在冬天降雪之前，拿破仑的绝大部分士兵已经在向东进军的酷暑、饥饿、逃亡与斑疹伤寒中消耗殆尽。",
+  "question": "拿破仑主力从渡过涅曼河的 42.2 万人锐减到活着退回的 1 万人——兵力绝对折损最多的是严寒撤退阶段，还是盛夏秋初向莫斯科推进的进军阶段？",
+  "steps": "筛选主力支路（corps_group=1），分别计算进攻阶段（direction='A'，从起点至到达莫斯科）和撤退阶段（direction='R'，从莫斯科退回边境）损失的绝对兵力与相对损耗比例，破除“法军主要死于俄罗斯寒冬撤退”的常见直觉误区。",
+  "caution": "三个支路（group 1/2/3）在途中曾分兵与汇合，不可把不同支路同经度的各行直接相加或按全表行序简单相减。",
+  "credit": "Charles Joseph Minard (1869) · HistData::Minard.troops · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Minard.troops.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Minard.troops.csv",
+  "plate": 17,
+  "plot": "troops"
+}

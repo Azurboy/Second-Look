@@ -1,0 +1,40 @@
+{
+  "id": "nightingale",
+  "name": "南丁格尔克里米亚战争英军野战医院月度死因档案",
+  "group": "人口健康",
+  "org": "Florence Nightingale (1858)",
+  "period": "1854–1856",
+  "fields": [
+    "date",
+    "year",
+    "month",
+    "army_size",
+    "disease_deaths",
+    "wound_deaths",
+    "other_deaths",
+    "disease_rate",
+    "wound_rate",
+    "other_rate"
+  ],
+  "units": [
+    "月份起始日",
+    "年份",
+    "英文月份",
+    "当月平均在编兵力，人",
+    "可预防传染病死亡人数",
+    "战伤死亡人数",
+    "其他原因死亡人数",
+    "折合年化每千人传染病死亡率",
+    "折合年化每千人战伤死亡率",
+    "折合年化每千人其他死亡率"
+  ],
+  "brief": "克里米亚战争期间，英军在斯库台野战医院成批死去，军方高层却习以为常。弗洛伦斯·南丁格尔（Florence Nightingale）与医学统计学家威廉·法尔合作，系统整理了 1854 年 4 月至 1856 年 3 月连续 24 个月的兵力与分类死因，并发明著名的“鸡冠花玫瑰图”呈交维多利亚女王与议会，证明真正杀死士兵的不是俄军炮火而是恶劣卫生导致的斑疹伤寒、霍乱与痢疾，由此推动了现代医院卫生改革。",
+  "question": "1855 年 3 月卫生委员会进驻清理医院排污前后，英军传染病死亡率相对于战伤死亡率下降了多少倍？",
+  "steps": "以 1855 年 3 月为界将 24 个月拆分为前后两期（各 12 个月），用兵力加权和月度中位数两种口径对比传染病、战伤与其他死因的变化，并核验表内年化千人率的计算公式。",
+  "caution": "1855 年春暖气温回升与前线补给改善与卫生清理同时发生，单组前后对比存在季节与战局混杂。",
+  "credit": "Florence Nightingale (1858) · HistData::Nightingale · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Nightingale.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv",
+  "plate": 25,
+  "plot": "disease_rate"
+}

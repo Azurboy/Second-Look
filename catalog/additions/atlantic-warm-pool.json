@@ -1,0 +1,30 @@
+{
+  "id": "atlantic-warm-pool",
+  "name": "热带南北大西洋海温距平与西半球暖池月度序列",
+  "group": "海洋水文",
+  "org": "NOAA · PSL",
+  "period": "1948–2026",
+  "fields": [
+    "year",
+    "month",
+    "tna_sst",
+    "tsa_sst",
+    "warm_pool_area"
+  ],
+  "units": [
+    "年份",
+    "月份",
+    "热带北大西洋海温距平，°C",
+    "热带南大西洋海温距平，°C",
+    "西半球高于 28.5°C 暖池面积距平，百万平方千米"
+  ],
+  "brief": "热带大西洋南北两侧的海温温差决定了赤道辐合带（ITCZ）的南北摆动，直接牵动巴西东北部与西非萨赫勒地带的旱涝，而加勒比海至墨西哥湾一带高于 28.5°C 的“西半球暖池”则是大西洋飓风季的热力引擎。NOAA 物理科学实验室整理这三组同源海温与暖池序列，专门用于追踪大西洋热力异常如何驱动极端天气。",
+  "question": "热带北大西洋与南大西洋的海温异常是同相升降，还是常呈跨赤道跷跷板反向变化？",
+  "steps": "计算热带北大西洋（TNA）与热带南大西洋（TSA）的跨赤道温差梯度及逐月相关性，检验春季温差梯度在夏季西半球暖池面积扩张中的预示作用。",
+  "caution": "暖池面积以 28.5°C 等温线界定，冬季基数极小而夏秋基数大，季节内距平振幅呈强烈非对称。",
+  "credit": "NOAA Physical Sciences Laboratory (PSL) & Climate Prediction Center · Coupled Monthly Climate Indices",
+  "page": "https://psl.noaa.gov/data/climateindices/list/",
+  "direct": "https://psl.noaa.gov/data/correlation/tna.data",
+  "plate": 7,
+  "plot": "tna_sst"
+}

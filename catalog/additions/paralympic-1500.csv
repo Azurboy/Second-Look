@@ -1,0 +1,83 @@
+year,host_city,competition,division,athlete_country,time_minutes
+1896,Athens,Olympic,Men,Australia,4.553333333
+1900,Paris,Olympic,Men,Great Britain,4.103333333
+1904,St Louis,Olympic,Men,USA,4.09
+1908,London,Olympic,Men,USA,4.056666667
+1912,Stockholm,Olympic,Men,Great Britain,3.946666667
+1920,Antwerp,Olympic,Men,Great Britain,4.03
+1924,Paris,Olympic,Men,Finland,3.893333333
+1928,Amsterdam,Olympic,Men,Finland,3.886666667
+1932,Los Angeles,Olympic,Men,Italy,3.853333333
+1936,Berlin,Olympic,Men,New Zealand,3.796666667
+1948,London,Olympic,Men,Sweden,3.83
+1952,Helsinki,Olympic,Men,Luxembourg,3.753333333
+1956,Melbourne,Olympic,Men,Ireland,3.686666667
+1960,Rome,Olympic,Men,Australia,3.593333333
+1964,Tokyo,Olympic,Men,New Zealand,3.635
+1968,Mexico City,Olympic,Men,Kenya,3.581833333
+1972,Munich,Olympic,Men,Finland,3.605
+1972,Munich,Olympic,Women,Soviet Union,4.023
+1976,Montreal,Olympic,Men,New Zealand,3.652833333
+1976,Montreal,Olympic,Women,Soviet Union,4.091333333
+1980,Moscow,Olympic,Men,Great Britain,3.64
+1980,Moscow,Olympic,Women,Soviet Union,3.943333333
+1984,Los Angeles,Olympic,Men,Great Britain,3.542166667
+1984,New York,T11,Men,Great Britain,4.312166667
+1984,New York,T12,Men,Sweden,4.254666667
+1984,New York,T13,Men,Great Britain,4.241833333
+1984,Los Angeles,Olympic,Women,Italy,4.054166667
+1984,New York,T11,Women,Austria,5.626666667
+1984,New York,T12,Women,Canada,5.568666667
+1984,New York,T13,Women,Poland,5.239166667
+1988,Seoul,Olympic,Men,Kenya,3.599333333
+1988,Seoul,T11,Men,Great Britain,4.1625
+1988,Seoul,T12,Men,Spain,4.092166667
+1988,Seoul,T13,Men,Great Britain,4.1855
+1988,Seoul,Olympic,Women,Romania,3.899333333
+1988,Seoul,T11,Women,Unified Team,5.2415
+1992,Barcelona,Olympic,Men,Spain,3.668666667
+1992,Barcelona,T11,Men,Portugal,4.297
+1992,Barcelona,T12,Men,Great Britain,3.938833333
+1992,Barcelona,T13,Men,France,4.037333333
+1992,Barcelona,Olympic,Women,Algeria,3.921666667
+1992,Barcelona,T11,Women,Czechoslovakia,5.133833333
+1992,Barcelona,T12,Women,Unified Team,4.797666667
+1996,Atlanta,Olympic,Men,Algeria,3.596333333
+1996,Atlanta,T11,Men,Portugal,4.142
+1996,Atlanta,T12,Men,Spain,4.019833333
+1996,Atlanta,T13,Men,Panama,3.958833333
+1996,Atlanta,Olympic,Women,Russian Federation,4.013833333
+1996,Atlanta,T12,Women,Russian Federation,4.852833333
+2000,Sydney,Olympic,Men,Kenya,3.5345
+2000,Sydney,T11,Men,Portugal,4.168833333
+2000,Sydney,T12,Men,Spain,4.226666667
+2000,Sydney,T13,Men,Tunisia,3.9495
+2000,Sydney,Olympic,Women,Algeria,4.085
+2000,Sydney,T12,Women,Russian Federation,4.827333333
+2004,Athens,Olympic,Men,Morocco,3.569833333
+2004,Athens,T11,Men,Morocco,4.143
+2004,Athens,T13,Men,Tunisia,3.8515
+2004,Athens,Olympic,Women,Great Britain,3.965
+2004,Athens,T12,Women,Russian Federation,4.604833333
+2008,Beijing,Olympic,Men,Kenya,3.551833333
+2008,Beijing,T11,Men,China,4.1675
+2008,Beijing,T13,Men,Kenya,4.101833333
+2008,Beijing,Olympic,Women,Kenya,4.0005
+2008,Beijing,T13,Women,Tunisia,4.233333333
+2012,London,Olympic,Men,Algeria,3.568
+2012,London,T11,Men,Kenya,3.972833333
+2012,London,T13,Men,Tunisia,3.805166667
+2012,London,Olympic,Women,Bahrain,4.179
+2012,London,T12,Women,Russian Federation,4.6275
+2016,Rio de Janeiro,Olympic,Men,USA,3.833333333
+2016,Rio de Janeiro,T11,Men,Kenya,4.054166667
+2016,Rio de Janeiro,T13,Men,Algeria,3.804833333
+2016,Rio de Janeiro,Olympic,Women,Kenya,4.148666667
+2016,Rio de Janeiro,T11,Women,China,4.648666667
+2016,Rio de Janeiro,T13,Women,Tunisia,4.3575
+2020,Tokyo,Olympic,Men,Norway,3.472
+2020,Tokyo,T11,Men,Brazil,3.96
+2020,Tokyo,T13,Men,Russian Paralympic Committee,3.900666667
+2020,Tokyo,Olympic,Women,Kenya,3.885166667
+2020,Tokyo,T11,Women,Mexico,4.623333333
+2020,Tokyo,T13,Women,Ethiopia,4.387333333

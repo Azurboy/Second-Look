@@ -1,0 +1,32 @@
+{
+  "id": "mayer-moon",
+  "name": "托比亚斯·迈耶 1748 年月球天平动与马尼留斯环形山 27 次超定观测",
+  "group": "天文行星",
+  "org": "Tobias Mayer (1750)",
+  "period": "1748–1749",
+  "fields": [
+    "obs_id",
+    "mayer_group",
+    "y_term",
+    "x1_coeff",
+    "x2_coeff",
+    "x3_coeff"
+  ],
+  "units": [
+    "观测方程编号（1–27）",
+    "迈耶三分法分组（I / II / III）",
+    "观测月球位置偏差常数项",
+    "第一未知数（平均经度修正）系数",
+    "第二未知数（赤道倾角）系数",
+    "第三未知数（交点位置）系数"
+  ],
+  "brief": "18 世纪以前，科学家面对带有测量误差的多余观测时甚至不敢把它们合在一起算，生怕不同观测的误差彼此污染，通常只挑“最满意的 3 次观测”去解 3 个未知数。1750 年，德国天文学家托比亚斯·迈耶（Tobias Mayer）为精确测定月球自转轴倾角与天平动，连续 27 个夜晚测量月球表面马尼留斯（Manilius）环形山坐标，首创将 27 个超定方程按未知数系数正负分成三组相加抵消随机误差——科学史家斯蒂格勒称其为人类误差统计学的真正破晓。",
+  "question": "在勒让德与高斯发明“最小二乘法”半个多世纪前，迈耶把 27 个方程分成三组相加求出的解，与现代最小二乘解相差多少？",
+  "steps": "按迈耶原表的 Group（I、II、III 各 9 个方程）分别对 Y、X1、X2、X3 求和解三元一次方程组，再与现代普通最小二乘（OLS）及最小一乘（L1）回归估计的三个参数及残差平方和精确对比。",
+  "caution": "X1 系数在所有方程中恒为 -1（相当于带负号的截距项），拟合线性模型时切勿额外重复添加常数截距列。",
+  "credit": "Tobias Mayer (1750) · HistData::Mayer · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Mayer.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Mayer.csv",
+  "plate": 12,
+  "plot": "y_term"
+}

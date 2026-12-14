@@ -1,0 +1,32 @@
+{
+  "id": "paralympic-1500",
+  "name": "奥运会与残奥会 1500 米历届金牌成绩演进（田径跑者与 T54 竞速轮椅）",
+  "group": "体育竞技",
+  "org": "IOC · IPC · OpenIntro",
+  "period": "1896–2020",
+  "fields": [
+    "year",
+    "host_city",
+    "competition",
+    "division",
+    "athlete_country",
+    "time_minutes"
+  ],
+  "units": [
+    "赛事举办年份",
+    "主办城市",
+    "组别类型（Olympic 奥运田径跑 / Paralympic T54 残奥竞速轮椅）",
+    "性别组（Men 男子 / Women 女子）",
+    "夺金运动员代表队",
+    "夺冠完赛用时，十进制分钟"
+  ],
+  "brief": "在大众刻板印象中，残奥会成绩似乎总慢于健全人奥运会；但在中长距离赛道上，人机工程学与运动训练的结合书写了惊人的逆转。本表整理了自 1896 年雅典首届现代奥运会以来的男女 1500 米田径金牌成绩，以及自 1984 年设立 T54 级（脊髓损伤等躯干上肢发力级别）轮椅竞速以来的残奥会 1500 米金牌用时，直观展现了二十世纪九十年代竞速轮椅技术革命如何让轮椅选手大幅超越人类奔跑的速度极限。",
+  "question": "残奥会 T54 竞速轮椅 1500 米冠军是在哪一届首次反超同届奥运会男子与女子 1500 米田径长跑金牌成绩的，此后领先了多少秒？",
+  "steps": "筛选 1984 年以来奥运会与残奥会同届举办的年份，按性别配对比较 Olympic 田径跑与 Paralympic T54 轮椅竞速的夺冠分钟数（换算为秒），计算两者进步斜率与交叉反超年份。",
+  "caution": "田径跑步主要受人体生理与跑道材质限制，而 T54 轮椅竞速同时融合了碳纤维三轮竞速轮椅空气动力学、转向手套与生物力学器材革新，两者不可作单纯体能对比。",
+  "credit": "IOC · IPC · OpenIntro · openintro::paralympic_1500 · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/paralympic_1500.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/paralympic_1500.csv",
+  "plate": 28,
+  "plot": "time_minutes"
+}

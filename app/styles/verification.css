@@ -118,3 +118,31 @@
 .reviewTabs {
   margin: 12px 0 14px;
 }
+
+.fieldChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding-top: 2px;
+}
+.fieldChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #f1f4f0;
+  border: 1px solid #dfe5de;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.fieldChip code {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-size: 12px;
+}
+.fieldChip em {
+  font-style: normal;
+  color: #556058;
+}
+

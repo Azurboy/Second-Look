@@ -17,7 +17,7 @@ export function Profile({ d }: { d: Dataset }) {
       <p className="context">{d.brief}</p>
       <dl>
         <div>
-          <dt>数据来源</dt>
+          <dt>谁采集整理</dt>
           <dd>
             <a href={d.page} target="_blank" rel="noopener noreferrer">
               {d.source}
@@ -26,7 +26,7 @@ export function Profile({ d }: { d: Dataset }) {
           </dd>
         </div>
         <div>
-          <dt>采集与整理</dt>
+          <dt>采集与信息</dt>
           <dd>{d.collection}</dd>
         </div>
         <div>
@@ -34,8 +34,19 @@ export function Profile({ d }: { d: Dataset }) {
           <dd>
             {d.rowUnit}。
             <span>
-              本站收录 {num(d.rows)} 行。{d.fields.includes("economy") && "缺测年份未补齐。"}
+              本站收录 {num(d.rows)} 行（{d.coverage}）。{d.fields.includes("economy") && "缺测年份未补齐。"}
             </span>
+          </dd>
+        </div>
+        <div>
+          <dt>表内字段</dt>
+          <dd className="fieldChips">
+            {d.fields.map((f, idx) => (
+              <span key={f} className="fieldChip">
+                <code>{f}</code>
+                <em>{d.units[idx]}</em>
+              </span>
+            ))}
           </dd>
         </div>
       </dl>

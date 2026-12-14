@@ -1,0 +1,38 @@
+{
+  "id": "greenhouse-gases",
+  "name": "全球四大温室气体大气浓度与不确定度（CO₂ / CH₄ / N₂O / SF₆）",
+  "group": "气候气象",
+  "org": "NOAA · GML",
+  "period": "1959–2025",
+  "fields": [
+    "year",
+    "co2_ppm",
+    "co2_unc",
+    "ch4_ppb",
+    "ch4_unc",
+    "n2o_ppb",
+    "n2o_unc",
+    "sf6_ppt",
+    "sf6_unc"
+  ],
+  "units": [
+    "年份",
+    "二氧化碳年均摩尔分数，ppm",
+    "二氧化碳年均不确定度，ppm",
+    "甲烷年均干空气摩尔分数，ppb",
+    "甲烷不确定度，ppb",
+    "氧化亚氮年均干空气摩尔分数，ppb",
+    "氧化亚氮不确定度，ppb",
+    "六氟化硫年均干空气摩尔分数，ppt",
+    "六氟化硫不确定度，ppt"
+  ],
+  "brief": "1958 年基林（Charles David Keeling）在夏威夷冒纳罗亚火山启动高精度二氧化碳连续观测，揭开了人类直接监测全球大气化学组成变化的序幕；此后美国国家海洋和大气管理局（NOAA）逐步将全球海洋边界层采样网扩展至甲烷、氧化亚氮和强温室工业气体六氟化硫。将四种长寿命温室气体置于同一时间轴，可对比它们各自的加速拐点与停滞期。",
+  "question": "在二氧化碳持续加速上升的背景下，大气甲烷浓度为何曾在 1999–2006 年间一度几乎停止增长？",
+  "steps": "对四种气体分别计算逐年一阶差分（年增量）与滚动五年斜率，对照各年测量不确定度，检验甲烷停滞期与 2007 年后重新加速相对于 CO₂、N₂O、SF₆ 的异常程度。",
+  "caution": "CO₂ 自 1959 年起有冒纳罗亚连续记录，CH₄（1984 起）、N₂O（2001 起）与 SF₆（1998 起）为全球海洋边界层网络启用后的年度均值；浓度不等同于当年排放量。",
+  "credit": "NOAA Global Monitoring Laboratory (GML) · Keeling, Tans, Lan et al. · Global Greenhouse Gas Reference Network",
+  "page": "https://gml.noaa.gov/ccgg/trends/",
+  "direct": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv",
+  "plate": 31,
+  "plot": "co2_ppm"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "seal-tracks",
+  "name": "东北太平洋北方象海豹远洋觅食迁徙空间位移矢量场",
+  "group": "海洋水文",
+  "org": "Brillinger & Stewart (1998)",
+  "period": "卫星追踪平滑场",
+  "fields": [
+    "latitude",
+    "longitude",
+    "delta_lat",
+    "delta_long"
+  ],
+  "units": [
+    "网格纬度，北纬（°）",
+    "网格经度，西经为负（°）",
+    "纬度方向位移分量，度",
+    "经度方向位移分量，度"
+  ],
+  "brief": "北方象海豹（Mirounga angustirostris）每年要从美国加州海岸孤岛出发，独自横跨数千公里东北太平洋往返觅食。统计学家大卫·布里林格（David Brillinger）与海洋生物学家布伦特·斯图尔特合作，利用系在海豹身上的早期地理定位记录仪追踪其远洋路线，并将散乱的海洋轨迹重建成这套 1,155 点二维矢量场，用以研究大型海洋动物如何在无地标的深海中定向航行。",
+  "question": "象海豹离开加州海岸繁殖地往返北太平洋深海觅食区时，哪个纬度带的西向迁徙速度最快、路径最收束？",
+  "steps": "由经纬度位移分量（注意经度每度实际球面距离随 cos(lat) 收缩）计算每个网格点的真实球面位移速率与航向角，按纬度带和离岸经度剖面识别高速迁徙通道与远洋停留觅食涡旋区。",
+  "caution": "表内数值是统计学家由卫星标签轨迹在规则经纬网格上拟合出的局部平滑矢量场，相邻网格点之间具有强空间平滑相关。",
+  "credit": "Brillinger & Stewart (1998) · ggplot2::seals · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/seals.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/seals.csv",
+  "plate": 0,
+  "plot": "delta_long"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "playfair-wheat",
+  "name": "普莱费尔 1565–1821 年英国小麦价格与熟练技工周薪三百年对照",
+  "group": "经济贸易",
+  "org": "William Playfair (1821)",
+  "period": "1565–1821",
+  "fields": [
+    "year",
+    "wheat_shillings",
+    "weekly_wage_shillings"
+  ],
+  "units": [
+    "五年期起始年份",
+    "每夸脱（Quarter）小麦价格，先令",
+    "优秀熟练工匠（机械/木铁匠）周薪，先令"
+  ],
+  "brief": "1821 年，现代统计图表之父威廉·普莱费尔（William Playfair）在伦敦出版《致农业家的信》，为了反驳当时“英国粮食在过去两百多年越来越买不起”的流行说法，他创造性地在同一张图上用深色柱条画出每五年平均的小麦价格、用平滑曲线画出“优秀熟练工匠”的周薪，跨越伊丽莎白一世至乔治四世整整两个半世纪。这也是人类历史上最早将名义物价与名义工资并置以呈现“实际购买力”的定量经济史档案。",
+  "question": "拿破仑战争时期（1800 年前后）英国名义工资创下历史新高，但一名熟练工匠一周工资能买到的小麦比两百年前多了还是少了？",
+  "steps": "用每周先令工资除以每夸脱小麦先令价格，构造跨越 256 年的“实物小麦购买力工资（每周可购多少夸脱小麦）”，找出名义价格通胀最剧烈的时期与工匠实际粮食购买力的最低谷和长期改善拐点。",
+  "caution": "最后三行（1810、1815、1820–1821）工匠周薪列为空（普莱费尔原图在此处工资曲线终止），不可外推填补；名义先令未计入货币含银量与战时纸币贬值。",
+  "credit": "William Playfair (1821) · HistData::Wheat · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Wheat.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Wheat.csv",
+  "plate": 15,
+  "plot": "wheat_shillings"
+}

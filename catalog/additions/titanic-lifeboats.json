@@ -1,0 +1,36 @@
+{
+  "id": "titanic-lifeboats",
+  "name": "泰坦尼克号 18 艘救生艇下水时刻、左右舷与实载性别船员构成",
+  "group": "历史社会",
+  "org": "British Wreck Commissioner's Inquiry (1912)",
+  "period": "1912-04-15",
+  "fields": [
+    "launch_utc",
+    "side",
+    "boat_id",
+    "crew_aboard",
+    "male_passengers",
+    "women_children",
+    "total_aboard",
+    "capacity"
+  ],
+  "units": [
+    "救生艇下水时刻",
+    "下水船舷（Port 左舷 / Starboard 右舷）",
+    "救生艇编号（1–16 及折叠艇 C、D）",
+    "艇上男性船员人数",
+    "艇上男性乘客人数",
+    "艇上妇女与儿童人数",
+    "实载总人数",
+    "救生艇额定载客上限"
+  ],
+  "brief": "人们熟知泰坦尼克号“妇孺优先”的逃生原则，却很少追问为什么全船救生艇明明有 1,100 多个额定座位，最终却空着四百多个位置放下了水？1912 年英国默西勋爵海难调查委员会逐艇核查了 18 艘下水救生艇的指挥记录：原来负责右舷的大副默多克将船长命令理解为“妇孺优先（若周围已无妇孺则允许男子登艇填满座位）”，而负责左舷的二副莱托勒则严格执行为“仅限妇孺（哪怕艇未坐满也拒绝男性乘客上船）”——左右两舷截然相反的数据对比，揭示了灾难现场规则解释的生死之差。",
+  "question": "为什么右舷救生艇载满了不少男性乘客且满载率更高，而左舷救生艇宁可空着几十个座位也几乎不让男性乘客登艇？",
+  "steps": "按左舷（Port，由二副莱托勒指挥）与右舷（Starboard，由大副默多克指挥）分组，对比两组救生艇的男性乘客占比（male_passengers / total_aboard）、空置座位率（1 - total_aboard / capacity）以及随下水时间推延（00:45 至 02:05）满载率的变化趋势。",
+  "caution": "仅含在沉船前按序吊放下水的 18 艘救生艇（总额定 1,113 座，实载 700 人），不含最后随船甲板被海水冲走倾覆的 A、B 两艘折叠艇。",
+  "credit": "British Wreck Commissioner's Inquiry (1912) · vcd::Lifeboats · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcd/Lifeboats.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/Lifeboats.csv",
+  "plate": 20,
+  "plot": "total_aboard"
+}
