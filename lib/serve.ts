@@ -3,9 +3,11 @@ import { readRows } from "./rows";
 import { mission } from "./mission";
 import { sample } from "./tasks";
 import { directory, resolveDataset, Problem, failure, type Args } from "./protocol";
-export function investigation(a: Args) {
-  const { plate, trend, ...metadata } = resolveDataset(a);
-  const opts = questions(resolveDataset(a)),
+
+export async function investigation(a: Args) {
+  const ds = resolveDataset(a);
+  const { plate, trend, ...metadata } = ds;
+  const opts = questions(ds),
     i = opts.findIndex((x) => x.lane === (a.lane || "question"));
   if (i < 0) throw new Problem("无效任务方向。");
   const meta = {
@@ -24,17 +26,18 @@ export function investigation(a: Args) {
     case "csv":
       return sample(metadata.id);
     case "rows":
-      return readRows(a);
+      return await readRows(a);
     case "markdown":
-      return mission(resolveDataset(a), sample(metadata.id), i);
+      return mission(ds, sample(metadata.id), i);
     default:
       throw new Problem("format 无效。");
   }
 }
-export function serve(req: Request, isCatalog = false) {
+
+export async function serve(req: Request, isCatalog = false) {
   try {
     const a = Object.fromEntries(new URL(req.url).searchParams);
-    const v = isCatalog ? directory(a) : investigation(a);
+    const v = isCatalog ? directory(a) : await investigation(a);
     const text = typeof v === "string" ? v : JSON.stringify(v);
     const isCSV = typeof v === "string" && a.format === "csv";
     const mime = typeof v === "string" ? (isCSV ? "text/csv" : "text/markdown") : "application/json";
@@ -44,11 +47,12 @@ export function serve(req: Request, isCatalog = false) {
       "X-Content-Type-Options": "nosniff",
     });
     if (isCSV) headers.set("Content-Disposition", 'attachment; filename="' + a.dataset + '.csv"');
-    return cached(req, headers, text);
+    return await cached(req, headers, text);
   } catch (e) {
     return failure(e);
   }
 }
+
 async function cached(req: Request, headers: Headers, text: string) {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
   const tag = '"' + Array.from(hash, (x) => x.toString(16).padStart(2, "0")).join("") + '"';

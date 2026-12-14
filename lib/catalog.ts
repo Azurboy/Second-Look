@@ -1,6 +1,9 @@
 import archive from "./archive.json";
 import papers from "./community-papers.json";
 import scripts from "./examples.json";
+import { kinds, type VerificationSummary } from "./taxonomy";
+
+export { kinds };
 export type Id = string;
 export const groups = [
   "全部数据",
@@ -29,8 +32,21 @@ export function lookup(id: string) {
 export function match(d: Dataset, q: string) {
   return (
     !q ||
-    [d.name, d.group, d.id, d.question, d.org, d.credit, d.period, d.source, d.brief, d.collection, d.rowUnit,
-      ...d.studies.map((s) => s.citation), d.id.replaceAll("-", ".")]
+    [
+      d.name,
+      d.group,
+      d.id,
+      d.question,
+      d.org,
+      d.credit,
+      d.period,
+      d.source,
+      d.brief,
+      d.collection,
+      d.rowUnit,
+      ...d.studies.map((s) => s.citation),
+      d.id.replaceAll("-", "."),
+    ]
       .join(" ")
       .toLowerCase()
       .includes(q.trim().toLowerCase())
@@ -39,7 +55,12 @@ export function match(d: Dataset, q: string) {
 export const groupCounts = groups.map((group, i) =>
   i ? catalog.filter((d) => d.group === group).length : catalog.length,
 );
-export const kinds = ["探索发现", "复现分析", "未发现规律"] as const;
+
+export interface RelatedDatasetRef {
+  dataset: Id;
+  version: string;
+}
+
 export interface RecordInput {
   dataset: Id;
   version?: string | null;
@@ -55,7 +76,12 @@ export interface RecordInput {
   code: string;
   evidence: string;
   kind: string;
+  parent_id?: string;
+  parent_revision?: number;
+  related_datasets?: RelatedDatasetRef[];
+  next_question?: string;
 }
+
 export interface Finding extends RecordInput {
   id: string;
   created: number;
@@ -67,7 +93,9 @@ export interface Finding extends RecordInput {
   receipt?: string;
   revision?: number;
   latest?: number;
+  verification?: VerificationSummary;
 }
+
 const originals: Finding[] = [
   {
     dataset: "shijing",
@@ -77,7 +105,6 @@ const originals: Finding[] = [
     method:
       "按照原表篇章分组。每篇按中文标点切句，只保留基本汉字。相同句子第一次出现不计入重复。各组重复数之和除以总句数。",
   },
-
   {
     dataset: "cherry",
     title: "相隔九百年，京都樱花花期的中位数提前了 3 天",
@@ -128,7 +155,6 @@ const originals: Finding[] = [
     } as Record<string, string>
   )[d.dataset],
   proof: "",
-
   agent: "Codex · Python",
   kind: "复现分析",
   mine: false,

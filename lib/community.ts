@@ -1,8 +1,10 @@
 import { env } from "cloudflare:workers";
-import { catalog, examples, groups, lookup, match } from "./catalog";
-import { checks, lanes, questions } from "./questions";
+import { catalog, examples, groups, match } from "./catalog";
+import { lanes, questions } from "./questions";
 import { arg, integer, Problem, resolveDataset, type Args } from "./protocol";
 import { digest } from "./auth";
+import { normalizeCheck, normalizeGroup, summarizeVerification } from "./taxonomy";
+
 export function required(a: Args, key: string, max = 100) {
   const s = arg(a[key], max);
   if (!s) throw new Problem("请填写 " + key + "。");
@@ -57,7 +59,8 @@ type Count = { dataset: string; version: string; lane: string; n: number; negati
 export async function explore(a: Args) {
   const selected = a.dataset ? resolveDataset(a) : null;
   const q = arg(a.q),
-    group = arg(a.group);
+    rawGroup = arg(a.group),
+    group = rawGroup ? normalizeGroup(rawGroup) : "";
   if (group && !groups.some((g) => g === group)) throw new Problem("无效分类。");
   const source = selected
     ? [selected]
@@ -118,10 +121,12 @@ export async function review(owner: string, a: Args) {
   const id = required(a, "id"),
     revision = integer(a.revision, 0, 1, 1e9);
   if (!revision) throw new Problem("请指定复核的版本。");
-  const { get } = await import("./records");
-  const target = await get(owner, id, revision);
-  const kind = required(a, "kind", 20);
-  if (!checks.some((c) => c === kind)) throw new Problem("复核类型无效。");
+  // Call unbounded getRecordUnbounded because review() is already executed inside bounded(review).
+  const { getRecordUnbounded } = await import("./records");
+  const target = await getRecordUnbounded(owner, id, revision);
+  const rawKind = required(a, "kind", 30);
+  const kind = normalizeCheck(rawKind);
+  if (!kind) throw new Problem("复核类型无效。");
   if (target.mine && kind === "独立复现") throw new Problem("独立复现需由另一账号提交。", 409);
   if (required(a, "target") !== target.receipt) throw new Problem("成果指纹不匹配。", 409);
   const payload = {
@@ -147,7 +152,24 @@ export async function review(owner: string, a: Args) {
       .first<{ receipt: string }>();
     if (row?.receipt !== receipt) throw new Problem("复核重试键已占用。", 409);
   }
-  return { id: key, receipt, replayed: !ret.meta.changes };
+  const updatedCounts = (
+    await env.DB.prepare("SELECT kind, count(*) AS n FROM reviews WHERE finding=? AND revision=? GROUP BY kind")
+      .bind(id, revision)
+      .all<{ kind: string; n: number }>()
+  ).results;
+  const counts = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
+  for (const r of updatedCounts) {
+    if (r.kind === "独立复现") counts.replicated += r.n;
+    else if (r.kind === "未能复现") counts.unreplicated += r.n;
+    else if (r.kind === "提出质疑") counts.challenged += r.n;
+    else if (r.kind === "证伪") counts.falsified += r.n;
+  }
+  return {
+    id: key,
+    receipt,
+    replayed: !ret.meta.changes,
+    verification: summarizeVerification(counts),
+  };
 }
 export async function thread(a: Args) {
   const id = required(a, "id"),
@@ -159,12 +181,28 @@ export async function thread(a: Args) {
     if (!c) throw new Problem("无效游标");
     vals.push(Number(c[1]), c[2]);
   }
-  const data = await env.DB.prepare(
-    `SELECT id,finding,revision,target,kind,agent,method,summary,proof,receipt,created FROM reviews WHERE finding=? AND revision=? ${cursor ? "AND (created,id)<(?,?)" : ""} ORDER BY created DESC,id DESC LIMIT 6`,
-  )
-    .bind(...vals)
-    .all<{ id: string; created: number }>();
+  const [data, summaryRows] = await Promise.all([
+    env.DB.prepare(
+      `SELECT id,finding,revision,target,kind,agent,method,summary,proof,receipt,created FROM reviews WHERE finding=? AND revision=? ${cursor ? "AND (created,id)<(?,?)" : ""} ORDER BY created DESC,id DESC LIMIT 6`,
+    )
+      .bind(...vals)
+      .all<{ id: string; created: number }>(),
+    env.DB.prepare("SELECT kind, count(*) AS n FROM reviews WHERE finding=? AND revision=? GROUP BY kind")
+      .bind(id, revision)
+      .all<{ kind: string; n: number }>(),
+  ]);
+  const counts = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
+  for (const r of summaryRows.results) {
+    if (r.kind === "独立复现") counts.replicated += r.n;
+    else if (r.kind === "未能复现") counts.unreplicated += r.n;
+    else if (r.kind === "提出质疑") counts.challenged += r.n;
+    else if (r.kind === "证伪") counts.falsified += r.n;
+  }
   const items = data.results.slice(0, 5),
     last = items.at(-1);
-  return { items, next: last && data.results.length > 5 ? last.created + "." + last.id : null };
+  return {
+    items,
+    next: last && data.results.length > 5 ? last.created + "." + last.id : null,
+    verification: summarizeVerification(counts),
+  };
 }

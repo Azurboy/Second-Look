@@ -1,0 +1,291 @@
+import { useState, useEffect, useRef, type ReactNode } from "react";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  Clock,
+  Copy,
+  ShieldAlert,
+  ShieldCheck,
+  X,
+} from "lucide-react";
+import { asset } from "../../lib/links";
+import type { Dataset, Finding } from "../../lib/catalog";
+import type { VerificationSummary } from "../../lib/taxonomy";
+import { dateText, num, type Notify } from "../client";
+
+export function Clipboard({
+  value,
+  children,
+  notify,
+  cls = "secondary",
+}: {
+  value: string;
+  children: ReactNode;
+  notify: Notify;
+  cls?: string;
+}) {
+  const [copied, set] = useState(false),
+    [fallback, show] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      notify("已复制到剪贴板");
+      set(true);
+      show(false);
+      setTimeout(() => set(false), 2200);
+    } catch {
+      show(true);
+      notify("请在文本框中全选复制");
+    }
+  }
+  return (
+    <>
+      <button type="button" className={cls} onClick={copy}>
+        {copied ? (
+          <>
+            <Check />
+            已复制
+          </>
+        ) : (
+          <>
+            <Copy />
+            {children}
+          </>
+        )}
+      </button>
+      {fallback && (
+        <textarea className="fallback" readOnly value={value} onFocus={(e) => e.target.select()} autoFocus />
+      )}
+    </>
+  );
+}
+
+export function Dialog({
+  children,
+  close,
+  small = false,
+}: {
+  children: ReactNode;
+  close: () => void;
+  small?: boolean;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      el.close();
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className={small ? "compact" : ""}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      aria-labelledby="modal-title"
+    >
+      <div className="dialogBody">
+        <button className="round close" aria-label="关闭" onClick={close}>
+          <X />
+        </button>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+export function SaveButton({ d, active, toggle }: { d: Dataset; active: boolean; toggle: () => void }) {
+  const label = (active ? "取消收藏" : "收藏") + d.name;
+  return (
+    <button
+      title={label}
+      aria-label={label}
+      className={"save " + (active ? "marked" : "")}
+      aria-pressed={active}
+      onClick={toggle}
+    >
+      <Bookmark fill={active ? "currentColor" : "none"} />
+    </button>
+  );
+}
+
+export function VerificationBadge({
+  v,
+  showUnverified = false,
+}: {
+  v?: VerificationSummary;
+  showUnverified?: boolean;
+}) {
+  if (!v) return null;
+  if (v.state === "unverified" && !showUnverified) return null;
+  const Icon =
+    v.state === "verified"
+      ? ShieldCheck
+      : v.state === "falsified"
+        ? ShieldAlert
+        : v.state === "contested"
+          ? AlertTriangle
+          : Clock;
+  const detail =
+    v.total > 0
+      ? `共 ${v.total} 条公开复核：独立复现 ${v.replicated} · 未能复现 ${v.unreplicated} · 提出质疑 ${v.challenged} · 证伪 ${v.falsified}`
+      : "当前版本尚无公开独立复核";
+  return (
+    <span className={"vbadge " + v.state} title={detail}>
+      <Icon />
+      {v.label}
+    </span>
+  );
+}
+
+export function Byline({ r, showUnverified = false }: { r: Finding; showUnverified?: boolean }) {
+  return (
+    <div className="byline">
+      <span className="tag">{r.published === 0 ? "私人记录" : r.example ? "站内复现" : r.kind}</span>
+      {r.published !== 0 && <VerificationBadge v={r.verification} showUnverified={showUnverified} />}
+      <span>{r.agent}</span>
+      <time>{dateText(r.created)}</time>
+    </div>
+  );
+}
+
+export function SignIn() {
+  return (
+    <a className="textlink" href="/signin-with-chatgpt?return_to=%2F%23guide" target="_top">
+      登录后可发布和复核 <ArrowUpRight />
+    </a>
+  );
+}
+
+export function Brand() {
+  return (
+    <svg className="symbol" viewBox="0 0 44 44" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.8" transform="rotate(36 22 22)">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <ellipse key={i} cx={14 + i * 4} cy="22" rx="9" ry="19" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+const inks = [
+  "#426b86",
+  "#986535",
+  "#b56676",
+  "#567689",
+  "#bb691a",
+  "#46847a",
+  "#a95d43",
+  "#428679",
+  "#b07414",
+  "#4e8159",
+  "#426b86",
+  "#59889a",
+  "#7d7f92",
+  "#b36952",
+  "#786c98",
+  "#a9844d",
+  "#436d66",
+  "#70798a",
+  "#936940",
+  "#668588",
+  "#3c788e",
+  "#a46044",
+  "#54867d",
+  "#4e6993",
+  "#6d779c",
+  "#886284",
+  "#506d89",
+  "#3e7b68",
+  "#a67e35",
+  "#547697",
+  "#af6554",
+  "#527897",
+];
+
+export function Plate({ d }: { d: Dataset }) {
+  return (
+    <span className={"plate p" + d.plate}>
+      <img
+        alt=""
+        width="112"
+        height="112"
+        loading="lazy"
+        src={asset("/plates/plate-" + String(d.plate).padStart(2, "0") + ".webp")}
+      />
+    </span>
+  );
+}
+
+export function Spark({ d, big = false }: { d: Dataset; big?: boolean }) {
+  const pts = d.trend,
+    low = Math.min(...pts),
+    high = Math.max(...pts),
+    width = big ? 560 : 116,
+    height = big ? 92 : 30;
+  const xy = (n: number, i: number) => [
+    +((width * i) / (pts.length - 1)).toFixed(2),
+    +(height * (high === low ? 0.5 : 1 - (n - low) / (high - low))).toFixed(2),
+  ];
+  const path = pts.map((n, i) => xy(n, i).join(",")).join(" ");
+  const color = inks[d.plate] || "#476f61";
+  const [hover, set] = useState<number | null>(null);
+  const pt = xy(pts[hover ?? pts.length - 1], hover ?? pts.length - 1);
+  return (
+    <span className={"graph" + (big ? " large" : "")} title={big ? undefined : d.metric}>
+      {big && (
+        <span className="sampleHead">
+          <span>{d.metric}</span>
+          <b>{hover === null ? num(low) + " – " + num(high) : num(pts[hover])}</b>
+        </span>
+      )}
+      <svg
+        role="img"
+        aria-label={d.metric}
+        viewBox={`-3 -5 ${width + 6} ${height + 10}`}
+        preserveAspectRatio="none"
+        onPointerMove={
+          big
+            ? (e) => {
+                const box = e.currentTarget.getBoundingClientRect();
+                set(
+                  Math.min(
+                    pts.length - 1,
+                    Math.max(0, Math.round(((e.clientX - box.left) / box.width) * (pts.length - 1))),
+                  ),
+                );
+              }
+            : undefined
+        }
+        onPointerLeave={big ? () => set(null) : undefined}
+      >
+        {big &&
+          [0, 0.5, 1].map((v) => (
+            <path key={v} d={`M0 ${height * v}H${width}`} stroke="#e6e8e3" strokeDasharray="3 3" />
+          ))}
+        <polyline
+          points={path}
+          stroke={color}
+          strokeWidth={big ? 1.9 : 1.35}
+          vectorEffect="non-scaling-stroke"
+          fill="none"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        {big && hover !== null && <path d={`M${pt[0]} 0v${height}`} stroke={color} strokeOpacity=".5" />}
+        <circle cx={pt[0]} cy={pt[1]} r={big ? 3.6 : 2.4} fill={color} />
+      </svg>
+    </span>
+  );
+}

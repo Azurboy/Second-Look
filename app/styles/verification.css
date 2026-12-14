@@ -1,0 +1,120 @@
+/* Verification badges, Agent verification prompt card, research lineage and filter pills */
+.vbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.vbadge svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.1;
+}
+.vbadge.verified {
+  background: #e4f3eb;
+  color: #145a40;
+  border: 1px solid #b8dec9;
+}
+.vbadge.contested {
+  background: #fef3df;
+  color: #8b5208;
+  border: 1px solid #f1d29c;
+}
+.vbadge.falsified {
+  background: #fde9e8;
+  color: #9e2a25;
+  border: 1px solid #efb8b5;
+}
+.vbadge.unverified {
+  background: #f0f3ef;
+  color: #5a645d;
+  border: 1px solid #dce1db;
+}
+
+.verifyBar {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 9px;
+  background: #f3f6f3;
+  border: 1px solid #dce4dd;
+}
+.verifyBarHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.verifyCounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: #4c564f;
+  margin-top: 8px;
+}
+.verifyBar p.hint {
+  margin: 8px 0 0;
+}
+.verifyBar .buttons {
+  margin-top: 12px;
+}
+
+.lineageBox {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  border-left: 3px solid var(--ink);
+  background: #f6f8f5;
+  border-radius: 0 7px 7px 0;
+  font-size: 13.5px;
+}
+.lineageBox p {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+.lineageRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.filterPills button {
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #4f5852;
+  border: 1px solid #dce0dc;
+  background: var(--paper);
+}
+.filterPills button:hover {
+  background: #f0f3ef;
+}
+.filterPills button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: #b7cfc3;
+  font-weight: 600;
+}
+
+.preview td {
+  white-space: pre-wrap;
+  max-width: 320px;
+  vertical-align: top;
+}
+
+.reviewTabs {
+  margin: 12px 0 14px;
+}

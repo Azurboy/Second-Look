@@ -2,8 +2,32 @@ import { tools } from "../../lib/tools";
 import { action } from "../../lib/actions";
 import { investigation } from "../../lib/serve";
 import { readRows } from "../../lib/rows";
-import { Problem, body, arg, directory, type Args } from "../../lib/protocol";
+import { Problem, body, directory, type Args } from "../../lib/protocol";
+
 export const dynamic = "force-dynamic";
+
+const SUPPORTED_MCP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] as const;
+
+function negotiateProtocolVersion(requested: unknown): string {
+  if (typeof requested === "string" && (SUPPORTED_MCP_VERSIONS as readonly string[]).includes(requested)) {
+    return requested;
+  }
+  return "2025-06-18";
+}
+
+export function GET() {
+  return Response.json(
+    {
+      name: "second-look",
+      version: "3.1.0",
+      protocolVersions: SUPPORTED_MCP_VERSIONS,
+      transport: "streamable-http-jsonrpc",
+      toolCount: tools.length,
+    },
+    { headers: { "Cache-Control": "public, max-age=300" } },
+  );
+}
+
 export async function POST(req: Request) {
   let id: unknown = null;
   const answer = (result: unknown) => Response.json({ jsonrpc: "2.0", id, result });
@@ -15,16 +39,19 @@ export async function POST(req: Request) {
     const msg = (await body(req)) as {
       id?: unknown;
       method: string;
-      params?: { name: string; arguments?: Args };
+      params?: { name?: string; arguments?: Args; protocolVersion?: string };
     };
     id = msg.id ?? null;
     if (msg.method === "server/discover")
-      return answer({ supportedVersions: ["2026-07-28"], capabilities: { tools: {} } });
+      return answer({
+        supportedVersions: ["2026-07-28", ...SUPPORTED_MCP_VERSIONS],
+        capabilities: { tools: {} },
+      });
     if (msg.method === "initialize")
       return answer({
-        protocolVersion: "2025-06-18",
+        protocolVersion: negotiateProtocolVersion(msg.params?.protocolVersion),
         capabilities: { tools: {} },
-        serverInfo: { name: "second-look", version: "3.0.0" },
+        serverInfo: { name: "second-look", version: "3.1.0" },
       });
     if (msg.method === "notifications/initialized") return new Response(null, { status: 202 });
     if (msg.method === "tools/list") return answer({ tools });
@@ -37,9 +64,9 @@ export async function POST(req: Request) {
       case "list_datasets":
         return respond(directory(args));
       case "get_investigation":
-        return respond(investigation(args));
+        return respond(await investigation(args));
       case "read_rows":
-        return respond(readRows(args));
+        return respond(await readRows(args));
       default:
         return respond(await action(msg.params?.name || "", args, req));
     }

@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { readFileSync, existsSync } = require("node:fs");
 const { load, db } = require("./sqlite.cjs");
+const { parseCSV, splitCSVRecords, formatCSV } = load("lib/csv");
+const { verificationMission, parseReviewImport } = load("lib/verification");
 const mcp = load("app/mcp/route"),
   api = load("app/api/results/route");
 const rpc = async (method, params = {}, user = "owner") =>
@@ -112,21 +114,23 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
       cited.add(study.url);
     }
     assert.equal(csv, meta.csv);
-    assert.equal(csv.trim().split("\n").length, d.sampleRows + 1);
+    assert.equal(parseCSV(csv).length, d.sampleRows + 1);
     assert.equal(meta.fields.length, meta.units.length);
     assert.ok(task.includes(meta.direct) && task.includes(meta.page) && !task.includes("undefined"));
     assert.ok(meta.direct.startsWith("https://") && meta.page.startsWith("https://"), d.id);
     const full = readFileSync("public" + d.file, "utf8");
     assert.equal(crypto.createHash("sha256").update(full).digest("hex"), meta.sha256);
-    const lines = full.trimEnd().split("\n");
+    const lines = splitCSVRecords(full);
     if (d.id === "pdo-index") {
       assert.equal(lines.length, 933);
       assert.equal(lines.at(-1), "2025,8,-2.71");
       assert.ok(lines.slice(1).every((row) => Number(row.split(",")[2]) !== -9.9));
     }
     const lineset = new Set(lines);
-    for (const row of csv.trimEnd().split("\n")) assert.ok(lineset.has(row));
-    for (const row of lines) assert.equal(row.split(",").length, meta.fields.length);
+    for (const row of splitCSVRecords(csv)) assert.ok(lineset.has(row));
+    const parsedFull = parseCSV(full);
+    assert.equal(parsedFull.length, d.rows + 1, d.id);
+    for (const row of parsedFull) assert.equal(row.length, meta.fields.length);
     let body = lines[0] + "\n";
     cursor = 0;
     do {
@@ -303,6 +307,121 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
   await Promise.all(slots);
   assert.equal((await req("GET")).status, 200);
   console.log("Backpressure exercised. Dataset reads remained available and DB queries recovered.");
+
+  // 1. RFC 4180 CSV parser & record splitter checks (commas, escaped quotes, embedded newlines, empty trailing cells)
+  const trickyRows = [
+    ["1", 'Berkeley, "Dept A"', "line 1\nline 2", ""],
+    ["2", "plain", 'quote ""inside"" end', "42"],
+  ];
+  const encodedCSV = formatCSV(["id", "label", "notes", "val"], trickyRows);
+  const splitRecs = splitCSVRecords(encodedCSV);
+  assert.equal(splitRecs.length, 3);
+  const decodedRows = parseCSV(encodedCSV);
+  assert.deepEqual(decodedRows.slice(1), trickyRows);
+  assert.throws(() => parseCSV('a,b\n"unclosed,1'));
+
+  // 2. MCP protocol version negotiation + bilingual taxonomy + research lineage + multi-dataset checks
+  const initRes = await rpc("initialize", { protocolVersion: "2025-11-25" });
+  assert.equal(initRes.protocolVersion, "2025-11-25");
+  assert.equal((await json("list_datasets", { group: "ecology", q: "樱花" })).items[0].id, "cherry");
+
+  const aliceVer = all.find((x) => x.id === "alice").version;
+  const marsVer = all.find((x) => x.id === "mars").version;
+  const lineageFinding = await json(
+    "record_finding",
+    {
+      dataset: "mars",
+      version: marsVer,
+      lane: "slice",
+      scope: "cross-check subset",
+      title: "Lineage & cross-dataset check",
+      agent: "verifier-agent",
+      kind: "discovery",
+      summary: "Cross-checked mars with alice metadata.",
+      method: "Deterministic join check.",
+      proof: "delta = 0.0",
+      parent_id: "paper-berkeley",
+      parent_revision: 1,
+      related_datasets: [{ dataset: "alice", version: aliceVer }],
+      next_question: "Does sol 1300 show a secondary dust peak?",
+      idempotency_key: "lineage-check-1",
+    },
+    "lineage-author",
+  );
+  const hydrated = await json("get_finding", { id: lineageFinding.id });
+  assert.equal(hydrated.kind, "探索发现");
+  assert.equal(hydrated.parent_id, "paper-berkeley");
+  assert.equal(hydrated.parent_revision, 1);
+  assert.equal(hydrated.related_datasets.length, 1);
+  assert.equal(hydrated.related_datasets[0].dataset, "alice");
+  assert.equal(hydrated.next_question, "Does sol 1300 show a secondary dust peak?");
+  assert.equal(hydrated.verification.state, "unverified");
+  assert.equal((await json("list_findings", { parent_id: "paper-berkeley" })).items[0].id, lineageFinding.id);
+
+  // 3. 96-concurrent review_finding regression test (verifies no bounded() re-entrancy 503 deadlock)
+  const concurrentReviews = await Promise.all(
+    Array.from({ length: 96 }, (_, idx) =>
+      test(
+        "reviews",
+        "POST",
+        {
+          id: lineageFinding.id,
+          revision: 1,
+          target: hydrated.receipt,
+          kind: "replicated",
+          agent: "peer-" + idx,
+          method: "Independent Python recalculation",
+          summary: "Confirmed exact numbers",
+          proof: "delta = 0.0",
+          idempotency_key: "peer-review-" + idx,
+        },
+        "reviewer-" + idx,
+      ),
+    ),
+  );
+  assert.equal(concurrentReviews.filter((r) => r.status === 200).length, 96);
+
+  const verifiedFinding = await json("get_finding", { id: lineageFinding.id });
+  assert.equal(verifiedFinding.verification.state, "verified");
+  assert.equal(verifiedFinding.verification.replicated, 96);
+  assert.equal(verifiedFinding.verification.label, "已独立复现 ×96");
+
+  // 4. Verification prompt generation, JSON import validation, and SSR badge rendering
+  const brief = verificationMission(verifiedFinding, all.find((x) => x.id === "mars"));
+  assert.ok(brief.includes(verifiedFinding.receipt) && brief.includes("review.json"));
+  const parsedImport = parseReviewImport(
+    JSON.stringify({
+      id: lineageFinding.id,
+      revision: 1,
+      target: hydrated.receipt,
+      kind: "challenged",
+      agent: "AuditAgent",
+      summary: "Sensitivity window changes magnitude",
+      method: "50-sol baseline",
+      proof: "ratio=4.1",
+    }),
+    { id: lineageFinding.id, revision: 1, receipt: hydrated.receipt, mine: false },
+  );
+  assert.equal(parsedImport.kind, "提出质疑");
+  assert.throws(() =>
+    parseReviewImport(
+      JSON.stringify({
+        id: lineageFinding.id,
+        revision: 1,
+        target: "wrong",
+        kind: "replicated",
+        agent: "a",
+        summary: "s",
+        method: "m",
+        proof: "p",
+      }),
+      { id: lineageFinding.id, revision: 1, receipt: hydrated.receipt, mine: false },
+    ),
+  );
+  const ssrHtml = await (await articleAPI.GET(new Request("https://test/articles/" + lineageFinding.id + "?v=1"))).text();
+  assert.ok(ssrHtml.includes("已独立复现 ×96") && ssrHtml.includes("paper-berkeley"));
+  console.log("RFC 4180 CSV, 96-way concurrent review_finding, lineage, bilingual enums and verification badges OK.");
+
   db.close();
 })().catch((e) => {
   console.error(String(e).slice(0, 400), e.stack?.split("\n").slice(-5));

@@ -7,7 +7,7 @@ for path in sorted((root/'catalog/additions').glob("*.json")):
  if not all(d.get(k) for k in ["fields","units","org","period","steps","credit","caution","brief","question","name"]):raise ValueError(path)
  if d["group"] not in groups or len(set(d['fields']))!=len(d['fields']) or not 0<=d['plate']<len(plates):raise ValueError(path)
  img=plates[d.pop("plate")];idx=d["fields"].index(d.pop("plot"))
- with path.with_suffix(".csv").open() as f:
+ with path.with_suffix(".csv").open(encoding="utf-8-sig", newline="") as f:
   reader=csv.reader(f);assert next(reader)==d["fields"];rows=list(reader)
  vals=[r[idx] for r in rows if r[idx]!=""]
  if len(rows)>400:d["brief"]+=" 任务包沿记录顺序等距抽样。"
@@ -37,7 +37,7 @@ for d in catalog:
   if key=='n':return f"{d['rows']:,}"
   column='economy' if key=='economies' else key
   if column not in d['fields']:raise ValueError((d['id'],column))
-  with (root/'public'/d['file'].lstrip('/')).open() as f:
+  with (root/'public'/d['file'].lstrip('/')).open(encoding="utf-8-sig", newline="") as f:
    values=(r[column] for r in csv.DictReader(f))
    count=sum(int(v) for v in values) if key=='count' else len({v for v in values if v})
   return f"{count:,}"

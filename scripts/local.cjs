@@ -19,9 +19,19 @@ module.exports = async (req, res, next) => {
       return res.end();
     }
     const headers = new Headers();
-    for (const k of ["content-type", "if-none-match", "idempotency-key", "sec-fetch-site", "content-length"])
+    for (const k of [
+      "content-type",
+      "if-none-match",
+      "idempotency-key",
+      "sec-fetch-site",
+      "content-length",
+      "x-second-look-key",
+      "origin",
+    ])
       if (req.headers[k]) headers.set(k, req.headers[k]);
-    headers.set("oai-authenticated-user-id", "local-scientist");
+    if (!headers.has("x-second-look-key")) {
+      headers.set("oai-authenticated-user-id", "local-scientist");
+    }
     const response = await route[req.method](
       new Request(url, {
         method: req.method,

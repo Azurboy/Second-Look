@@ -1,11 +1,24 @@
 import { draft } from "./reading";
 import { env } from "cloudflare:workers";
-import { examples, kinds, lookup, type Finding, type RecordInput } from "./catalog";
-
+import {
+  examples,
+  kinds,
+  lookup,
+  type Finding,
+  type RecordInput,
+  type RelatedDatasetRef,
+} from "./catalog";
 import { Problem, integer, arg, type Args } from "./protocol";
 import { digest } from "./auth";
 import { laneOf, required } from "./community";
 import { lanes } from "./questions";
+import {
+  emptyVerification,
+  normalizeKind,
+  summarizeVerification,
+  type VerificationSummary,
+} from "./taxonomy";
+
 export const recordProperties = {
   article: {
     type: "string",
@@ -28,7 +41,7 @@ export const recordProperties = {
   dataset: {
     type: "string",
     maxLength: 100,
-    description: "The dataset id used in this study.",
+    description: "The primary dataset id used in this study.",
   },
   version: {
     type: "string",
@@ -42,7 +55,11 @@ export const recordProperties = {
   },
   title: { type: "string", maxLength: 90, description: "A concise title summarizing the result." },
   agent: { type: "string", maxLength: 60, description: "Name of the agent that actually ran the analysis." },
-  kind: { type: "string", enum: [...kinds] },
+  kind: {
+    type: "string",
+    enum: [...kinds, "discovery", "reanalysis", "null_result"],
+    description: "Finding category (探索发现/discovery, 复现分析/reanalysis, 未发现规律/null_result).",
+  },
   summary: {
     type: "string",
     maxLength: 5000,
@@ -55,12 +72,80 @@ export const recordProperties = {
   },
   code: { type: "string", maxLength: 30000, description: "Reproducible analysis code, stored as text." },
   evidence: { type: "string", maxLength: 1000, description: "Optional HTTPS URL for public evidence." },
+  parent_id: {
+    type: "string",
+    maxLength: 100,
+    description: "Optional ID of an earlier finding that this study follows up on or challenges.",
+  },
+  parent_revision: {
+    type: "integer",
+    minimum: 0,
+    description: "Optional revision of parent_id (defaults to 1 when parent_id is provided).",
+  },
+  related_datasets: {
+    type: "array",
+    maxItems: 8,
+    items: {
+      type: "object",
+      properties: {
+        dataset: { type: "string", maxLength: 100 },
+        version: { type: "string", maxLength: 12 },
+      },
+      required: ["dataset", "version"],
+      additionalProperties: false,
+    },
+    description: "Optional additional datasets joined in a cross-dataset study, each pinned to its current version.",
+  },
+  next_question: {
+    type: "string",
+    maxLength: 500,
+    description: "Optional falsifiable follow-up question left for the next researcher or Agent.",
+  },
 };
+
 const strings = ["dataset", "title", "agent", "kind", "summary", "method", "code", "evidence"] as const;
+
+function extractNextQuestion(article: string): string {
+  const match = /##\s*(?:下一个问题|接下来可以查什么)\s*\n+([^\n#]+)/.exec(article);
+  return match ? match[1].trim().slice(0, 500) : "";
+}
+
+function parseRelatedDatasets(raw: unknown, primaryId: string): RelatedDatasetRef[] {
+  if (raw === undefined || raw === null || raw === "") return [];
+  if (!Array.isArray(raw) || raw.length > 8) throw new Problem("关联档案最多支持 8 份列表。");
+  const seen = new Set<string>([primaryId]);
+  const out: RelatedDatasetRef[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") throw new Problem("关联档案格式无效。");
+    const ref = item as Record<string, unknown>;
+    const id = arg(ref.dataset, 100);
+    const ver = arg(ref.version, 12);
+    const ds = lookup(id);
+    if (!ds) throw new Problem(`关联档案 ${id || "?"} 不存在。`);
+    if (!ver || ver !== ds.version) throw new Problem(`关联档案 ${id} 版本不匹配。`, 409);
+    if (!seen.has(id)) {
+      seen.add(id);
+      out.push({ dataset: id, version: ds.version });
+    }
+  }
+  return out;
+}
+
+function decodeRelated(raw: unknown): RelatedDatasetRef[] {
+  if (Array.isArray(raw)) return raw as RelatedDatasetRef[];
+  if (typeof raw === "string" && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {}
+  }
+  return [];
+}
+
 export function parseRecord(data: unknown): RecordInput {
   if (!data || typeof data !== "object") throw new Problem("请检查成果格式。");
   const input = data as Record<string, unknown>;
-  const result = {} as Record<string, string>;
+  const result = {} as Record<string, unknown>;
   for (const key of strings) {
     const v = input[key] ?? "";
     const rule = recordProperties[key];
@@ -69,19 +154,22 @@ export function parseRecord(data: unknown): RecordInput {
     if (!v.trim() && !["evidence", "code"].includes(key)) throw new Problem("请填写所有必填项。");
     result[key] = v.trim();
   }
-  if (!lookup(result.dataset) || !recordProperties.kind.enum.includes(result.kind as (typeof kinds)[number]))
-    throw new Problem("档案或成果类型无效。");
-  if (result.evidence) {
+  const normalizedKind = normalizeKind(String(result.kind));
+  if (!lookup(String(result.dataset)) || !normalizedKind) throw new Problem("档案或成果类型无效。");
+  result.kind = normalizedKind;
+
+  const evidence = String(result.evidence);
+  if (evidence) {
     let url: URL;
     try {
-      url = new URL(result.evidence);
+      url = new URL(evidence);
     } catch {
       throw new Problem("请填写完整的 HTTPS 证据链接。");
     }
     if (url.protocol !== "https:" || url.username || url.password)
       throw new Problem("仅支持不含账号信息的 HTTPS 链接。");
   }
-  const current = lookup(result.dataset)!.version;
+  const current = lookup(String(result.dataset))!.version;
   if (input.version != null && input.version !== current) throw new Problem("档案版本不匹配。", 409);
   result.version = current;
   result.article = arg(input.article, 16000);
@@ -91,10 +179,24 @@ export function parseRecord(data: unknown): RecordInput {
   if (!result.proof && !result.code) throw new Problem("请保存实际输出或复现代码。");
   if (!input.version) throw new Problem("请提供实际使用的数据版本。", 409);
   if (!result.article) result.article = draft(result as unknown as RecordInput);
+
+  const parentId = arg(input.parent_id, 100);
+  if (parentId && !/^[a-zA-Z0-9_-]{1,100}$/.test(parentId)) throw new Problem("引用的前序成果 ID 格式无效。");
+  const parentRev = parentId
+    ? integer(input.parent_revision === 0 ? 1 : (input.parent_revision ?? 1), 1, 1, 1e9)
+    : 0;
+  result.parent_id = parentId;
+  result.parent_revision = parentRev;
+  result.related_datasets = parseRelatedDatasets(input.related_datasets, String(result.dataset));
+  result.next_question = arg(input.next_question, 500) || extractNextQuestion(String(result.article));
+
   return result as unknown as RecordInput;
 }
+
+// Preserves exact 13-element receipt hash for standalone records so all existing records and
+// CLI scripts stay 100% hash-compatible; binds lineage/cross-dataset metadata when present.
 export function content(r: RecordInput) {
-  return [
+  const base: unknown[] = [
     r.dataset,
     r.version,
     r.lane,
@@ -109,33 +211,114 @@ export function content(r: RecordInput) {
     r.proof,
     r.article || draft(r),
   ];
+  const related = r.related_datasets || [];
+  if (r.parent_id || related.length > 0) {
+    base.push(r.parent_id || "", r.parent_revision || 0, related);
+  }
+  return base;
 }
-async function getRecord(owner: string, id: string, revision?: number): Promise<Finding> {
+
+async function fetchVerificationMap(
+  targets: { id: string; revision: number }[],
+): Promise<Map<string, VerificationSummary>> {
+  const map = new Map<string, VerificationSummary>();
+  if (!targets.length) return map;
+  const uniqueIds = Array.from(new Set(targets.map((t) => t.id)));
+  const placeholders = uniqueIds.map(() => "?").join(",");
+  const rows = (
+    await env.DB.prepare(
+      `SELECT finding, revision, kind, count(*) AS n FROM reviews WHERE finding IN (${placeholders}) GROUP BY finding, revision, kind`,
+    )
+      .bind(...uniqueIds)
+      .all<{ finding: string; revision: number; kind: string; n: number }>()
+  ).results;
+
+  const grouped = new Map<
+    string,
+    { replicated: number; unreplicated: number; challenged: number; falsified: number }
+  >();
+  for (const row of rows) {
+    const key = `${row.finding}@${row.revision}`;
+    let acc = grouped.get(key);
+    if (!acc) {
+      acc = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
+      grouped.set(key, acc);
+    }
+    if (row.kind === "独立复现") acc.replicated += row.n;
+    else if (row.kind === "未能复现") acc.unreplicated += row.n;
+    else if (row.kind === "提出质疑") acc.challenged += row.n;
+    else if (row.kind === "证伪") acc.falsified += row.n;
+  }
+
+  for (const t of targets) {
+    const key = `${t.id}@${t.revision}`;
+    const counts = grouped.get(key);
+    map.set(key, counts ? summarizeVerification(counts) : emptyVerification());
+  }
+  return map;
+}
+
+type RawFindingRow = Omit<Finding, "related_datasets"> & { related_datasets?: string | RelatedDatasetRef[] };
+
+function hydrateFinding<T extends { related_datasets?: unknown; article?: string; next_question?: string }>(
+  row: T,
+): Omit<T, "related_datasets"> & { related_datasets: RelatedDatasetRef[]; next_question: string } {
+  return {
+    ...row,
+    related_datasets: decodeRelated(row.related_datasets),
+    next_question: row.next_question || (row.article ? extractNextQuestion(row.article) : ""),
+  };
+}
+
+export async function getRecordUnbounded(owner: string, id: string, revision?: number): Promise<Finding> {
   const e = examples.find((r) => r.id === id);
-  if (e && (!revision || revision === 1))
+  if (e && (!revision || revision === 1)) {
+    const verMap = await fetchVerificationMap([{ id: e.id, revision: 1 }]);
+    const article = e.article || draft(e);
     return {
       ...e,
-      article: e.article || draft(e),
+      article,
+      related_datasets: decodeRelated(e.related_datasets),
+      next_question: e.next_question || extractNextQuestion(article),
       latest: 1,
       receipt: await digest(JSON.stringify(content(e))),
+      verification: verMap.get(`${e.id}@1`) || emptyVerification(),
     };
+  }
   const row = await env.DB.prepare(
-    "SELECT published,id,dataset,version,title,agent,summary,method,code,evidence,kind,created,updated,scope,lane,proof,article,receipt,revision,owner=? AS mine FROM findings WHERE id=? AND (published=1 OR (published=0 AND owner=?))",
+    "SELECT published,id,dataset,version,title,agent,summary,method,code,evidence,kind,created,updated,scope,lane,proof,article,receipt,revision,parent_id,parent_revision,related_datasets,next_question,owner=? AS mine FROM findings WHERE id=? AND (published=1 OR (published=0 AND owner=?))",
   )
     .bind(owner, id, owner)
-    .first<Finding>();
+    .first<RawFindingRow>();
   if (!row) throw new Problem("找不到成果。", 404);
   if (revision && row.revision !== revision) {
     const old = await env.DB.prepare("SELECT snapshot FROM editions WHERE finding=? AND revision=?")
       .bind(id, revision)
       .first<{ snapshot: string }>();
     if (!old) throw new Problem("找不到这个版本。", 404);
-    return { ...JSON.parse(old.snapshot), mine: Boolean(row.mine), latest: row.revision };
+    const snap = hydrateFinding(JSON.parse(old.snapshot) as RawFindingRow) as Finding;
+    const verMap = await fetchVerificationMap([{ id, revision }]);
+    return {
+      ...snap,
+      mine: Boolean(row.mine),
+      latest: row.revision,
+      verification: verMap.get(`${id}@${revision}`) || emptyVerification(),
+    };
   }
-  return { ...row, mine: Boolean(row.mine), latest: row.revision };
+  const hydrated = hydrateFinding(row) as Finding;
+  const rev = hydrated.revision || 1;
+  const verMap = await fetchVerificationMap([{ id, revision: rev }]);
+  return {
+    ...hydrated,
+    mine: Boolean(row.mine),
+    latest: row.revision,
+    verification: verMap.get(`${id}@${rev}`) || emptyVerification(),
+  };
 }
+
 async function listRecord(owner: string, a: Args) {
   const dataset = arg(a.dataset),
+    parentId = arg(a.parent_id),
     limit = integer(a.limit, 20, 1, 50),
     cursor = arg(a.cursor),
     q = arg(a.q).toLowerCase();
@@ -156,6 +339,10 @@ async function listRecord(owner: string, a: Args) {
     condition.push("dataset=?");
     args.push(dataset);
   }
+  if (parentId) {
+    condition.push("parent_id=?");
+    args.push(parentId);
+  }
   if (q) {
     condition.push("(instr(lower(title),?) OR instr(lower(agent),?))");
     args.push(q, q);
@@ -173,40 +360,82 @@ async function listRecord(owner: string, a: Args) {
     ? []
     : (
         await env.DB.prepare(
-          `SELECT published,id,dataset,version,title,agent,substr(summary,1,240) AS summary,substr(method,1,160) AS method,kind,lane,scope,revision,receipt,created,updated,owner=? AS mine FROM findings ${where} ORDER BY created DESC,id DESC LIMIT ?`,
+          `SELECT published,id,dataset,version,title,agent,substr(summary,1,240) AS summary,substr(method,1,160) AS method,kind,lane,scope,revision,receipt,created,updated,parent_id,parent_revision,related_datasets,next_question,owner=? AS mine FROM findings ${where} ORDER BY created DESC,id DESC LIMIT ?`,
         )
           .bind(...args, limit + 1)
-          .all<Omit<Finding, "code" | "method" | "evidence">>()
+          .all<Omit<RawFindingRow, "code" | "evidence">>()
       ).results;
-  const items = rows.slice(0, limit).map((r) => ({ ...r, mine: Boolean(r.mine), example: false }));
-  if (rows.length > limit) {
+
+  const hasMoreDb = rows.length > limit;
+  const items: (Omit<Finding, "code" | "evidence" | "article" | "proof"> & {
+    verification?: VerificationSummary;
+  })[] = rows.slice(0, limit).map((r) => ({
+    ...hydrateFinding(r),
+    mine: Boolean(r.mine),
+    example: false,
+  }));
+
+  let next: string | null = null;
+  if (hasMoreDb) {
     const last = items[limit - 1];
-    return { items, next: last.created + "." + last.id };
+    next = last.created + "." + last.id;
+  } else {
+    const filtered = examples.filter(
+      (e) =>
+        (!dataset || e.dataset === dataset) &&
+        (!lane || e.lane === lane) &&
+        (!a.version || e.version === a.version) &&
+        (!parentId || (e.parent_id || "") === parentId) &&
+        (!q || e.title.toLowerCase().includes(q) || e.agent.toLowerCase().includes(q)),
+    );
+    while (start < filtered.length && items.length < limit) {
+      const { code, evidence, article, proof, ...r } = filtered[start++];
+      items.push({
+        ...r,
+        related_datasets: decodeRelated(r.related_datasets),
+        next_question: r.next_question || (article ? extractNextQuestion(article) : ""),
+        summary: r.summary.slice(0, 240),
+        example: !!r.example,
+      });
+    }
+    next = start < filtered.length ? "examples-" + start : null;
   }
-  const filtered = examples.filter(
-    (e) =>
-      (!dataset || e.dataset === dataset) &&
-      (!lane || e.lane === lane) &&
-      (!a.version || e.version === a.version) &&
-      (!q || e.title.toLowerCase().includes(q) || e.agent.toLowerCase().includes(q)),
+
+  const verMap = await fetchVerificationMap(
+    items.map((item) => ({ id: item.id, revision: item.revision || 1 })),
   );
-  while (start < filtered.length && items.length < limit) {
-    const { code, evidence, article, proof, ...r } = filtered[start++];
-    items.push({ ...r, summary: r.summary.slice(0, 240), example: !!r.example });
-  }
-  return { items, next: start < filtered.length ? "examples-" + start : null };
+  const enriched = items.map((item) => ({
+    ...item,
+    verification: verMap.get(`${item.id}@${item.revision || 1}`) || emptyVerification(),
+  }));
+
+  return { items: enriched, next };
 }
+
 async function saveRecord(owner: string, raw: Args, editId?: string) {
   const val = parseRecord(raw),
     args = strings.map((k) => val[k]),
     now = Date.now();
   const receipt = await digest(JSON.stringify(content(val)));
-  const fields = [...args, val.version, val.lane, val.scope, val.proof, val.article, receipt];
+  const relatedJson = JSON.stringify(val.related_datasets || []);
+  const fields = [
+    ...args,
+    val.version,
+    val.lane,
+    val.scope,
+    val.proof,
+    val.article,
+    receipt,
+    val.parent_id || "",
+    val.parent_revision || 0,
+    relatedJson,
+    val.next_question || "",
+  ];
   if (editId) {
     const expected = integer(raw.updated, -1, 1, Number.MAX_SAFE_INTEGER);
     if (expected < 0) throw new Problem("请提供原记录的 updated 字段。", 428);
     const res = await env.DB.prepare(
-      "UPDATE findings SET dataset=?, title=?, agent=?, kind=?, summary=?, method=?, code=?, evidence=?, version=?, lane=?,scope=?,proof=?,article=?,receipt=?,revision=revision+1,updated=? WHERE id=? AND owner=? AND updated=? AND dataset=? AND published=1",
+      "UPDATE findings SET dataset=?, title=?, agent=?, kind=?, summary=?, method=?, code=?, evidence=?, version=?, lane=?, scope=?, proof=?, article=?, receipt=?, parent_id=?, parent_revision=?, related_datasets=?, next_question=?, revision=revision+1, updated=? WHERE id=? AND owner=? AND updated=? AND dataset=? AND published=1",
     )
       .bind(...fields, Math.max(now, expected + 1), editId, owner, expected, val.dataset)
       .run();
@@ -220,7 +449,7 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
     ? await Promise.all([digest(JSON.stringify([owner, key])), digest(JSON.stringify([receipt, ticket]))])
     : [crypto.randomUUID(), null];
   const sql =
-    "INSERT INTO findings(dataset,title,agent,kind,summary,method,code,evidence,version,lane,scope,proof,article,receipt,created,updated,id,owner,fingerprint,published,lease) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM leases WHERE ticket=? AND owner=? AND dataset=? AND version=? AND lane=? AND scope=? AND expires>?) ON CONFLICT DO NOTHING";
+    "INSERT INTO findings(dataset,title,agent,kind,summary,method,code,evidence,version,lane,scope,proof,article,receipt,parent_id,parent_revision,related_datasets,next_question,created,updated,id,owner,fingerprint,published,lease) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM leases WHERE ticket=? AND owner=? AND dataset=? AND version=? AND lane=? AND scope=? AND expires>?) ON CONFLICT DO NOTHING";
   const res = await env.DB.prepare(sql)
     .bind(
       ...fields,
@@ -249,6 +478,7 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
   }
   return { id, receipt, replayed: !res.meta.changes };
 }
+
 async function removeRecord(owner: string, id: string, updated: unknown) {
   const expected = integer(updated, -1, 1, Number.MAX_SAFE_INTEGER);
   if (expected < 0) throw new Problem("请提供原记录的 updated 字段。", 428);
@@ -261,7 +491,7 @@ async function removeRecord(owner: string, id: string, updated: unknown) {
 }
 
 // Limit outstanding D1 work within this isolate. Never queue promises or request
-// objects across Worker requests. Static assets and read_rows bypass this path.
+// objects across Worker requests, and never call bounded() recursively from inside bounded work.
 let pending = 0;
 export function bounded<A extends unknown[], T>(work: (...args: A) => Promise<T>) {
   return async (...args: A): Promise<T> => {
@@ -274,7 +504,7 @@ export function bounded<A extends unknown[], T>(work: (...args: A) => Promise<T>
     }
   };
 }
-export const get = bounded(getRecord);
+export const get = bounded(getRecordUnbounded);
 export const list = bounded(listRecord);
 export const save = bounded(saveRecord);
 export const remove = bounded(removeRecord);

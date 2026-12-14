@@ -1,4 +1,6 @@
 import { catalog, groups, groupCounts, lookup, match } from "./catalog";
+import { normalizeGroup } from "./taxonomy";
+
 export class Problem extends Error {
   constructor(
     message: string,
@@ -29,7 +31,8 @@ export function resolveDataset(a: Args) {
 }
 export function directory(a: Args) {
   const q = arg(a.q),
-    group = arg(a.group),
+    rawGroup = arg(a.group),
+    group = rawGroup ? normalizeGroup(rawGroup) : "",
     offset = integer(a.cursor, 0, 0, catalog.length),
     limit = integer(a.limit, 20, 1, 50);
   if (group && !groups.some((x) => x === group)) throw new Problem("分类无效。");
@@ -40,22 +43,39 @@ export function directory(a: Args) {
     next: offset + limit < hits.length ? offset + limit : null,
     items: hits
       .slice(offset, offset + limit)
-      .map(({ id, group, name, org, period, question, rows, sampleRows, coverage, rowUnit, source, studies, version, file }) => ({
-        id,
-        group,
-        name,
-        org,
-        period,
-        question,
-        rows,
-        sampleRows,
-        coverage,
-        rowUnit,
-        source,
-        studyCount: studies.length,
-        version,
-        file,
-      })),
+      .map(
+        ({
+          id,
+          group,
+          name,
+          org,
+          period,
+          question,
+          rows,
+          sampleRows,
+          coverage,
+          rowUnit,
+          source,
+          studies,
+          version,
+          file,
+        }) => ({
+          id,
+          group,
+          name,
+          org,
+          period,
+          question,
+          rows,
+          sampleRows,
+          coverage,
+          rowUnit,
+          source,
+          studyCount: studies.length,
+          version,
+          file,
+        }),
+      ),
   };
 }
 export async function body(req: Request): Promise<Args> {
