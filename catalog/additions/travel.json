@@ -1,0 +1,32 @@
+{
+  "id": "travel",
+  "name": "悉尼与墨尔本间的出行",
+  "group": "能源交通",
+  "org": "AER",
+  "period": "选择调查",
+  "fields": [
+    "id",
+    "mode",
+    "chosen",
+    "wait",
+    "cost",
+    "travel"
+  ],
+  "units": [
+    "出行人编号",
+    "方式",
+    "是否选用",
+    "等候时间",
+    "出行成本",
+    "车内时间"
+  ],
+  "brief": "悉尼与墨尔本间的出行，保留来源中的有效观测及分组。",
+  "question": "有多少人没有选最快的交通方式？",
+  "steps": "按编号比较等候与行程总时长，处理并列最短。",
+  "caution": "同一人有四个备选方案，不能当作四位乘客。",
+  "credit": "AER · TravelMode · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/TravelMode.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/TravelMode.csv",
+  "plate": 16,
+  "plot": "travel"
+}

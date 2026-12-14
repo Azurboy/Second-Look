@@ -1,0 +1,38 @@
+{
+  "id": "shijing",
+  "name": "《诗经》句式与篇幅",
+  "group": "文学艺术",
+  "org": "中华古典文库",
+  "period": "先秦",
+  "fields": [
+    "id",
+    "group",
+    "paragraphs",
+    "lines",
+    "five",
+    "seven",
+    "repeats",
+    "spread",
+    "chars"
+  ],
+  "units": [
+    "原表序号",
+    "篇章、作者或词牌",
+    "原文段落数",
+    "标点分句数",
+    "五字句数",
+    "七字句数",
+    "重复句数，扣除首次",
+    "最长与最短句字数差",
+    "汉字总数"
+  ],
+  "brief": "由古籍电子文本逐条计算。group 对应风、雅、颂等篇章。",
+  "question": "《诗经》中，哪一部分重复整句最多？",
+  "steps": "对照各组样本量，比较字数和句长分布。分别按篇等权和按句等权计算，列出最影响结论的原表序号。",
+  "caution": "原文断句、异体字、归属及版本会影响统计。按标点切句，只计基本汉字，不可推断所有存世作品。",
+  "credit": "chinese-poetry · 诗经/shijing.json",
+  "page": "https://github.com/chinese-poetry/chinese-poetry",
+  "direct": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/master/%E8%AF%97%E7%BB%8F/shijing.json",
+  "plate": 21,
+  "plot": "chars"
+}

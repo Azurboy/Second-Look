@@ -1,0 +1,28 @@
+{
+  "id": "cars93",
+  "name": "市区与公路燃油效率",
+  "group": "能源交通",
+  "org": "MASS",
+  "period": "1993",
+  "fields": [
+    "type",
+    "price",
+    "city",
+    "highway"
+  ],
+  "units": [
+    "车型类",
+    "价格，千美元",
+    "市区每加仑英里数",
+    "公路每加仑英里数"
+  ],
+  "brief": "市区与公路燃油效率，保留来源中的有效观测及分组。",
+  "question": "哪类车驶上公路后燃油效率改善最多？",
+  "steps": "逐车计算相对增幅，分组比较中位数。",
+  "caution": "标准测试工况不等于实际驾驶。",
+  "credit": "MASS · Cars93 · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Cars93.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/Cars93.csv",
+  "plate": 27,
+  "plot": "highway"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "australia",
+  "name": "澳大利亚众议院选举",
+  "group": "历史社会",
+  "org": "pscl",
+  "period": "1949–2016",
+  "fields": [
+    "date",
+    "seats",
+    "labor_seats",
+    "labor_vote"
+  ],
+  "units": [
+    "日期",
+    "总席位",
+    "工党席位",
+    "工党得票百分比"
+  ],
+  "brief": "澳大利亚众议院选举，保留来源中的有效观测及分组。",
+  "question": "哪一届的席位比例最偏离得票率？",
+  "steps": "计算工党席位百分比减得票百分比并排序。",
+  "caution": "选区与选举规则随时间变化。",
+  "credit": "pscl · AustralianElections · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/pscl/AustralianElections.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/pscl/AustralianElections.csv",
+  "plate": 26,
+  "plot": "labor_vote"
+}

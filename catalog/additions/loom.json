@@ -1,0 +1,26 @@
+{
+  "id": "loom",
+  "name": "织机断线记录",
+  "group": "科技传播",
+  "org": "datasets",
+  "period": "生产试验",
+  "fields": [
+    "wool",
+    "tension",
+    "breaks"
+  ],
+  "units": [
+    "毛纱类型",
+    "张力组",
+    "断线次数"
+  ],
+  "brief": "织机断线记录，保留来源中的有效观测及分组。",
+  "question": "提高张力后，两类毛纱断线数的变化一致吗？",
+  "steps": "按毛纱类型比较各张力组的均值与离散度。",
+  "caution": "实验规模小，注意类型和张力交互。",
+  "credit": "datasets · warpbreaks · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/warpbreaks.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/warpbreaks.csv",
+  "plate": 16,
+  "plot": "breaks"
+}

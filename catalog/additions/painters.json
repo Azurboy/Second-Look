@@ -1,0 +1,32 @@
+{
+  "id": "painters",
+  "name": "古典画家四项评分",
+  "group": "文学艺术",
+  "org": "MASS",
+  "period": "历史评论",
+  "fields": [
+    "painter",
+    "school",
+    "composition",
+    "drawing",
+    "colour",
+    "expression"
+  ],
+  "units": [
+    "画家",
+    "画派组",
+    "构图",
+    "素描",
+    "色彩",
+    "表现力"
+  ],
+  "brief": "古典画家四项评分，保留来源中的有效观测及分组。",
+  "question": "素描分数高的画家，色彩分数也高吗？",
+  "steps": "比较画派内部和全体的秩相关，报告各组人数。",
+  "caution": "评分反映特定评论者的审美。",
+  "credit": "MASS · painters · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/painters.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/painters.csv",
+  "plate": 21,
+  "plot": "colour"
+}

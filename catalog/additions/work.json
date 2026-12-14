@@ -1,0 +1,32 @@
+{
+  "id": "work",
+  "name": "办公室员工意见",
+  "group": "城市社会",
+  "org": "datasets",
+  "period": "部门汇总",
+  "fields": [
+    "dept",
+    "overall",
+    "complaints",
+    "learning",
+    "raises",
+    "advance"
+  ],
+  "units": [
+    "部门编号",
+    "总体评价",
+    "投诉处理",
+    "学习",
+    "加薪",
+    "晋升"
+  ],
+  "brief": "办公室员工意见，保留来源中的有效观测及分组。",
+  "question": "员工总体评价与哪一项部门评分最接近？",
+  "steps": "按部门比较各分项与总体的相关性，逐个去掉极端部门。",
+  "caution": "聚合数据不能推断每一名员工。",
+  "credit": "datasets · attitude · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/attitude.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/attitude.csv",
+  "plate": 25,
+  "plot": "overall"
+}

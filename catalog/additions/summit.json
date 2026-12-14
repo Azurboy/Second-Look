@@ -1,0 +1,32 @@
+{
+  "id": "summit",
+  "name": "喜马拉雅登山记录",
+  "group": "体育竞技",
+  "org": "bayesrules",
+  "period": "1978–2019",
+  "fields": [
+    "peak",
+    "year",
+    "season",
+    "success",
+    "height",
+    "highest"
+  ],
+  "units": [
+    "山峰代码",
+    "年份",
+    "季节",
+    "是否登顶",
+    "山峰海拔，米",
+    "最高到达海拔，米"
+  ],
+  "brief": "喜马拉雅登山记录，保留来源中的有效观测及分组。",
+  "question": "同一座山，春秋登顶比例有多大差距？",
+  "steps": "选两季均有足够样本的山峰，报告分期登顶比例和样本数。",
+  "caution": "子样本有选择偏差，一次远征中的成员并不独立。",
+  "credit": "bayesrules · climbers_sub · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/bayesrules/climbers_sub.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/bayesrules/climbers_sub.csv",
+  "plate": 3,
+  "plot": "highest"
+}

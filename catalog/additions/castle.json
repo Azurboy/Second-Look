@@ -1,0 +1,24 @@
+{
+  "id": "castle",
+  "name": "诺丁汉城堡气温",
+  "group": "气候气象",
+  "org": "datasets",
+  "period": "1920–1939",
+  "fields": [
+    "year",
+    "temp"
+  ],
+  "units": [
+    "十进制年份",
+    "气温，华氏度"
+  ],
+  "brief": "诺丁汉城堡气温，保留来源中的有效观测及分组。",
+  "question": "哪一个月的年际波动最大？",
+  "steps": "还原月份，计算月际标准差与四分位距。",
+  "caution": "小样本，不能外推长期气候变化。",
+  "credit": "datasets · nottem · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/nottem.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/nottem.csv",
+  "plate": 31,
+  "plot": "temp"
+}

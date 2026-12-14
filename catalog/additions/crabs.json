@@ -1,0 +1,34 @@
+{
+  "id": "crabs",
+  "name": "海蟹甲壳形态",
+  "group": "海洋水文",
+  "org": "MASS",
+  "period": "实物测量",
+  "fields": [
+    "species",
+    "sex",
+    "front",
+    "rear",
+    "length",
+    "width",
+    "depth"
+  ],
+  "units": [
+    "颜色组",
+    "性别",
+    "额叶宽，毫米",
+    "后缘宽，毫米",
+    "甲长，毫米",
+    "甲宽，毫米",
+    "体高，毫米"
+  ],
+  "brief": "海蟹甲壳形态，保留来源中的有效观测及分组。",
+  "question": "同样的甲长，两组海蟹的甲宽有差异吗？",
+  "steps": "按性别分层，在甲长重叠区间比较宽长比。",
+  "caution": "颜色和性别按组平衡抽样。",
+  "credit": "MASS · crabs · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/crabs.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/crabs.csv",
+  "plate": 29,
+  "plot": "width"
+}

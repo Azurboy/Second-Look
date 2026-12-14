@@ -1,0 +1,26 @@
+{
+  "id": "chess",
+  "name": "国际象棋转会",
+  "group": "体育竞技",
+  "org": "fivethirtyeight",
+  "period": "2000–2017",
+  "fields": [
+    "origin",
+    "destination",
+    "date"
+  ],
+  "units": [
+    "原协会",
+    "新协会",
+    "变更年份"
+  ],
+  "brief": "国际象棋转会，保留来源中的有效观测及分组。",
+  "question": "棋手转会的主要方向发生过变化吗？",
+  "steps": "按五年聚合转入、转出并比较净额，标记不完整年份。",
+  "caution": "登记协会变更不一定表示迁居。",
+  "credit": "fivethirtyeight · chess_transfers · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/chess_transfers.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/fivethirtyeight/chess_transfers.csv",
+  "plate": 19,
+  "plot": "date"
+}

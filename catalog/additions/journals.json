@@ -1,0 +1,30 @@
+{
+  "id": "journals",
+  "name": "经济学期刊订价",
+  "group": "教育文化",
+  "org": "Ecdat",
+  "period": "2000",
+  "fields": [
+    "society",
+    "price",
+    "pages",
+    "citations",
+    "field"
+  ],
+  "units": [
+    "学会期刊标记",
+    "图书馆订价，原表单位",
+    "页数",
+    "总被引次数",
+    "领域"
+  ],
+  "brief": "经济学期刊订价，保留来源中的有效观测及分组。",
+  "question": "每一百页的价格，学会期刊和其他期刊相差多少？",
+  "steps": "计算每百页订价，同领域比较中位价格差。",
+  "caution": "历史横截面，不能当作当前报价。",
+  "credit": "Ecdat · Journals · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Journals.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Journals.csv",
+  "plate": 21,
+  "plot": "price"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swim",
+  "name": "百米游泳世界纪录",
+  "group": "体育竞技",
+  "org": "mosaicData",
+  "period": "1905–2004",
+  "fields": [
+    "year",
+    "sex",
+    "time"
+  ],
+  "units": [
+    "年份",
+    "组别",
+    "用时，秒"
+  ],
+  "brief": "百米游泳世界纪录，保留来源中的有效观测及分组。",
+  "question": "游快一秒，过去要几年，现在要几年？",
+  "steps": "分组比较前后两个时期的纪录进步幅度与时间间隔。",
+  "caution": "某些年份有多次破纪录，泳池标准可能变化。",
+  "credit": "mosaicData · SwimRecords · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/mosaicData/SwimRecords.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/mosaicData/SwimRecords.csv",
+  "plate": 7,
+  "plot": "time"
+}

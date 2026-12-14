@@ -1,0 +1,30 @@
+{
+  "id": "europe",
+  "name": "欧洲四地历史股指",
+  "group": "经济贸易",
+  "org": "datasets",
+  "period": "1991–1998",
+  "fields": [
+    "trading_day",
+    "dax",
+    "smi",
+    "cac",
+    "ftse"
+  ],
+  "units": [
+    "交易日序",
+    "DAX",
+    "SMI",
+    "CAC",
+    "FTSE"
+  ],
+  "brief": "欧洲四地历史股指，保留来源中的有效观测及分组。",
+  "question": "四个市场的最大单日跌幅发生在同一天吗？",
+  "steps": "计算各自相邻交易日变化率，比较最小值的位置。",
+  "caution": "仅含交易日序，不能直接当作公历日期。",
+  "credit": "datasets · EuStockMarkets · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/EuStockMarkets.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/EuStockMarkets.csv",
+  "plate": 26,
+  "plot": "dax"
+}

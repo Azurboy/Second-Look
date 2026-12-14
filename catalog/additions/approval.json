@@ -1,0 +1,24 @@
+{
+  "id": "approval",
+  "name": "美国总统季度支持率",
+  "group": "历史社会",
+  "org": "datasets",
+  "period": "1945–1974",
+  "fields": [
+    "year",
+    "rating"
+  ],
+  "units": [
+    "十进制年份",
+    "支持率，百分比"
+  ],
+  "brief": "美国总统季度支持率，保留来源中的有效观测及分组。",
+  "question": "相邻季度的支持率，哪段时间波动最大？",
+  "steps": "按十进制年份排序，比较连续四季的极差。",
+  "caution": "保留缺失季度，不跨缺口连接。",
+  "credit": "datasets · presidents · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/presidents.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/presidents.csv",
+  "plate": 26,
+  "plot": "rating"
+}

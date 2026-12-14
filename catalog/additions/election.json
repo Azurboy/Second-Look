@@ -1,0 +1,26 @@
+{
+  "id": "election",
+  "name": "美国总统选举州级得票",
+  "group": "历史社会",
+  "org": "pscl",
+  "period": "1932–2016",
+  "fields": [
+    "state",
+    "year",
+    "vote"
+  ],
+  "units": [
+    "州或特区",
+    "年份",
+    "民主党候选人得票百分比"
+  ],
+  "brief": "美国总统选举州级得票，保留来源中的有效观测及分组。",
+  "question": "同一个州连续两届的得票变化最多有多大？",
+  "steps": "按州比较相邻四年的变化，列出分位数。",
+  "caution": "州均值不等于全国得票率。",
+  "credit": "pscl · presidentialElections · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/pscl/presidentialElections.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/pscl/presidentialElections.csv",
+  "plate": 26,
+  "plot": "vote"
+}

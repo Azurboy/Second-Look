@@ -1,0 +1,28 @@
+{
+  "id": "film",
+  "name": "影评与电影票房",
+  "group": "文学艺术",
+  "org": "openintro",
+  "period": "2003",
+  "fields": [
+    "genre",
+    "score",
+    "rating",
+    "gross"
+  ],
+  "units": [
+    "类型",
+    "影评分",
+    "电影分级",
+    "票房，百万美元"
+  ],
+  "brief": "影评与电影票房，保留来源中的有效观测及分组。",
+  "question": "好评能预测卖座吗？",
+  "steps": "比较合并与各类型内的秩相关。",
+  "caution": "样本仅覆盖一年，缺少发行规模。",
+  "credit": "openintro · movies · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/movies.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/movies.csv",
+  "plate": 21,
+  "plot": "score"
+}

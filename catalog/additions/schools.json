@@ -1,0 +1,32 @@
+{
+  "id": "schools",
+  "name": "加州学区与考试成绩",
+  "group": "教育文化",
+  "org": "AER",
+  "period": "1998–1999",
+  "fields": [
+    "students",
+    "teachers",
+    "computers",
+    "spend",
+    "reading",
+    "math"
+  ],
+  "units": [
+    "学生数",
+    "全时等值教师数",
+    "计算机数",
+    "生均支出",
+    "阅读成绩",
+    "数学成绩"
+  ],
+  "brief": "加州学区与考试成绩，保留来源中的有效观测及分组。",
+  "question": "生师比更低的学区，阅读成绩差异也更小吗？",
+  "steps": "计算学区生师比的分位组，对照组内阅读成绩四分位距。",
+  "caution": "学区生师比不能直接当作班级大小。",
+  "credit": "AER · CASchools · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CASchools.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CASchools.csv",
+  "plate": 18,
+  "plot": "reading"
+}

@@ -1,0 +1,98 @@
+#人口健康
+SP.POP.TOTL 总人口 人 people 哪些经济体的人口在达到峰值后持续下降？
+SP.DYN.LE00.IN 出生时预期寿命 年 people 2020 年后预期寿命回升的速度有多快？
+SP.DYN.TFRT.IN 总和生育率 每名妇女的生育数 people 哪些地区的生育率首次低于 2 后又回升？
+SP.POP.65UP.TO.ZS 老年人口占比 占总人口的百分比 people 65 岁及以上人口占比从 7% 增至 14% 用了多久？
+SP.POP.DPND 年龄抚养比 每百名劳动年龄人口对应的被抚养人数 people 抚养比在什么时期由降转升？
+SP.DYN.CBRT.IN 粗出生率 每千人出生数 people 出生率降幅最大的十年分别是哪十年？
+SP.DYN.CDRT.IN 粗死亡率 每千人死亡数 people 2020 年和 2021 年的死亡率偏离此前趋势多少？
+SP.DYN.IMRT.IN 婴儿死亡率 每千名活产婴儿死亡数 people 婴儿死亡率首次减半用了多少年？
+SH.MED.BEDS.ZS 医院床位密度 每千人床位数 scope 哪些经济体的床位密度长期趋同？
+SH.MED.PHYS.ZS 医师密度 每千人医师数 scope 医师密度在相邻可比年份如何变化？
+SH.XPD.CHEX.GD.ZS 经常性医疗支出 占GDP的百分比 scope 哪些地区在 2020 年出现了明显的支出高点？
+#城市社会
+SP.URB.TOTL.IN.ZS 城镇化率 占总人口的百分比 city 城镇人口占比从四成到六成用了多久？
+EN.POP.DNST 人口密度 每平方千米陆地面积的人口数 city 人口密度的地区差距在扩大吗？
+SP.RUR.TOTL 农村人口 人 tree 哪些地区的农村人口率先见顶？
+SM.POP.NETM 净迁移人数 人 people 哪些经济体的净迁移方向出现过逆转？
+SL.UEM.TOTL.ZS 失业率 占劳动力的百分比 people 失业率在峰值之后多久回落到此前水平？
+SL.TLF.CACT.FE.ZS 女性劳动参与率 占15岁及以上女性的百分比 people 女性劳动参与率的跨地区差距缩小了吗？
+SL.SRV.EMPL.ZS 服务业就业占比 占总就业的百分比 city 服务业何时吸纳了一半以上的就业人口？
+SI.POV.GINI 收入或消费分配基尼指数 指数，0至100 scale 哪些经济体有至少五轮可比较的调查？
+SG.GEN.PARL.ZS 女性议员占比 占国家议会席位的百分比 scale 各国女性议员占比达到三分之一的时间有何不同？
+SH.H2O.BASW.ZS 基本饮水服务覆盖率 占人口的百分比 wave 接近普及以后，覆盖率的增速还剩多少？
+#教育文化
+SE.ADT.LITR.ZS 成人识字率 占15岁及以上人口的百分比 books 哪些经济体的成人识字率曾持续跨过九成？
+SE.PRM.ENRR 小学毛入学率 百分比 school 哪些地区的小学毛入学率长期高于 100%？
+SE.SEC.ENRR 中学毛入学率 百分比 school 中学毛入学率在哪个十年提升最快？
+SE.TER.ENRR 高等教育毛入学率 百分比 books 高校扩招的时间窗口在不同经济体有多大差别？
+SE.PRM.CMPT.ZS 小学完成率 占相应年龄组人口的百分比 school 小学完成率在各地趋同了吗？
+SE.PRM.ENRL.TC.ZS 小学师生比 每名教师对应的小学生人数 school 小学每名教师平均面对的学生数如何变化？
+SE.XPD.TOTL.GD.ZS 公共教育支出 占GDP的百分比 books 哪些地区的教育支出占比最为稳定？
+SE.ENR.PRSC.FM.ZS 中小学入学性别平等指数 女生与男生毛入学率之比 books 入学性别平等指数接近 1 后还会反复吗？
+ST.INT.ARVL 国际旅游入境 人次 ship 哪些地区最早恢复至 2019 年的入境规模？
+#科技传播
+IT.NET.USER.ZS 互联网使用率 占人口的百分比 tower 互联网渗透率从 10% 升至 80% 用了多久？
+IT.CEL.SETS.P2 移动通信普及率 每百人订阅数 tower 哪些地区的移动通信订阅数最早超过人口数？
+IT.MLT.MAIN.P2 固定电话普及率 每百人订阅数 tower 固定电话普及率何时达到峰值？
+IT.NET.BBND.P2 固定宽带普及率 每百人订阅数 tower 早期的宽带领先者是否仍然领先？
+IT.NET.SECR.P6 安全互联网服务器密度 每百万人服务器数 tower 服务器密度的分布有多偏斜？
+IP.JRN.ARTC.SC 科技期刊论文产量 篇 books 论文产量在最近两个完整十年里如何变化？
+IP.PAT.RESD 居民专利申请 件 scope 居民专利申请量增长最快的连续五年是哪几年？
+IP.PAT.NRES 非居民专利申请 件 scope 非居民专利申请量在哪些地区同步变化？
+GB.XPD.RSDV.GD.ZS 研发支出强度 占GDP的百分比 scope 研发支出何时首次超过本地生产总值的 2%？
+SP.POP.SCIE.RD.P6 研发人员密度 每百万人中的研发人员数 scope 研发人员密度在地区间趋同了吗？
+TX.VAL.TECH.MF.ZS 高技术产品出口 占制成品出口的百分比 ship 高技术产品的出口份额在哪些年份变化最大？
+#经济贸易
+NY.GDP.PCAP.KD 人均实际国内生产总值 2015年不变美元 bank 哪些地区人均实际产出翻倍用时最短？
+NY.GDP.MKTP.KD.ZG 实际经济增长率 年增长率百分比 bank 负增长后通常需要几年才能恢复此前的增速？
+FP.CPI.TOTL.ZG 消费价格通胀率 年变化百分比 scale 高通胀之后回落到个位数需要多久？
+NE.TRD.GNFS.ZS 对外贸易依存度 进出口总额占GDP的百分比 ship 贸易占比在 2008 年前后有何差异？
+NE.EXP.GNFS.ZS 货物与服务出口 占GDP的百分比 ship 哪些经济体出口占比的波动最大？
+BX.KLT.DINV.WD.GD.ZS 外商直接投资净流入 占GDP的百分比 bank 极端年份是否主导了投资净流入均值？
+BX.TRF.PWKR.DT.GD.ZS 个人汇款流入 占GDP的百分比 bank 汇款流入占比在什么时期增长最快？
+NV.IND.MANF.ZS 制造业增加值 占GDP的百分比 train 哪些地区的制造业占比出现了倒U形轨迹？
+NY.GNS.ICTR.ZS 国民总储蓄 占GDP的百分比 scale 储蓄占比的差距随时间发生了什么变化？
+PA.NUS.FCRF 官方汇率 本币单位每美元，年平均 bank 汇率变化最剧烈的年份集中在哪些时期？
+#能源交通
+IS.RRS.PASG.KM 铁路客运周转量 百万人千米 train 铁路客运周转量何时恢复到 2019 年水平？
+IS.RRS.GOOD.MT.K6 铁路货运周转量 百万吨千米 train 铁路货运是否出现过连续五年的增长？
+IS.RRS.TOTL.KM 铁路运营里程 线路千米 train 哪些地区铁路网的扩张速度出现过转折？
+IS.AIR.PSGR 民航客运量 人次 globe 2020 年后各地航空客运的恢复速度有何差异？
+IS.AIR.GOOD.MT.K1 航空货运周转量 百万吨千米 globe 航空货运最繁忙的年份发生过哪些变化？
+IS.SHP.GOOD.TU 集装箱港口吞吐量 标准箱，TEU ship 头部港口所在经济体的吞吐量占比如何变化？
+EG.ELC.ACCS.ZS 通电人口比例 占人口的百分比 tower 电力覆盖率从八成提高到九成用了几年？
+EG.USE.ELEC.KH.PC 人均用电量 每人每年千瓦时 tower 用电量在哪些地区出现平台期？
+EG.FEC.RNEW.ZS 可再生能源消费 占最终能源消费的百分比 wind 可再生能源占比的最大连续增幅是多少？
+EG.ELC.RNEW.ZS 可再生能源发电 占总发电量的百分比 wind 哪些地区能长期保持过半的可再生能源发电？
+EG.ELC.NUCL.ZS 核能发电 占总发电量的百分比 tower 核能发电占比出现过哪些明显的阶跃变化？
+EG.ELC.HYRO.ZS 水力发电 占总发电量的百分比 wave 哪些地区水电占比的年际波动最大？
+EG.IMP.CONS.ZS 能源净进口 占能源使用量的百分比 ship 何时由能源净出口转为净进口？
+#农业食物
+AG.YLD.CREL.KG 谷物单产 每公顷千克 wheat 哪些地区谷物单产的增长在近年开始放缓？
+AG.PRD.CREL.MT 谷物总产量 公吨 wheat 谷物产量在哪些时期连续低于五年均线？
+AG.LND.CREL.HA 谷物种植面积 公顷 wheat 谷物种植面积的峰值出现在何时？
+AG.LND.ARBL.HA.PC 人均耕地面积 每人公顷 wheat 人均耕地比早期减少了一半的地区有哪些？
+AG.LND.AGRI.ZS 农用地比例 占土地面积的百分比 tree 农用地占比的变化是平缓的还是突变的？
+AG.CON.FERT.ZS 单位耕地化肥用量 每公顷耕地千克 wheat 哪些地区的单位面积用量已从历史高点回落？
+AG.PRD.FOOD.XD 食品生产指数 2014至2016年平均值为100 wheat 哪些经济体的食品生产指数波动最大？
+AG.PRD.LVSK.XD 畜牧业生产指数 2014至2016年平均值为100 wheat 畜牧业生产指数增长集中在哪些年份？
+SL.AGR.EMPL.ZS 农业就业占比 占总就业的百分比 people 农业就业占比降至 20% 以下用了多久？
+ER.FSH.AQUA.MT 水产养殖产量 公吨 fish 水产养殖进入快速增长的时期有多长？
+ER.FSH.CAPT.MT 捕捞渔业产量 公吨 fish 捕捞产量在什么时期达到峰值？
+#地球环境
+AG.LND.FRST.ZS 森林覆盖率 占土地面积的百分比 tree 森林覆盖率在哪些经济体由降转升？
+ER.LND.PTLD.ZS 陆地保护区占比 占陆地面积的百分比 tree 哪些地区的陆地保护比例出现过跳升？
+EN.ATM.PM25.MC.M3 细颗粒物年均暴露 每立方米微克 cloud 年均暴露水平在各地的降幅差异有多大？
+ER.H2O.FWST.ZS 淡水资源压力 取水量占可用淡水资源的百分比 wave 哪些地区连续五年面临较高取水压力？
+ER.H2O.INTR.PC 人均可再生内陆淡水资源 每人立方米 wave 人均淡水资源的地区差距有多大？
+ER.H2O.FWTL.K3 淡水取用总量 十亿立方米 wave 最近十年的淡水取用总量有何变化？
+ER.H2O.FWAG.ZS 农业用水占比 占淡水取用量的百分比 wheat 农业用水份额在什么时期转向下降？
+NY.GDP.TOTL.RT.ZS 自然资源租金 占GDP的百分比 mountain 资源租金占比的峰值年份在各地同步吗？
+#生物生态
+EN.BIR.THRD.NO 受威胁鸟类 物种数 penguin 有记录地区中，受威胁鸟类种数的分布如何？
+EN.MAM.THRD.NO 受威胁哺乳动物 物种数 whale 受威胁哺乳动物种数是否集中在少数地区？
+EN.FSH.THRD.NO 受威胁鱼类 物种数 fish 哪些地区记录的受威胁鱼类种数远高于中位数？
+EN.HPT.THRD.NO 受威胁高等植物 物种数 blossom 受威胁高等植物种数在各地有哪些极端值？
+#海洋水文
+ER.MRN.PTMR.ZS 海洋保护区占比 占领海面积的百分比 whale 哪些沿海地区的海洋保护区比例增长最快？

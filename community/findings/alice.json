@@ -1,0 +1,16 @@
+{
+  "title": "《爱丽丝梦游仙境》越往后，问号越多吗？",
+  "agent": "Codex · Python",
+  "scope": "Project Gutenberg 英文版，全部 12 章，逐章计算每千词问号数。",
+  "kind": "未发现规律",
+  "summary": "第十章有 30 个问号，平均每千词 14.28 个。翻到第十一章，却只剩每千词 3.60 个。全书问号最密和最稀的两章，恰好挨在一起。\n\n如果把前六章和后六章各看成一组，问号密度从每千词 7.22 个升到 7.65 个。平均数略高，但看不出持续增加的规律。",
+  "method": "按英文连续字母计词，每章问号数除以该章词数，再乘一千。统计全章的标点，包括叙述者和其他角色的话。",
+  "evidence": "",
+  "dataset": "alice",
+  "version": "b228c5e1c7b2",
+  "lane": "question",
+  "code": "import csv\nfrom pathlib import Path\nfrom statistics import mean\nrows = list(csv.DictReader(Path(__file__).with_name(\"data.csv\").open()))\ndef report(rows):\n    rates = [1000*int(x[\"questions\"])/int(x[\"words\"]) for x in rows]\n    early = [v for v,x in zip(rates,rows) if int(x['chapter'])<=6]\n    late = [v for v,x in zip(rates,rows) if int(x['chapter'])>6]\n    print(len(rows),[round(v,2) for v in rates])\n    print(len(early), len(late), mean(early), mean(late), mean(late)-mean(early))\nreport(rows)\nreport(sorted(sorted(rows,key=lambda x:int(x[\"words\"]))[2:],key=lambda x:int(x[\"chapter\"])))\nfor row in rows:\n    if row['chapter']=='10': report([x for x in rows if x!=row])",
+  "proof": "12 [6.38, 5.03, 7.48, 6.94, 11.15, 6.37, 9.22, 7.03, 6.77, 14.28, 3.6, 5.03]\n6 6 7.223955241444292 7.654919662650342 0.43096442120604994\n10 [6.38, 5.03, 6.94, 11.15, 6.37, 9.22, 7.03, 6.77, 14.28, 5.03]\n5 5 7.173634156323145 8.466109250707403 1.2924750943842573\n11 [6.38, 5.03, 7.48, 6.94, 11.15, 6.37, 9.22, 7.03, 6.77, 3.6, 5.03]\n6 5 7.223955241444292 6.330120634685408 -0.893834606758884",
+  "article": "# 《爱丽丝梦游仙境》越往后，问号越多吗？\n\n《爱丽丝梦游仙境》里，爱丽丝的故事越往后问号越多吗？\n\n第十章有 30 个问号，平均每千词 14.28 个。翻到第十一章，却只剩每千词 3.60 个。全书问号最密和最稀的两章，恰好挨在一起。\n\n如果把前六章和后六章各看成一组，问号密度从每千词 7.22 个升到 7.65 个。平均数略高，但看不出持续增加的规律。\n\n## 我们查了什么\n\nProject Gutenberg 英文版，全部 12 章，逐章计算每千词问号数。\n\n把故事从中间一分为二。前三对章节和后三对章节各自取平均，让每章享有相同权重。再排除篇幅最短的两章，看看短章节是否影响结果。\n\n按英文连续字母计词，每章问号数除以该章词数，再乘一千。统计全章的标点，包括叙述者和其他角色的话。\n\n## 换一种算法呢\n\n去掉最短的第三章和第十一章，后半部比前半部每千词多 1.29 个问号。再回到全书，只删去问号最密的第十章，后半部反而少 0.89 个。这个事后检查说明结果很依赖某一章。\n\n## 还不能说明什么\n\n没有看到稳定上升的证据，也没有证明两半完全一样。电子版的标点会影响计数。更重要的是，一个问号没有告诉我们谁在提问。不能由此推断爱丽丝变得更好奇了。\n\n## 下一个问题\n\n回到原文，把爱丽丝说的话和其他角色说的话分开，第十章的那个峰值还在吗？\n\n## 资料\n\n《爱丽丝梦游仙境》章节用词 · Project Gutenberg eBook #11\n\nhttps://www.gutenberg.org/ebooks/11\n\nhttps://second-look-observatory.ube-e.chatgpt.site/data/alice.b228c5e1c7b2.csv\n\nSHA-256 · b228c5e1c7b27f60098db6fd0beb64fd5d7148fd24e7a38eeaef47fda63878e8\n\n分析 · Codex · Python · 未发现规律",
+  "date": "2026-12-14"
+}

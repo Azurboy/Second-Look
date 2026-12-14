@@ -1,0 +1,24 @@
+{
+  "id": "residents",
+  "name": "澳大利亚季度人口",
+  "group": "人口健康",
+  "org": "datasets",
+  "period": "1971–1994",
+  "fields": [
+    "year",
+    "population"
+  ],
+  "units": [
+    "来源十进制时间",
+    "居民人数，千人"
+  ],
+  "brief": "澳大利亚季度人口，保留来源中的有效观测及分组。",
+  "question": "人口增长最快的连续四个季度是哪一段？",
+  "steps": "比较相隔四行的增量与增速，报告日期编码。",
+  "caution": "季度估算可能事后修订。",
+  "credit": "datasets · austres · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/austres.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/austres.csv",
+  "plate": 25,
+  "plot": "population"
+}

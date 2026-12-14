@@ -1,0 +1,28 @@
+{
+  "id": "tennis",
+  "name": "网球赛场与每分用时",
+  "group": "体育竞技",
+  "org": "fivethirtyeight",
+  "period": "多届赛事",
+  "fields": [
+    "surface",
+    "start",
+    "end",
+    "extra"
+  ],
+  "units": [
+    "场地",
+    "起始年",
+    "结束年",
+    "每分额外秒数"
+  ],
+  "brief": "网球赛场与每分用时，保留来源中的有效观测及分组。",
+  "question": "红土场每一分真的更长吗？",
+  "steps": "比较不同场地的中位用时增量，限制在同一年代内复查。",
+  "caution": "数据为赛事层面的汇总。",
+  "credit": "fivethirtyeight · tennis_events_time · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/tennis_events_time.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/fivethirtyeight/tennis_events_time.csv",
+  "plate": 27,
+  "plot": "extra"
+}

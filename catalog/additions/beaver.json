@@ -1,0 +1,28 @@
+{
+  "id": "beaver",
+  "name": "河狸体温与活动",
+  "group": "生物生态",
+  "org": "MASS",
+  "period": "连续观测",
+  "fields": [
+    "day",
+    "time",
+    "active",
+    "temp"
+  ],
+  "units": [
+    "观测日序",
+    "时分",
+    "活动状态",
+    "体温，摄氏度"
+  ],
+  "brief": "河狸体温与活动，保留来源中的有效观测及分组。",
+  "question": "活动开始前后，体温是先升还是后升？",
+  "steps": "按日期时分排序，找活动状态转换点，比较前后连续记录。",
+  "caution": "仅一只河狸，时间序列具有自相关。",
+  "credit": "MASS · beav1 · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/beav1.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/beav1.csv",
+  "plate": 9,
+  "plot": "temp"
+}

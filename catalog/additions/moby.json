@@ -1,0 +1,30 @@
+{
+  "id": "moby",
+  "name": "《白鲸》章节用词",
+  "group": "文学艺术",
+  "org": "Project Gutenberg",
+  "period": "1851",
+  "fields": [
+    "chapter",
+    "words",
+    "types",
+    "questions",
+    "exclamations"
+  ],
+  "units": [
+    "章节",
+    "英文词元数",
+    "不同词形数",
+    "问号数",
+    "叹号数"
+  ],
+  "brief": "从英文原文提取各章统计量，不含目录。",
+  "question": "《白鲸》的长章节里，感叹号也更密集吗？",
+  "steps": "换算每千词标点频率，比较前后半部，再排除最短的两章。",
+  "caution": "采用电子版章标题分割，英文连续字母算一个词。标点不等于对话次数。",
+  "credit": "Project Gutenberg eBook #2701",
+  "page": "https://www.gutenberg.org/ebooks/2701",
+  "direct": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+  "plate": 0,
+  "plot": "words"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "housing",
+  "name": "住房与住户满意度",
+  "group": "城市社会",
+  "org": "MASS",
+  "period": "住房调查",
+  "fields": [
+    "satisfaction",
+    "influence",
+    "type",
+    "contact",
+    "count"
+  ],
+  "units": [
+    "满意度",
+    "影响力",
+    "住房类型",
+    "邻里接触",
+    "频数"
+  ],
+  "brief": "住房与住户满意度，保留来源中的有效观测及分组。",
+  "question": "哪种住房类型里，邻里接触和满意度最相关？",
+  "steps": "按频数加权，分住房类型估计高满意度比例。",
+  "caution": "分组调查不能识别因果方向。",
+  "credit": "MASS · housing-mass · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/housing.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/housing.csv",
+  "plate": 17,
+  "plot": "count"
+}

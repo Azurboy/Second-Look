@@ -1,0 +1,30 @@
+{
+  "id": "cars",
+  "name": "汽车重量与油耗",
+  "group": "能源交通",
+  "org": "datasets",
+  "period": "1974",
+  "fields": [
+    "model",
+    "cylinders",
+    "power",
+    "weight",
+    "mpg"
+  ],
+  "units": [
+    "车型",
+    "气缸数",
+    "马力",
+    "重量，千磅",
+    "每加仑英里数"
+  ],
+  "brief": "汽车重量与油耗，保留来源中的有效观测及分组。",
+  "question": "气缸数相同的车，车越重越费油吗？",
+  "steps": "换算每百英里耗油量，分气缸数比较斜率。",
+  "caution": "仅三十二款历史车型。",
+  "credit": "datasets · mtcars · Rdatasets, Vincent Arel-Bundock",
+  "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/mtcars.html",
+  "direct": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/mtcars.csv",
+  "plate": 27,
+  "plot": "mpg"
+}

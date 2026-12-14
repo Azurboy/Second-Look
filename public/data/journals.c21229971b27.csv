@@ -1,0 +1,181 @@
+society,price,pages,citations,field
+no,123,440,21,General
+no,20,309,22,Ec History
+no,443,567,22,Specialized
+no,276,520,22,Area Studies
+no,295,791,24,Interdisciplinary
+no,344,609,24,Labor
+no,90,602,24,Development
+no,242,665,27,Specialized
+no,226,243,28,Area Studies
+no,262,386,30,General
+no,279,578,32,Consumer Ec
+no,165,749,35,Specialized
+no,242,427,36,Development
+no,905,292,37,Management Science
+no,355,607,37,Finance
+no,375,351,40,Finance
+no,135,602,42,Management Science
+no,171,447,44,General
+no,284,385,47,Development
+no,242,167,47,Area Studies
+no,371,442,50,Specialized
+no,115,495,51,General
+no,355,577,56,Area Studies
+no,355,674,61,General
+no,835,745,61,Insurance
+no,223,579,62,General
+no,172,578,66,General
+no,62,394,67,Public Finance
+no,191,442,68,Urban and Regional
+no,411,640,69,Demography
+no,274,492,69,Finance
+no,130,814,69,Ind Organization
+no,100,714,75,Public Finance
+no,80,539,76,Development
+no,235,330,78,Specialized
+no,392,563,80,Business
+no,410,526,81,Specialized
+no,464,719,82,General
+no,650,448,85,Econometrics
+no,558,610,87,Ag Econ
+no,317,931,87,Finance
+no,495,774,89,General
+no,535,632,89,General
+no,123,302,97,Development
+no,717,1061,97,Natural Resources
+no,481,628,98,Ind Organization
+no,54,518,98,Specialized
+no,379,580,100,Urban and Regional
+no,168,566,109,Public Finance
+no,82,426,112,Specialized
+no,355,451,119,Area Studies
+no,95,373,121,Interdisciplinary
+no,240,420,121,Finance
+no,448,416,122,Natural Resources
+no,255,600,124,Public Finance
+no,448,792,126,Ind Organization
+no,392,585,126,Law and Econ
+no,475,1138,134,International
+no,85,856,137,Macroeconomics
+no,108,578,138,Interdisciplinary
+no,394,636,138,Public Finance
+no,336,618,140,General
+no,565,495,143,Natural Resources
+no,255,573,144,Ag Econ
+no,165,515,147,Labor
+no,99,758,150,General
+no,203,596,151,General
+no,318,888,154,Development
+no,476,630,162,Business
+no,473,907,164,Specialized
+no,186,550,170,General
+no,170,440,179,Public Finance
+no,824,697,180,Interdisciplinary
+no,805,780,183,Business
+no,132,767,183,Ec History
+yes,50,421,188,General
+no,424,567,188,General
+yes,130,585,189,Public Finance
+yes,90,720,193,Insurance
+no,805,1270,214,Development
+yes,96,277,220,Ag Econ
+no,448,471,224,Specialized
+no,130,725,227,Labor
+no,595,607,237,Theory
+no,474,674,239,Public Finance
+no,410,803,245,Area Studies
+no,395,802,245,Interdisciplinary
+no,437,464,249,Specialized
+no,270,618,254,General
+no,265,447,261,Ec History
+no,899,1493,264,Theory
+no,133,406,292,Specialized
+no,262,663,294,Specialized
+no,506,710,299,Area Studies
+no,1140,990,302,Finance
+no,211,792,313,General
+no,799,1230,313,Ind Organization
+no,760,516,317,Specialized
+no,442,460,338,Management Science
+no,296,688,339,General
+no,272,814,351,General
+yes,45,1003,355,Public Finance
+no,614,802,370,Urban and Regional
+no,436,582,382,Theory
+no,481,595,383,Insurance
+no,95,500,388,Finance
+no,357,500,388,Development
+no,280,899,390,Econometrics
+no,142,764,397,Urban and Regional
+no,710,1112,406,Interdisciplinary
+no,490,1197,412,Theory
+no,870,689,412,Econometrics
+no,1147,1340,418,Theory
+no,743,940,427,International
+no,759,911,440,Urban and Regional
+no,36,910,445,Demography
+no,224,640,488,General
+no,82,1067,495,Management Science
+no,160,476,497,Ind Organization
+no,1170,1990,499,Natural Resources
+no,90,785,502,Public Finance
+no,742,1711,508,Urban and Regional
+no,575,736,544,Health
+no,163,846,545,Ec History
+no,175,1235,547,Finance
+yes,120,1247,556,General
+no,590,1260,574,Insurance
+no,2120,1683,578,General
+no,205,767,582,General
+no,128,889,597,Development
+no,1539,1911,602,Finance
+no,346,545,617,General
+yes,1046,1636,636,Theory
+yes,97,1032,646,General
+no,686,850,654,Management Science
+no,914,1270,662,Business
+no,85,568,670,Demography
+no,206,684,684,General
+no,1154,1380,698,Theory
+no,45,530,700,Law and Econ
+no,1146,1110,707,Development
+no,95,580,730,Urban and Regional
+no,138,600,733,Labor
+no,115,1200,737,Ec History
+no,640,1058,787,Urban and Regional
+no,122,565,825,General
+no,110,860,834,Macroeconomics
+no,923,1299,838,International
+no,1000,1600,871,Public Finance
+no,1234,781,922,Business
+no,1492,1540,930,General
+no,810,828,957,Health
+yes,90,510,988,Business
+no,177,757,1039,Ind Organization
+no,74,583,1083,Business
+no,113,837,1113,Labor
+no,145,969,1113,General
+no,590,636,1152,Natural Resources
+yes,1154,1823,1243,General
+no,1450,1145,1408,Development
+no,1431,1880,1437,Public Finance
+yes,47,2632,1530,General
+no,45,850,1580,Law and Econ
+yes,47,940,1583,General
+no,81,1253,1812,Ag Econ
+no,1010,1346,1860,Macroeconomics
+no,334,1175,2022,Management Science
+no,190,733,2331,General
+no,180,761,2411,General
+no,1893,1527,2479,Econometrics
+no,1400,2000,2514,Theory
+no,301,1983,2540,General
+no,1339,1947,2676,Finance
+no,90,439,2762,Consumer Ec
+yes,310,1260,2800,Econometrics
+yes,226,2272,3791,Finance
+no,148,1467,4138,General
+no,159,1669,6697,General
+yes,178,1482,7943,General
+yes,47,1867,8999,General
