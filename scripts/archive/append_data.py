@@ -15,6 +15,36 @@ for path in sorted((root/'catalog/additions').glob("*.json")):
 order=['whale','cherry','shijing','saturn','titanic','butterfly','is-rrs-pasg-km','snowfall','songs','berkeley','sun','sp-urb-totl-in-zs','epica','book-titles','penguins','mars','kepler' ,'it-net-user-zs','faithful','ice','nyc_marathon','michelson','ag-yld-crel-kg','earth','treering','spaceflight','lunar','volcano','carbon','exo','sea-level','nile']
 catalog.sort(key=lambda x:order.index(x['id']) if x['id'] in order else 150)
 assert len(set(d['id'] for d in catalog))==len(catalog)
+# The CSV digest is independent of editorial updates. Derive coverage from the full file.
+from urllib.parse import urlparse
+profiles=js(root/'catalog/profiles.json')
+if set(profiles)!={d["id"] for d in catalog}:
+ raise ValueError("Each dataset needs one matching profile in catalog/profiles.json")
+for d in catalog:
+ profile=profiles[d['id']]
+ measure=profile.pop('measure')
+ if not all(isinstance(profile.get(k),str) and profile[k].strip() for k in ('brief','rowUnit','source','collection')):
+  raise ValueError(f"Incomplete profile for {d['id']}")
+ if set(profile)-{'brief','rowUnit','source','collection','studies','sampleNote','period'}:
+  raise ValueError(d['id'])
+ for study in profile['studies']:
+  if (study['relation'] not in ('direct','related','indicator') or not study['citation'].strip()
+      or not study['summary'].strip() or not re.fullmatch(r'https://[^\s]+',study['url'])
+      or not urlparse(study['url']).hostname):
+   raise ValueError(f"Invalid study for {d['id']}")
+ def amount(m):
+  key=m[1]
+  if key=='n':return f"{d['rows']:,}"
+  column='economy' if key=='economies' else key
+  if column not in d['fields']:raise ValueError((d['id'],column))
+  with (root/'public'/d['file'].lstrip('/')).open() as f:
+   values=(r[column] for r in csv.DictReader(f))
+   count=sum(int(v) for v in values) if key=='count' else len({v for v in values if v})
+  return f"{count:,}"
+ coverage=re.sub(r'\{(\w+)\}',amount,measure)
+ if not coverage or '{' in coverage or '}' in coverage:raise ValueError(d['id'])
+ d.update(profile,coverage=coverage)
+ d['sampleNote']=profile.get('sampleNote','')
 dump(root/'lib/archive.json',catalog)
 dump(root/'lib/block-data.json',arch)
 dump(root/'lib/task-samples.json',samples)

@@ -78,11 +78,39 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     "public/data/tasks.json",
     JSON.stringify(Object.fromEntries(archive.map((d) => [d.id, questions(d)]))) + "\n",
   );
+  const publicData = new Map(require("../public/data/catalog.json").map(d => [d.id, d]));
+  const listedSize = id => publicData.get(id).coverage;
+  assert.equal(listedSize("berkeley"), "4,526 份申请");
+  assert.equal(listedSize("travel"), "210 名旅客");
+  assert.equal(listedSize("tempo"), "20 名参与者");
+  assert.equal(listedSize("cherry"), "827 个年份");
+  assert.equal(listedSize("is-rrs-pasg-km"), "107 个经济体");
+  assert.equal(listedSize("whale"), "159 个观测日");
+  assert.equal((await json("list_datasets", { q: "Bickel" })).items[0].id, "berkeley");
+  const cited = new Set();
+  let withStudies = 0;
   let pages = 0;
   for (const d of all) {
     const task = await invoke("get_investigation", { dataset: d.id });
     const meta = await json("get_investigation", { dataset: d.id, format: "json" });
     const csv = task.split("```csv\n")[1].split("\n```")[0] + "\n";
+    const pub = publicData.get(d.id);
+    for (const k of ["brief", "source", "collection", "coverage", "rowUnit"]) {
+      assert.ok(meta[k] && task.includes(meta[k]), d.id + ": " + k);
+      assert.equal(meta[k], pub[k]);
+    }
+    assert.equal(d.coverage, meta.coverage);
+    assert.equal(d.rowUnit, meta.rowUnit);
+    assert.equal(d.studyCount, meta.studies.length);
+    assert.deepEqual(pub.studies, meta.studies);
+    if (meta.studies.length) withStudies++;
+    else assert.ok(task.includes("暂未核实"));
+    for (const study of meta.studies) {
+      assert.ok(["direct", "related", "indicator"].includes(study.relation));
+      assert.equal(new URL(study.url).protocol, "https:");
+      for (const k of ["url","citation","summary"]) assert.ok(task.includes(study[k]));
+      cited.add(study.url);
+    }
     assert.equal(csv, meta.csv);
     assert.equal(csv.trim().split("\n").length, d.sampleRows + 1);
     assert.equal(meta.fields.length, meta.units.length);
@@ -110,7 +138,7 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     } while (cursor !== null);
     assert.equal(body === full, true, d.id);
   }
-  console.log({ count, total, pages });
+  console.log({ count, total, pages, withStudies, papers: cited.size });
   const routes = await (await load("app/api/agent/route").GET()).json();
   assert.deepEqual(
     routes.tools.map((t) => t.name),

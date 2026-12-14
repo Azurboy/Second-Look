@@ -46,6 +46,7 @@ import {
   FileSpreadsheet,
 } from "lucide-react";
 import {repository, service, asset, hosted, isPages, publicAPI} from "../lib/links";
+import { studyRelation, literatureSearch } from "../lib/profiles";
 import { mission } from "../lib/mission";
 import {
   catalog,
@@ -1303,6 +1304,41 @@ function FindingDetail({
   );
   return data ? <FindingPanel {...props} r={data} /> : <div className="pad">{status}</div>;
 }
+function Profile({ d }: { d: Dataset }) {
+  return (
+    <section aria-label="数据简介" className="profile">
+      <p className="context">{d.brief}</p>
+      <dl>
+        <div>
+          <dt>数据来源</dt>
+          <dd><a href={d.page} target="_blank" rel="noopener noreferrer">{d.source}<ExternalLink /></a></dd>
+        </div>
+        <div>
+          <dt>采集与整理</dt>
+          <dd>{d.collection}</dd>
+        </div>
+        <div>
+          <dt>每行代表</dt>
+          <dd>{d.rowUnit}。<span>本站收录 {num(d.rows)} 行。{d.fields.includes("economy") && "缺测年份未补齐。"}</span></dd>
+        </div>
+      </dl>
+      <div className="studyHeading">
+        <h4>已发表研究</h4>
+        <a href={literatureSearch(d)} target="_blank" rel="noopener noreferrer">检索文献<ExternalLink /></a>
+      </div>
+      {d.studies.length === 0 && <p className="unconfirmed">暂未核实有论文使用这份数据。</p>}
+      {d.studies.map(study => (
+        <div className="study" key={study.url}>
+          <div>
+            <a href={study.url} target="_blank" rel="noopener noreferrer">{study.citation}<ExternalLink /></a>
+            <span>{studyRelation(study.relation)}</span>
+          </div>
+          <p>{study.summary}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
 function DataPanel({
   d,
   index = 0,
@@ -1320,7 +1356,7 @@ function DataPanel({
   notify: Notify;
   open: Pop;
 }) {
-  const [tab, select] = useState(atlas ? 2 : 0),
+  const [tab, select] = useState(atlas ? "探索地图" : index ? "研究任务" : "数据简介"),
     [choice, choose] = useState(index);
   const task = questions(d)[choice];
   const { data, status } = useDetail<{ csv: string }>(dataURL(d));
@@ -1332,25 +1368,38 @@ function DataPanel({
         <div>
           <h2 id="modal-title">{d.name}</h2>
           <div className="byline">
-            {d.org} · {d.period} · {num(d.rows)} 行
+            {d.group} · {d.period} · {d.coverage}
           </div>
         </div>
         <SaveButton d={d} active={active} toggle={toggle} />
       </div>
-      <div className="tabs">
-        {["研究任务", "数据预览", "探索地图", "全部文章"].map((n, i) => (
-          <button key={n} className={tab === i ? "on" : ""} onClick={() => select(i)}>
-            {n}
+      <div className="tabs dataTabs" role="group" aria-label="档案内容">
+        {["数据简介", "研究任务", "数据预览", "探索地图", "站内文章"].map((name) => (
+          <button key={name} className={tab === name ? "on" : ""} aria-pressed={tab === name}
+            onClick={() => select(name)} aria-label={name}>
+            <span><span className="tabPrefix">{name.slice(0, 2)}</span>{name.slice(2)}</span>
           </button>
         ))}
       </div>
-      {!tab && (
+      {tab === "数据简介" && (
+        <>
+          <Profile d={d} />
+          <div className="profileTask">
+            <h3>{task.question}</h3>
+            <div className="buttons">
+              {md ? <Clipboard value={md} notify={notify} cls="primary">复制给 Agent</Clipboard> : status}
+              <button className="textlink" onClick={() => select("研究任务")}>查看研究任务</button>
+            </div>
+          </div>
+        </>
+      )}
+      {tab === "研究任务" && (
         <>
           <h3>{task.question}</h3>
-          <button className="textlink" onClick={() => select(2)}>
+          <button className="textlink" onClick={() => select("探索地图")}>
             {task.label} · 查看其他问题 <ChevronRight />
           </button>
-          <p>{d.brief}</p>
+          <p>{d.collection}</p>
           <Spark d={d} big />
           <p className="hint">
             {d.rows > d.trend.length
@@ -1386,12 +1435,13 @@ function DataPanel({
           </p>
         </>
       )}
-      {tab === 1 && (
+      {tab === "数据预览" && (
         <>
           <div className="sampleHead">
             <h4>任务样本 · {num(d.sampleRows)} 行</h4>
             <span className="mono">{d.version}</span>
           </div>
+          <p className="hint">每行代表{d.rowUnit}。{d.sampleNote}</p>
           {status}
           {data && (
             <div className="preview">
@@ -1440,8 +1490,8 @@ function DataPanel({
           <p className="hint">预览仅显示前 20 行。全表包含本站收录的全部行，原始档案另见来源。</p>
         </>
       )}
-      {tab === 2 && <LocalMap d={d} choice={choice} choose={choose} open={open} start={() => select(0)} />}
-      {tab === 3 ? (
+      {tab === "探索地图" && <LocalMap d={d} choice={choice} choose={choose} open={open} start={() => select("研究任务")} />}
+      {tab === "站内文章" ? (
         <>
           <Results dataset={d.id} open={open} />
           <button className="primary" onClick={() => open({ type: "new", d, index: choice })}>
@@ -1449,7 +1499,7 @@ function DataPanel({
             发布文章
           </button>
         </>
-      ) : (
+      ) : tab !== "数据简介" ? (
         <div className="source">
           <small>{d.credit}</small>
           <div className="buttons">
@@ -1466,10 +1516,16 @@ function DataPanel({
             </Clipboard>
           </div>
         </div>
+      ) : (
+        <div className="buttons profileLinks">
+          <a className="textlink" target="_blank" rel="noopener noreferrer" href={d.direct}>原始数据</a>
+          <Clipboard value={location.href} cls="textlink" notify={notify}>档案链接</Clipboard>
+        </div>
       )}
     </div>
   );
 }
+
 function Guide({ notify, open }: { notify: Notify; open: Pop }) {
   const instruction =
     "请按 " +
@@ -1895,7 +1951,7 @@ export default function Page() {
               <div className="filters">
                 <div className="select">
                   <select aria-label="排序" value={sort} onChange={(e) => sortBy(e.target.value as Sort)}>
-                    {["默认排序", "按名称", "按来源", "按起始年份", "按记录数"].map((v, i) => (
+                    {["默认排序", "按名称", "按来源", "按起始年份", "按表格行数"].map((v, i) => (
                       <option key={v} value={["default", "name", "org", "period", "rows"][i]}>
                         {v}
                       </option>
@@ -1910,25 +1966,26 @@ export default function Page() {
                   <span className="org">一个问题</span>
                   <span className="years">{sortButton("period", "时间范围")}</span>
                   <span className="lineLabel">数据概览</span>
-                  <span className="qty">{sortButton("rows", "记录数")}</span>
+                  <span className="qty">收录范围</span>
                   <span />
                 </div>
                 {data.slice(0, limit).map((d) => (
                   <article key={d.id} className="columns">
-                    <button className="titleCell" title={d.metric} onClick={() => open({ type: "data", d })}>
+                    <button className="titleCell" title={d.coverage + " · 每行代表" + d.rowUnit} onClick={() => open({ type: "data", d })}>
                       <Plate d={d} />
                       <span>
                         {d.name}
                         <small>
-                          <span className="orgLabel">{d.org}</span>
+                          <span className="orgLabel">{d.page.includes("/Rdatasets/") ? d.source.split(" · ")[0] : d.org}</span>
                           <span className="promptLabel">{d.question}</span>
+                          <span className="compactCoverage">{d.period} · {d.coverage}</span>
                         </small>
                       </span>
                     </button>
                     <span className="org">{d.question}</span>
                     <span className="years">{d.period}</span>
                     <Spark d={d} />
-                    <span className="qty">{num(d.rows)}</span>
+                    <span className="qty">{d.coverage}</span>
                     <SaveButton d={d} active={saved.includes(d.id)} toggle={() => toggle(d)} />
                   </article>
                 ))}

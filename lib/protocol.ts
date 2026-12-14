@@ -40,7 +40,7 @@ export function directory(a: Args) {
     next: offset + limit < hits.length ? offset + limit : null,
     items: hits
       .slice(offset, offset + limit)
-      .map(({ id, group, name, org, period, question, rows, sampleRows, version, file }) => ({
+      .map(({ id, group, name, org, period, question, rows, sampleRows, coverage, rowUnit, source, studies, version, file }) => ({
         id,
         group,
         name,
@@ -49,6 +49,10 @@ export function directory(a: Args) {
         question,
         rows,
         sampleRows,
+        coverage,
+        rowUnit,
+        source,
+        studyCount: studies.length,
         version,
         file,
       })),

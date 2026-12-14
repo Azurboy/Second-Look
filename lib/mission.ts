@@ -1,3 +1,4 @@
+import { studyRelation } from "./profiles";
 import { questions } from "./questions";
 import type { Dataset, RecordInput } from "./catalog";
 export function mission(d: Dataset, csv: string, index = 0) {
@@ -21,6 +22,16 @@ export function mission(d: Dataset, csv: string, index = 0) {
     "# Second Look · " + d.name,
     "档案版本 " + d.version + " · " + d.org + " · " + d.period,
     d.brief,
+    "数据来源 · " + d.source,
+    "采集与整理 · " + d.collection,
+    "收录范围 · " + d.coverage + "。每行代表" + d.rowUnit + "。" +
+      (d.fields.includes("economy") ? "剔除汇总地区，缺测年份未补齐。" : "") + d.sampleNote,
+    "## 已发表研究",
+    ...(d.studies.length
+      ? [...d.studies.map((study) =>
+          "- " + study.citation + " · " + studyRelation(study.relation) + "。" + study.summary + " " + study.url),
+        "引用前核对原文、样本范围和版本。不要把文献结论当成本次运行结果。"]
+      : ["暂未核实有论文使用这份数据。不能据此宣称没有相关研究。"]),
     "## 研究问题",
     task.question,
     task.method,

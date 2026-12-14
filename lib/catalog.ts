@@ -29,7 +29,8 @@ export function lookup(id: string) {
 export function match(d: Dataset, q: string) {
   return (
     !q ||
-    [d.name, d.group, d.id, d.question, d.org, d.credit, d.period, d.id.replaceAll("-", ".")]
+    [d.name, d.group, d.id, d.question, d.org, d.credit, d.period, d.source, d.brief, d.collection, d.rowUnit,
+      ...d.studies.map((s) => s.citation), d.id.replaceAll("-", ".")]
       .join(" ")
       .toLowerCase()
       .includes(q.trim().toLowerCase())

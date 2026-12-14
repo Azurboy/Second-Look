@@ -1,0 +1,2705 @@
+{
+  "whale": {
+    "measure": "{n} 个观测日",
+    "rowUnit": "一个有录音的 UTC 日",
+    "brief": "每年冬天，座头鲸来到夏威夷繁殖。水下的歌声能告诉我们，它们在哪些日子最常被听见。",
+    "source": "NOAA 与美国海军 · SanctSound",
+    "collection": "HI03 站的水听器连续录音。模型每 30 秒判断一次是否有鲸歌，本站先取每小时的检出比例，再按天求平均。一天内听到多次，可能来自同一头鲸。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Madrigal 等（2024）",
+        "url": "https://doi.org/10.3389/fmars.2024.1342454",
+        "summary": "研究者比较夏威夷四处站点的多年录音，发现鲸歌主导了冬季声景，部分站点的船声在疫情初期减少。"
+      }
+    ]
+  },
+  "cherry": {
+    "measure": "{n} 个年份",
+    "rowUnit": "一个有盛花日期的年份",
+    "brief": "京都的赏樱日记留下了跨越千年的春天。樱花对气温敏感，盛花日期可以用来追溯早春冷暖。",
+    "source": "青野靖之等 · 京都物候档案",
+    "collection": "研究者从日记和编年史考订花期，再接上近代观测。本站只保留有日期的年份，用当年的第几天表示盛花日。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Aono 与 Kazui（2008）",
+        "url": "https://doi.org/10.1002/joc.1594",
+        "summary": "研究者用京都历代樱花盛开的日期重建了自 9 世纪以来的春季气温，论文使用的是较早版本的花期序列。"
+      }
+    ]
+  },
+  "shijing": {
+    "measure": "{n} 篇诗歌",
+    "rowUnit": "一篇诗",
+    "brief": "《国风》《雅》《颂》的诗行常常复沓。把同一篇里原样出现的句子数出来，能看出不同篇章怎样组织节奏。",
+    "source": "chinese-poetry · 《诗经》",
+    "collection": "本站按电子本的标点分句，只保留汉字，统计句长和重复次数。同一句首次出现不计为重复，换一个字也算新句。",
+    "studies": []
+  },
+  "saturn": {
+    "measure": "{n} 颗卫星",
+    "rowUnit": "一颗土星卫星",
+    "brief": "有的卫星贴近土星飞快绕行，有的要花数年才转完一圈。这份轨道表记录了它们绕行的距离、形状和周期。",
+    "source": "NASA 喷气推进实验室（JPL）",
+    "collection": "天文学家用多次位置观测拟合轨道。本站从平均轨道参数表提取名称、半长轴、偏心率和公转周期。",
+    "studies": []
+  },
+  "titanic": {
+    "measure": "{n} 名乘客",
+    "rowUnit": "一名乘客",
+    "brief": "1912 年泰坦尼克号沉没后，乘客名册与生还名单留下了不同舱位的逃生记录。这里不含船员。",
+    "source": "Harrell 与 Dawson · Titanicp",
+    "collection": "整理者从乘客档案汇编舱位、性别、年龄和生还情况。本站不列身份信息，年龄不详的乘客仍保留在表内。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Weiss 与 Dardick（2016）",
+        "url": "https://doi.org/10.1177/0013164415623820",
+        "summary": "作者用这批乘客的生还资料比较多个逻辑回归模型，检验模型能否清楚区分生还者和遇难者。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "butterfly": {
+    "measure": "{n} 组均值",
+    "rowUnit": "某一年某一性别的平均翅长",
+    "brief": "格陵兰的夏天短，幼虫生长环境可能影响成年蝴蝶的体型。这组观测把前一年夏季气温和成虫翅长放在一起。",
+    "source": "Bowden 等 · Stat2Data",
+    "collection": "研究者逐年测量一种北极蝴蝶（Boloria chariclea）的翅长，按性别求均值。整理者从论文图中读取数据，数值有读图误差。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Bowden 等（2015）",
+        "url": "https://doi.org/10.1098/rsbl.2015.0574",
+        "summary": "研究者比较格陵兰两种蝴蝶的翅长与夏温，发现前一年夏天较暖时成虫往往较小，本站只摘录其中一种。"
+      }
+    ]
+  },
+  "is-rrs-pasg-km": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "同样运送一万人，长途列车完成的运输量更大。",
+    "source": "国际铁路联盟与经合组织 · 世界银行",
+    "collection": "将每段乘车人数乘以公里数，累加成年客运周转量，以百万人千米计。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, FRA, IND, AUS 的有效观测。"
+  },
+  "snowfall": {
+    "measure": "{n} 个雪季",
+    "rowUnit": "一个跨年的雪季",
+    "brief": "山上整个冬天一共下了多少雪？雷尼尔山天堂站按雪季累计降雪，地面积雪融化后也不会从总量里扣除。",
+    "source": "美国国家公园管理局 · 天堂站",
+    "collection": "每年 7 月 1 日至次年 6 月 30 日累计新降雪，以英寸计。封路等原因造成观测空档，本站跳过缺测季。",
+    "studies": []
+  },
+  "songs": {
+    "measure": "{n} 首歌",
+    "rowUnit": "一首入样曲目",
+    "brief": "节拍相近的歌，听起来未必同样适合跳舞。这份曲目样本把流行度和声音特征放在一起。",
+    "source": "Spotify · Kaylin Pavlik / bayesrules",
+    "collection": "Pavlik 收集歌单和平台计算的音频特征，教学数据从中抽样。流派沿用歌单标签，舞动性是算法评分。",
+    "studies": []
+  },
+  "berkeley": {
+    "measure": "{count} 份申请",
+    "rowUnit": "一个院系、性别与录取结果的组合",
+    "brief": "1973 年秋，伯克利申请人数最多的六个系合在一起，男性申请者的录取率为 44.5%，女性为 30.4%。各系名额和申请人数不同，总体数字容易掩盖这种差别。",
+    "source": "加州大学伯克利分校 · UCBAdmissions",
+    "collection": "按院系、性别和录取结果交叉汇总成 24 组。每组人数记在 count 列，计算录取率时要按人数加权。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Bickel 等（1975）",
+        "url": "https://doi.org/10.1126/science.187.4175.398",
+        "summary": "研究者按院系重算录取率，发现女性更常申请竞争激烈的系，这解释了总体差距的很大一部分。"
+      }
+    ]
+  },
+  "sun": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的平均黑子数",
+    "brief": "太阳表面的暗斑会成群出现、消退。这条跨越三个多世纪的序列可以比较不同太阳活动周期的长短和强弱。",
+    "source": "比利时皇家天文台 · SILSO",
+    "collection": "观测者分别数黑子群和单个黑子。数据中心校准不同台站的计数，发布国际太阳黑子数。本站采用第 2 版年均值。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Clette 等（2016）",
+        "url": "https://doi.org/10.1007/s11207-016-0875-4",
+        "summary": "研究者用多站太阳观测对照洛迦诺参考站，检查 1981–2015 年国际黑子数的系统偏差。"
+      }
+    ]
+  },
+  "sp-urb-totl-in-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "城镇人口比重既受迁移影响，也会随城乡划界改变。",
+    "source": "联合国《世界城镇化展望》 · 世界银行",
+    "collection": "沿用各地统计部门的城镇定义，用城镇人口除以总人口。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "epica": {
+    "measure": "{n} 段冰芯",
+    "rowUnit": "一个冰芯样段的年代与温度估计",
+    "brief": "南极积雪逐层压成冰，封存了不同年代的降水。冰里的氢同位素记录让人能回看约 80 万年的冷暖交替。",
+    "source": "欧洲南极冰芯计划 · EPICA Dome C",
+    "collection": "研究者分段测量冰中氘的比例，经校正估算温度相对于近千年平均值的变化。年代以 1950 年为起点向前推算，样段间隔不等。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Jouzel 等（2007）",
+        "url": "https://doi.org/10.1126/science.1141038",
+        "summary": "团队利用这支冰芯的氘含量重建了约 80 万年的南极气温，比较轨道周期和千年尺度的气候起伏。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样，完整数据可另行下载。"
+  },
+  "book-titles": {
+    "measure": "{economies} 个地区",
+    "rowUnit": "一个地区在某一年的出版量",
+    "brief": "人口规模不同，直接比新书总数容易误判。这里把每年的新书种数折算到每百万人，能追溯到印刷术早期。",
+    "source": "国际社会史研究所（IISH）· OWID",
+    "collection": "研究者汇集国家书目、图书馆目录、联合国教科文组织统计和历史估算，再按人口换算。计量单位是书目种数，同一本书印很多册只计一种。",
+    "studies": [],
+    "sampleNote": "任务包选取 GBR, NLD, SWE, BEL, CHE, FRA 的有效观测。只取年份为 5 的倍数的记录。"
+  },
+  "penguins": {
+    "measure": "{n} 只企鹅",
+    "rowUnit": "一只成年企鹅",
+    "brief": "南极帕尔默群岛上有三种企鹅共同繁殖。即使不知道羽色，也能试着用喙和鳍肢的尺寸区分它们。",
+    "source": "Palmer LTER · Gorman 等",
+    "collection": "野外团队在三座岛上测量成年企鹅的喙长、喙深、鳍肢长度和体重，并记录物种、性别和年份。部分个体的测量不完整。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Gorman 等（2014）",
+        "url": "https://doi.org/10.1371/journal.pone.0090081",
+        "summary": "研究者用三个企鹅物种的体型和稳定同位素数据，比较雌雄体型差异与觅食生态的关系。"
+      }
+    ]
+  },
+  "mars": {
+    "measure": "{n} 个火星日",
+    "rowUnit": "一个有观测的火星日",
+    "brief": "火星尘埃会遮暗太阳。机遇号从地面看太阳有多亮，就能估计头顶大气有多浑浊。",
+    "source": "NASA 行星数据系统 · 机遇号",
+    "collection": "全景相机对准太阳，在 880 纳米波段测量光的衰减。本站选取任务第 1,100 至 1,450 个火星日，按天计算光学厚度中位数。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Lemmon 等（2015）",
+        "url": "https://doi.org/10.1016/j.icarus.2014.03.029",
+        "summary": "团队用两辆火星车跨五个火星年的太阳观测，追踪沙尘和云如何改变大气透明度。"
+      }
+    ]
+  },
+  "kepler": {
+    "measure": "{n} 次测光",
+    "rowUnit": "一次长曝光测光",
+    "brief": "行星从恒星前方经过时，会遮住一小部分星光。开普勒望远镜在近十天里多次记录到 KIC 11446443 变暗。",
+    "source": "NASA 开普勒任务 · MAST",
+    "collection": "望远镜反复测量同一颗恒星的亮度。本站从第 0 季长曝光文件中选出质量标志为 0 的有效测量，保留时间、校正光通量和误差。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Kipping 与 Bakos（2011）",
+        "url": "https://doi.org/10.1088/0004-637X/733/1/36",
+        "summary": "作者用同一恒星第 0、1 季的短曝光数据分析 18 次凌星并测定行星参数，本站收录长曝光测量。"
+      }
+    ]
+  },
+  "it-net-user-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "网络覆盖到家门口，和居民实际使用互联网是两件事。",
+    "source": "国际电信联盟 · 世界银行",
+    "collection": "汇集住户调查和估计值，统计过去三个月内在任何地点上过网的人口比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Nguyen（2024）",
+        "url": "https://doi.org/10.1371/journal.pgph.0003764",
+        "summary": "作者比较大湄公河次区域的多年数据，从世界银行指标中筛选与当地疟疾发病率同步变化的因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "faithful": {
+    "measure": "{n} 次喷发",
+    "rowUnit": "一次喷发及随后等待的时长",
+    "brief": "黄石公园的老忠实间歇泉得名于喷发较有规律。能不能从上一次喷了多久，推测下一次要等多久？",
+    "source": "黄石国家公园观测 · Härdle",
+    "collection": "观测者计时，配对本次喷发时长和到下次喷发的等待时间，统一换算为分钟。部分时长经过取整。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Azzalini 与 Bowman（1990）",
+        "url": "https://doi.org/10.2307/2347385",
+        "summary": "作者用更完整的喷发记录分析喷发持续时间和等待时间的分布，检验相邻几次喷发是否有关联。"
+      }
+    ]
+  },
+  "ice": {
+    "measure": "{n} 个年份",
+    "rowUnit": "某一年 9 月的海冰统计",
+    "brief": "每到 9 月，北极海冰接近一年中的最小范围。只比同一个月，可以减少季节变化的干扰。",
+    "source": "美国国家冰雪数据中心 · Sea Ice Index",
+    "collection": "卫星用被动微波信号估算海冰密集度。第 4 版月表分别统计达到门槛的网格总面积，以及按含冰比例折算的实际冰面积。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "England 等（2025）",
+        "url": "https://doi.org/10.1029/2025GL116175",
+        "summary": "作者比较两套卫星海冰指数，考察近二十年北极海冰范围的变化能否用气候内部波动解释。"
+      }
+    ]
+  },
+  "nyc_marathon": {
+    "measure": "{n} 项成绩",
+    "rowUnit": "某一届、某一组的冠军成绩",
+    "brief": "纽约马拉松自 1970 年开跑。历届男女组冠军的完赛时间，记录了这场赛事的速度上限怎样变化。",
+    "source": "OpenIntro · 纽约马拉松冠军名录",
+    "collection": "整理者从历届冠军名单抄录年份、组别和完赛时间，本站统一换算为小时。同一届可以有两项成绩。",
+    "studies": []
+  },
+  "michelson": {
+    "measure": "{n} 次测量",
+    "rowUnit": "一轮实验中的一次测速",
+    "brief": "1879 年，迈克耳孙在空气中反复测量光速。即使目标是同一个物理常数，不同批次也会有偏差。",
+    "source": "迈克耳孙实验 · MASS",
+    "collection": "实验用旋转镜把光往返所需的时间转成可测的偏移。5 组实验各测 20 次，本站给原表数值加回 299,000 千米/秒。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Stigler（1977）",
+        "url": "https://doi.org/10.1214/aos/1176343997",
+        "summary": "作者把光速测量等历史实验放在一起，比较几种估计方法在有异常读数时能否接近公认值。"
+      }
+    ]
+  },
+  "ag-yld-crel-kg": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "把谷物产量折算到每公顷，可以比较不同耕地规模下的生产效率。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "汇集各地作物统计，用收作干粮的谷物总产量除以收获面积，得到每公顷产量，单位为千克。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Chen 等（2025）",
+        "url": "https://doi.org/10.1371/journal.pone.0317282",
+        "summary": "作者把农业投入和产出纳入跨国乡村发展评价，比较各国的主要制约因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "treering": {
+    "measure": "{n} 年",
+    "rowUnit": "一个日历年的标准化轮宽",
+    "brief": "加州长寿松生长缓慢，粗细不同的年轮记录了高山树木数千年的生长起伏。",
+    "source": "D. Graybill · CA535 年轮序列",
+    "collection": "研究者把加州 Methuselah Walk 的年轮按年代对齐，标准化宽度后编成年表。数值反映相对生长，不能直接换算成年降水量。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样，完整数据可另行下载。"
+  },
+  "spaceflight": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的入轨物体总数",
+    "brief": "一枚火箭可以一次送入多颗卫星，因此发射次数和进入轨道的物体数会随搭载方式而分开变化。",
+    "source": "联合国外空司 · OWID",
+    "collection": "联合国外空司汇集各方登记的空间物体资料，OWID 按发射年份统计全球入轨物体数。这里按物体计数。",
+    "studies": []
+  },
+  "lunar": {
+    "measure": "{n} 次月震",
+    "rowUnit": "一次深月震的起始时刻",
+    "brief": "月球深处有些震源会反复活动。这里单独取出 A1 震源群，观察它的活动是否带有月球公转的节律。",
+    "source": "NASA 阿波罗计划 · Weber 事件目录",
+    "collection": "阿波罗月震仪记录地面振动，研究者辨认事件并归组。本站保留 A1 群的年份、年内日序和起始时分。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Weber 等（2010）",
+        "url": "https://doi.org/10.1016/j.pepi.2010.07.009",
+        "summary": "研究者分析多个深月震震源群的相邻事件间隔，检验潮汐应力能否解释月震出现的时间。"
+      }
+    ]
+  },
+  "volcano": {
+    "measure": "{n} 个网格点",
+    "rowUnit": "地图上的一个网格点",
+    "brief": "奥克兰的伊甸山是一座火山锥。把高程按原位置排列，就能看到火山口和两侧坡面的轮廓。",
+    "source": "Ross Ihaka · Maunga Whau 地形图",
+    "collection": "Ihaka 从地形图数字化读取高程，排成 87 × 61 的网格，相邻点约隔 10 米。地图读数只适合近似重建。",
+    "studies": [],
+    "sampleNote": "任务包取中间一条山体剖面。"
+  },
+  "carbon": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的平均浓度",
+    "brief": "夏威夷冒纳罗亚站远离多数城市排放源。连续测量山顶附近的空气，可以看到背景二氧化碳浓度怎样累积。",
+    "source": "NOAA 全球监测实验室 · 冒纳罗亚",
+    "collection": "观测站测量干空气中二氧化碳的摩尔分数，筛选背景空气，汇总为年平均值和不确定度。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Jin 等（2022）",
+        "url": "https://doi.org/10.1029/2021JD035892",
+        "summary": "作者结合冒纳罗亚站更细时间尺度的二氧化碳记录与气象数据，研究风场变化如何影响浓度的季节起伏。"
+      }
+    ]
+  },
+  "exo": {
+    "measure": "{n} 颗行星",
+    "rowUnit": "一颗在 2023 年被发现的行星",
+    "brief": "系外行星的半径与公转周期能勾勒出不同的行星系统。但更容易探测到的行星也更容易进入目录。",
+    "source": "NASA 系外行星档案",
+    "collection": "档案汇集多项观测和文献给出的参数。本站按发现年份筛选综合参数表，以地球半径和天为单位保留半径与公转周期。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Alqasim 等（2025）",
+        "url": "https://doi.org/10.1093/mnras/staf418",
+        "summary": "作者从 NASA 同一参数库筛选长周期巨行星，研究它们的轨道偏心率分布，筛选条件与本站不同。"
+      }
+    ]
+  },
+  "sea-level": {
+    "measure": "{n} 个季度",
+    "rowUnit": "一个季度的海平面估计",
+    "brief": "港口潮位计留下了卫星升空前的海面高度线索。把各地的序列合起来，可以追踪全球平均海平面。",
+    "source": "NOAA Climate.gov · OWID",
+    "collection": "OWID 发布 Church 与 White 和夏威夷大学海平面中心两套估计的合并序列。本站逐季取值，以 1993–2008 年平均海平面为基准。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Church 与 White（2006）",
+        "url": "https://doi.org/10.1029/2005GL024826",
+        "summary": "作者利用全球潮位站记录和卫星测高信息，检验 20 世纪海平面上升是否加速，本站还合并了另一套估计。"
+      }
+    ]
+  },
+  "nile": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的径流总量",
+    "brief": "尼罗河在阿斯旺的年径流量在 19 世纪末出现明显变化。这条百年序列常被用于研究变化发生在哪一年。",
+    "source": "阿斯旺水文记录 · R 数据档案",
+    "collection": "水文观测按年累计流经阿斯旺的水量，单位为亿立方米。年总量看不出一年内的丰水期与枯水期。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Cobb（1978）",
+        "url": "https://doi.org/10.2307/2335202",
+        "summary": "作者用这百年的阿斯旺径流量估算水量发生突变的时间，并量化这一年份的不确定性。"
+      }
+    ]
+  },
+  "argo": {
+    "measure": "{n} 个深度层",
+    "rowUnit": "同一次剖面中的一个压力层",
+    "brief": "2014 年 8 月 14 日，阿拉伯海的一支浮标完成了一次从深水到近海面的观测，留下水温和盐度随深度变化的剖面。",
+    "source": "Argo · Argovis",
+    "collection": "浮标 5903586 在第 188 次剖面中同步测量压力、温度和盐度。本站只保留三项读数都有效的层次，用压力指示深度。",
+    "studies": []
+  },
+  "quake": {
+    "measure": "{n} 次地震",
+    "rowUnit": "目录中的一次地震",
+    "brief": "这张全球地震分布图只截取了一个月。地点、震级和震源深度可以帮助比较不同地震带。",
+    "source": "美国地质调查局 · USGS",
+    "collection": "地震台网根据多站波形估计震源和震级。本站保存 2026 年 12 月 13 日的近 30 天快照，筛选震级至少 4.5 的地震。源链接会滚动更新。",
+    "studies": []
+  },
+  "bolide": {
+    "measure": "{n} 次火流星",
+    "rowUnit": "一次被探测到的火流星事件",
+    "brief": "小天体进入地球大气时，可能短暂亮到被远处的传感器发现。这里收录十年间公开的明亮事件。",
+    "source": "NASA 近地天体研究中心 · CNEOS",
+    "collection": "传感器捕捉闪光，目录列出最亮时刻、辐射能和可用的高度、速度估计。不同事件的探测条件并不相同。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Peña-Asensio 等（2025）",
+        "url": "https://www.aanda.org/articles/aa/pdf/2025/09/aa54224-25.pdf",
+        "summary": "团队对照独立观测检查 CNEOS 的火流星测量误差，发现 2018 年之后的数据精度有所改善。"
+      }
+    ]
+  },
+  "lakehuron": {
+    "measure": "{n} 年",
+    "rowUnit": "一个年份的湖面高度",
+    "brief": "北美五大湖之一的休伦湖会经历持续多年的高水位和低水位。",
+    "source": "休伦湖水位年表 · Brockwell 与 Davis",
+    "collection": "整理者按年份收录以英尺计的湖面高度。同一年内的季节波动已无法从年值还原。",
+    "studies": []
+  },
+  "lynx": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的猞猁捕获量",
+    "brief": "加拿大麦肯齐河流域的毛皮贸易记录，保留了猞猁捕获量近似周期性的涨落。",
+    "source": "加拿大猞猁捕获年表 · R 数据档案",
+    "collection": "整理者逐年汇总捕获数量。市场价格、捕猎投入和动物数量都可能影响每年的数字。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Campbell 与 Walker（1977）",
+        "url": "https://doi.org/10.2307/2345277",
+        "summary": "作者复查同一时期的加拿大猞猁捕获年表，比较不同统计模型对周期性涨落的解释。"
+      }
+    ]
+  },
+  "nhtemp": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的平均气温",
+    "brief": "纽黑文是美国东北部的一座沿海城市。这份当地气温年表横跨 60 年，可以用来比较不同年代的冷暖。",
+    "source": "Vaux 与 Brinker · 纽黑文气温年表",
+    "collection": "整理者将当地气温观测按年平均，以华氏度表示。本站没有逐日温度或站点变迁记录。",
+    "studies": []
+  },
+  "trees": {
+    "measure": "{n} 棵树",
+    "rowUnit": "一棵被伐倒的黑樱桃树",
+    "brief": "林业调查常需在砍树前估算木材体积。这组实测值可以检验只用树干粗细能估得多准。",
+    "source": "Meyer · 森林测量资料",
+    "collection": "研究者测量树干直径、树高和木材体积。原始字段 Girth 在这份表里指直径，单位为英寸。",
+    "studies": []
+  },
+  "airpassengers": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的国际航线客运量",
+    "brief": "战后航空客运快速增长，旺季和淡季间的差距也会变化。这是季节预测的经典样本。",
+    "source": "Box 与 Jenkins · 航空客运月表",
+    "collection": "按月汇总国际航线旅客量，以千人次表示。本站把时间索引拆成年、月两列，同一旅客可能多次出行。",
+    "studies": []
+  },
+  "arbuthnot": {
+    "measure": "{n} 个年份",
+    "rowUnit": "一年内两类洗礼登记总数",
+    "brief": "伦敦教区的洗礼簿留下了人口普查之前的出生线索，也引出了早期统计学的一个问题。连续多年男婴更多，可能只是巧合吗？",
+    "source": "John Arbuthnot · 伦敦教区登记",
+    "collection": "Arbuthnot 按年汇总男婴与女婴的洗礼数。未受洗或未登记的婴儿不会出现在表中。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Arbuthnot（1710）",
+        "url": "https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm",
+        "summary": "作者计算在男女机会相等的假设下，连续 82 年男婴洗礼数都多于女婴的可能性。"
+      }
+    ]
+  },
+  "galaxies": {
+    "measure": "{n} 个星系",
+    "rowUnit": "一个星系的径向速度",
+    "brief": "从地球看去方向相近的星系，可能分属不同距离的结构。速度分布里的多个峰提供了一条线索。",
+    "source": "北冕座红移巡天 · Roeder",
+    "collection": "研究者在北冕座方向六个天区测量星系光谱红移并换算速度。表中已按速度排序，序号没有时间含义。来源说明指出第 78 项应为 26,960 千米/秒，本站保留原表的 26,690。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Roeder（1990）",
+        "url": "https://doi.org/10.1080/01621459.1990.10474918",
+        "summary": "作者估计 82 个星系的速度分布，检验哪些峰谷足以支持星系团与空洞的存在。"
+      }
+    ]
+  },
+  "methane": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的全球甲烷平均浓度",
+    "brief": "甲烷浓度曾有一段时间几乎停止增长。把不确定度和年均值放在一起，可以判断何时重新上升。",
+    "source": "NOAA 全球监测实验室",
+    "collection": "海洋边界层站点定期采集空气，实验室测量干空气中的甲烷含量，按纬度和时间综合成全球年均值。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Dlugokencky 等（2009）",
+        "url": "https://doi.org/10.1029/2009GL039780",
+        "summary": "作者用全球站点的周采样数据发现，大气甲烷浓度在近十年趋稳后于 2007 年和 2008 年重新增长。"
+      }
+    ]
+  },
+  "nitrous": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的全球氧化亚氮平均浓度",
+    "brief": "氧化亚氮能在大气里停留很长时间。这张年表记录它在背景空气中的累积。",
+    "source": "NOAA 全球监测实验室",
+    "collection": "监测网采集各地海洋边界层空气，分析氧化亚氮摩尔分数，再估算全球均值及其不确定度。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Hofmann 等（2006）",
+        "url": "https://doi.org/10.1111/j.1600-0889.2006.00201.x",
+        "summary": "团队用早期监测网的多种温室气体浓度记录估算它们对气候变暖的贡献，并提出年度温室气体指数。"
+      }
+    ]
+  },
+  "sf6": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的全球六氟化硫平均浓度",
+    "brief": "六氟化硫常用于电气绝缘。大气中的含量极低，需要用万亿分之一来表示。",
+    "source": "NOAA 全球监测实验室",
+    "collection": "监测网采集海洋边界层空气，实验室测定六氟化硫的摩尔分数，按年汇总全球背景浓度。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Hofmann 等（2006）",
+        "url": "https://doi.org/10.1111/j.1600-0889.2006.00201.x",
+        "summary": "团队用早期监测网的多种温室气体浓度记录估算它们对气候变暖的贡献，并提出年度温室气体指数。"
+      }
+    ]
+  },
+  "nina34-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的海温异常值",
+    "brief": "厄尔尼诺期间，赤道太平洋中东部会持续偏暖。这里记录 Niño 3.4 海区比往年同月暖或冷多少。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "取南北纬 5° 之间、西经 170° 至 120° 海区的海表温度，求区域均值并减去相应月份的常年值。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "pdo-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的振荡指数",
+    "brief": "北太平洋沿岸和大洋中部的海温有时会向相反方向变化。PDO 指数概括了这种空间格局。",
+    "source": "NOAA 物理科学实验室",
+    "collection": "对北太平洋海表温度月异常做主成分分析，用最主要空间模式每个月的强度和方向表示冷暖格局。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "tna-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的北部海温距平",
+    "brief": "热带大西洋赤道以北的海面有时连续数月偏暖。可以把这张表与南部海温配对，观察两侧是否同步。",
+    "source": "NOAA 大西洋海洋与气象实验室 · PSL",
+    "collection": "对北纬 5.5° 至 23.5°、西经 57.5° 至 15° 的海温取平均，减去 1971–2000 年同月均值。本站剔除了缺测月份。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Enfield 等（1999）",
+        "url": "https://doi.org/10.1029/1998JC900109",
+        "summary": "研究者比较热带大西洋南北两侧的海温异常，检验两侧是否经常出现一暖一冷的格局。"
+      }
+    ],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "tsa-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的南部海温距平",
+    "brief": "赤道以南的大西洋有自己的海温变化节律。这里记录每个月比当地常年同期暖或冷多少。",
+    "source": "NOAA 大西洋海洋与气象实验室 · PSL",
+    "collection": "对赤道至南纬 20°、西经 30° 至东经 10° 的海温取平均，减去 1971–2000 年同月均值。本站剔除了缺测月份。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Enfield 等（1999）",
+        "url": "https://doi.org/10.1029/1998JC900109",
+        "summary": "研究者比较热带大西洋南北两侧的海温异常，检验两侧是否经常出现一暖一冷的格局。"
+      }
+    ],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "whwp-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的暖池面积异常值",
+    "brief": "每年都有大片热带海域暖到超过 28.5°C。这里关注的是这片水域有多大。",
+    "source": "NOAA 大西洋海洋与气象实验室 · PSL",
+    "collection": "从大西洋和东太平洋海温网格中圈出超过阈值的海面，合计面积，再与常年同月面积比较。本站剔除了缺测月份。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Wang 与 Enfield（2001）",
+        "url": "https://doi.org/10.1029/2000GL011763",
+        "summary": "作者用海表温度资料描绘西半球暖池的季节扩张，研究它与热带气候变化的联系。"
+      }
+    ],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "nao-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的北大西洋涛动指数",
+    "brief": "北大西洋南北两侧的气压形势会一起变化，影响西风和风暴的路径。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "从中层大气的高度异常场识别北大西洋环流模式，按月计算它的强弱和方向。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "pna-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的遥相关指数",
+    "brief": "北太平洋上空和北美大陆上空的天气形势相隔很远，却可能同步变化。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "用北半球中层大气高度异常识别太平洋到北美的空间模式，将每月的对应程度换算为标准化指数。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "ao-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的北极涛动指数",
+    "brief": "北极与北半球中纬度的气压差会影响冷空气南下。指数的正负表示两种相反的环流状态。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "把北半球近地面的大气高度异常投影到北极涛动的典型空间模式，再按月标出强度。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "aao-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的南极涛动指数",
+    "brief": "南极周围的西风带会南北移动。南极涛动指数追踪南半球高纬和中纬环流的相对变化。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "用南半球 700 百帕高度场的异常与典型环流模式比较，按月计算标准化指数。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "qbo-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的平均纬向风速",
+    "brief": "赤道上空的平流层会交替吹东风和西风。风速穿过零点，可以帮助定位每次换向。",
+    "source": "NOAA 物理科学实验室",
+    "collection": "取再分析资料中赤道 30 百帕气压层的东西向风速，沿经度求平均，以米每秒记录月值。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "solar-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的太阳射电通量",
+    "brief": "即使看不见黑子，太阳也会发出无线电波。10.7 厘米波段的强弱常用来跟踪太阳活动。",
+    "source": "加拿大国家研究委员会 · NOAA PSL",
+    "collection": "地面射电望远镜在固定波段测量太阳辐射，资料中心把观测通量汇总为月值。本站剔除了缺测月份。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Tapping（2013）",
+        "url": "https://doi.org/10.1002/swe.20064",
+        "summary": "作者回顾加拿大 10.7 厘米射电通量的测量和校准，解释这一序列如何反映太阳活动。"
+      }
+    ],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "soi-index": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的南方涛动指数",
+    "brief": "厄尔尼诺的信号也会出现在空气里。大溪地与达尔文之间的气压差反映热带太平洋环流的变化。",
+    "source": "NOAA 气候预测中心 · PSL",
+    "collection": "用两地海平面气压观测计算标准化差值，按月整理，便于和同期海温异常配对。本站剔除了缺测月份。",
+    "studies": [],
+    "sampleNote": "任务包提供最近 360 个有效月。"
+  },
+  "living-planet": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的全球种群指数",
+    "brief": "不同物种的数量相差悬殊。地球生命力指数用各个受监测种群的相对变化来追踪脊椎动物的长期趋势。",
+    "source": "世界自然基金会与伦敦动物学会 · OWID",
+    "collection": "研究者汇集重复调查，按种群计算相对变化并加权合并，令 1970 年指数为 1。下降比例不能解释为消失的物种比例。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Leung 等（2020）",
+        "url": "https://doi.org/10.1038/s41586-020-2920-6",
+        "summary": "作者回到早期指数背后的种群记录，检查少数急剧下降的种群在多大程度上改变了全球趋势。"
+      }
+    ]
+  },
+  "rain": {
+    "measure": "{n} 年",
+    "rowUnit": "一年的全球降水距平",
+    "brief": "同一年里有些地方更干，有些地方更湿。这条序列记录全球合在一起比常年多下或少下多少水。",
+    "source": "哥白尼气候变化服务 · OWID",
+    "collection": "再分析系统把气象观测和天气模型结合起来，估计网格降水量。全球年平均值减去基准期平均值，得到以毫米计的距平。",
+    "studies": []
+  },
+  "sp-pop-totl": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "人口总数是计算人均收入、资源和公共服务的常用分母。",
+    "source": "联合国《世界人口展望》与各地统计机构 · 世界银行",
+    "collection": "结合普查、人口登记和估算，统计年中常住人口，不限国籍。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Middelanis 等（2026）",
+        "url": "https://doi.org/10.1038/s41893-026-01947-z",
+        "summary": "研究者结合人口、就业、汇款和灾害资料，估算各地家庭承受灾害冲击的能力。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-dyn-le00-in": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "如果某一年的死亡水平保持不变，这年出生的孩子平均能活多久？",
+    "source": "联合国人口司等 · 世界银行",
+    "collection": "将当年各年龄段的死亡率编成生命表，推算新生儿的平均预期寿命。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Majekodunmi 等（2025）",
+        "url": "https://doi.org/10.1007/s43621-025-01369-5",
+        "summary": "作者用马来西亚的长期数据检验国民储蓄和预期寿命之间的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-dyn-tfrt-in": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "总和生育率把不同年龄女性当年的生育情况合成一个数字。",
+    "source": "联合国人口司等 · 世界银行",
+    "collection": "按年龄汇总生育率，推算一名女性若一生遵循当年生育模式，会生育多少孩子。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Xu 等（2026）",
+        "url": "https://doi.org/10.1007/s40844-026-00355-4",
+        "summary": "作者将各地生育率与女性劳动参与、性别观念和制度环境相对照，检验观念和制度不一致时生育率如何变化。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-pop-65up-to-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "同样数量的老年人，在年龄结构不同的社会中占比可能相差很大。",
+    "source": "联合国《世界人口展望》 · 世界银行",
+    "collection": "从分年龄人口估计中合计年满 65 岁的人数，再除以总人口。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ray 等（2021）",
+        "url": "https://doi.org/10.1007/s41775-021-00111-y",
+        "summary": "作者比较多国疫情统计，分析 65 岁以上人口占比与医疗资源能否解释各地差异。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-pop-dpnd": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "年龄抚养比反映人口年龄结构带来的潜在负担。",
+    "source": "联合国《世界人口展望》 · 世界银行",
+    "collection": "将不足 15 岁与年满 65 岁的人数相加，计算每 100 名 15 至 64 岁人口对应的人数。就业状态不参与计算。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Karki 等（2025）",
+        "url": "https://doi.org/10.1007/s44282-025-00327-w",
+        "summary": "研究者对照日本的年龄抚养比和外国居民人数，检验人口结构变化与移民流入的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-dyn-cbrt-in": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一年里，平均每千名居民对应多少名新生儿？",
+    "source": "联合国人口司等 · 世界银行",
+    "collection": "汇集出生登记和人口估计，用当年活产数除以年中人口，再乘以 1,000。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Caldwell 等（2021）",
+        "url": "https://doi.org/10.1038/s41467-021-21496-7",
+        "summary": "团队用厄瓜多尔和肯尼亚的出生与死亡率设置人口变化参数，研究气候如何影响蚊媒疾病的时空分布。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-dyn-cdrt-in": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "老龄化可能推高总体死亡率，即使各年龄段的死亡风险都在下降。",
+    "source": "联合国人口司等 · 世界银行",
+    "collection": "以全年死亡人数除以年中人口，换算为每千人的死亡数，不作年龄标准化。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Caldwell 等（2021）",
+        "url": "https://doi.org/10.1038/s41467-021-21496-7",
+        "summary": "团队用厄瓜多尔和肯尼亚的出生与死亡率设置人口变化参数，研究气候如何影响蚊媒疾病的时空分布。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-dyn-imrt-in": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "这个指标衡量婴儿出生后第一年的生存状况。",
+    "source": "联合国儿童死亡率估算机构间小组 · 世界银行",
+    "collection": "综合登记、调查和普查，估计每千名活产婴儿中未满一岁死亡的人数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Nguyen（2024）",
+        "url": "https://doi.org/10.1371/journal.pgph.0003764",
+        "summary": "作者比较大湄公河次区域的多年数据，从世界银行指标中筛选与当地疟疾发病率同步变化的因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sh-med-beds-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "住院床位密度反映医疗设施相对于人口的规模。",
+    "source": "世界卫生组织与各地卫生部门 · 世界银行",
+    "collection": "汇总公私立医院及相关机构可用的住院床位，折算为每千名居民拥有的床位数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Kitamura 等（2022）",
+        "url": "https://doi.org/10.1186/s12889-022-13411-6",
+        "summary": "作者对照各地床位、医师和卫生支出，比较不同公共卫生措施实施时的医疗资源背景。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, FRA, AUS, ITA, MKD 的有效观测。"
+  },
+  "sh-med-phys-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "医师密度可用于比较医疗人力供给，地区内部的分布差异仍需另查。",
+    "source": "世界卫生组织 · 世界银行",
+    "collection": "汇集卫生人力统计，合计全科和专科医师人数，换算为每千人的医师数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Kitamura 等（2022）",
+        "url": "https://doi.org/10.1186/s12889-022-13411-6",
+        "summary": "作者对照各地床位、医师和卫生支出，比较不同公共卫生措施实施时的医疗资源背景。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, FRA, GBR, ISL, CHE, HUN 的有效观测。"
+  },
+  "sh-xpd-chex-gd-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一个经济体每年把多大比例的产出用于当期医疗服务？",
+    "source": "世界卫生组织 · 全球卫生支出数据库 · 世界银行",
+    "collection": "从卫生账户汇总当年消费的医疗商品与服务支出，除以 GDP，不计医院建设等资本投资。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Kitamura 等（2022）",
+        "url": "https://doi.org/10.1186/s12889-022-13411-6",
+        "summary": "作者对照各地床位、医师和卫生支出，比较不同公共卫生措施实施时的医疗资源背景。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "en-pop-dnst": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "人口密度反映人口相对土地面积的集中程度。",
+    "source": "联合国粮农组织与人口统计机构 · 世界银行",
+    "collection": "以年中人口除以陆地面积，按每平方千米人数表示，分母不含内陆水域。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-rur-totl": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "城镇人口占比上升时，农村居民的绝对人数仍可能增加。",
+    "source": "联合国《世界城镇化展望》 · 世界银行",
+    "collection": "采用各地统计部门的城乡定义，用总人口减去城镇人口，得到农村人口估计。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Agriculture and Human Values（2023）",
+        "url": "https://doi.org/10.1007/s10460-022-10404-4",
+        "summary": "作者对照中国农村人口和农民工统计，为研究广西村民的非农就业与生计变化提供背景。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sm-pop-netm": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "净迁移人数显示人口跨境流动给一地带来的净变化。",
+    "source": "联合国《世界人口展望》 · 世界银行",
+    "collection": "结合人口普查、登记和人口平衡估计，用期间迁入人数减去迁出人数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Lomas 等（2026）",
+        "url": "https://doi.org/10.1007/s44282-026-00502-7",
+        "summary": "作者用人口流动、教育投入和完成率等客观指标，对照 22 个国家居民自报的生活状况。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sl-uem-totl-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "失业率衡量愿意且能够工作的人中，有多少人还在找工作。",
+    "source": "国际劳工组织 · 世界银行",
+    "collection": "对劳动力调查等资料统一口径并建模，用失业人数除以就业和失业人数之和。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Middelanis 等（2026）",
+        "url": "https://doi.org/10.1038/s41893-026-01947-z",
+        "summary": "研究者结合人口、就业、汇款和灾害资料，估算各地家庭承受灾害冲击的能力。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sl-tlf-cact-fe-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "女性劳动参与率同时包括已经工作和正在找工作的人。",
+    "source": "国际劳工组织 · 世界银行",
+    "collection": "以年满 15 岁女性中的就业者和失业者之和除以同龄女性人口，采用劳工组织模型估计。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Xu 等（2026）",
+        "url": "https://doi.org/10.1007/s40844-026-00355-4",
+        "summary": "作者将各地生育率与女性劳动参与、性别观念和制度环境相对照，检验观念和制度不一致时生育率如何变化。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sl-srv-empl-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "服务业在就业结构中占多大比重，可以反映劳动力向哪些行业转移。",
+    "source": "国际劳工组织 · 世界银行",
+    "collection": "按劳动者所属行业归类，估计服务业就业人数占全部就业人数的比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Costa 等（2021）",
+        "url": "https://doi.org/10.1111/ppe.12763",
+        "summary": "研究者以服务业就业占比等指标描述就业结构，考察中低收入国家五岁以下儿童死亡性别比的差异。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "si-pov-gini": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "基尼指数把收入或消费分配差距压缩到 0 至 100 的尺度，越高越不均。",
+    "source": "世界银行 · 贫困与不平等平台 · 世界银行",
+    "collection": "依据住户调查计算累计人口与累计收入或消费份额的差距。跨地区比较前要区分收入口径和消费口径。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ruggeri 等（2022）",
+        "url": "https://doi.org/10.1038/s41562-022-01392-w",
+        "summary": "作者把收入分配和通胀纳入跨国比较，考察人们宁可现在少拿钱还是以后多拿钱的选择。"
+      }
+    ],
+    "sampleNote": "任务包选取 USA, GBR, CAN, BRA, CRI, LUX 的有效观测。"
+  },
+  "sg-gen-parl-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "议会席位的性别构成提供了观察女性政治代表性的一个角度。",
+    "source": "各国议会联盟 · 世界银行",
+    "collection": "汇集议会席位统计，以女性议员人数除以一院制议会或两院制下院的席位数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "do Amaral Junior 等（2025）",
+        "url": "https://doi.org/10.1371/journal.pgph.0004770",
+        "summary": "作者把女性议员占比等社会指标与 2010 年和 2019 年各地有效卫生服务覆盖水平进行比较。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sh-h2o-basw-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "水源是否经过改善、取水要走多远，都会改变家庭能否获得基本饮水服务。",
+    "source": "世界卫生组织与联合国儿童基金会 · 世界银行",
+    "collection": "根据调查和普查，估计使用改善水源且往返取水含排队不超过 30 分钟的人口比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ridwan 等（2026）",
+        "url": "https://doi.org/10.1016/j.clwat.2026.100311",
+        "summary": "作者用拉美各地的数据检验饮水与卫生服务扩展和细颗粒物暴露之间的关系，同时考虑发电结构和制造业比重。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "se-adt-litr-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "成人识字率关心基本读写能力，不能仅从在校年数推断。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "根据普查和调查，估计年满 15 岁、能读写并理解日常简短文字的人口比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Arun 等（2026）",
+        "url": "https://doi.org/10.1007/s44250-026-00360-9",
+        "summary": "研究者把成人识字率和药价等指标放进预测模型，比较哪些因素更能解释各国的预期寿命差异。"
+      }
+    ],
+    "sampleNote": "任务包选取 BRA, MEX, IRN, COL, URY, PSE 的有效观测。"
+  },
+  "se-prm-enrr": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "小学生里既有适龄儿童，也可能有提前或推迟入学者。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "以小学全部在校生除以官方小学适龄人口，结果可能超过 100%。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, IND, KEN, DZA, GMB, LSO 的有效观测。"
+  },
+  "se-sec-enrr": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "中学毛入学率衡量中等教育规模相对于适龄人口有多大。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "合并各年龄中学生注册人数，除以官方中学适龄人口，包含超龄学生。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2024）",
+        "url": "https://doi.org/10.1371/journal.pone.0305482",
+        "summary": "研究者在分析中国对撒哈拉以南非洲投资与青年失业的关系时，将教育、经济增长和贸易开放度纳入比较。"
+      }
+    ],
+    "sampleNote": "任务包选取 IND, PER, MYS, CUB, IDN, QAT 的有效观测。"
+  },
+  "se-ter-enrr": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "高等教育扩张会吸引不同年龄的人回到校园。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "以全部高等教育在校生为分子，分母采用中学毕业年龄后连续五个年龄组的人口总数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2026）",
+        "url": "https://doi.org/10.1038/s41598-026-39949-8",
+        "summary": "作者结合中国的高等教育、论文和专利数据，研究科技能力、经济增长和低碳转型之间的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, IND, MNG, RUS, CUB, IDN 的有效观测。"
+  },
+  "se-prm-cmpt-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "有多少儿童走到了小学最后一个年级？这一指标用进入毕业年级的人数来估计。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "以末年级在校生扣除留级生后的人数，除以官方末年级入学年龄人口。它没有逐人追踪毕业。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Lomas 等（2026）",
+        "url": "https://doi.org/10.1007/s44282-026-00502-7",
+        "summary": "作者用人口流动、教育投入和完成率等客观指标，对照 22 个国家居民自报的生活状况。"
+      }
+    ],
+    "sampleNote": "任务包选取 MAR, DZA, CUB, LSO, SWZ, BFA 的有效观测。"
+  },
+  "se-prm-enrl-tc-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一名小学教师平均对应多少学生？学校规模和教师配置都会影响这个数。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "用当年小学在校生总数除以小学教师总数。多人任课时，这个值会与实际班级人数不同。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Scholten 等（2017）",
+        "url": "https://doi.org/10.1016/j.ssmph.2017.07.010",
+        "summary": "作者在八国比较中纳入小学师生比等社会指标，检验宏观条件和个人主观感受与心理健康的关联。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, GBR, MUS, PER, KWT, SEN 的有效观测。"
+  },
+  "se-xpd-totl-gd-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "政府教育支出占经济产出的比重，能反映公共教育投入的相对规模。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "合并各级政府的教育经常支出、资本支出和转移支付，换算为 GDP 的百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Lomas 等（2026）",
+        "url": "https://doi.org/10.1007/s44282-026-00502-7",
+        "summary": "作者用人口流动、教育投入和完成率等客观指标，对照 22 个国家居民自报的生活状况。"
+      }
+    ],
+    "sampleNote": "任务包选取 JPN, KEN, GBR, HUN, AUT, CHE 的有效观测。"
+  },
+  "se-enr-prsc-fm-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "女孩和男孩的中小学入学机会是否接近？指数等于 1 表示两组毛入学率相同。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "分别计算女性和男性的中小学毛入学率，再用前者除以后者。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Pru 等（2024）",
+        "url": "https://doi.org/10.1177/17455057241264687",
+        "summary": "作者把入学性别平等指数与跨国婚龄资料相结合，分析夫妻年龄差与女性处境之间的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, FRA, IND, GBR, BGR, ESP 的有效观测。"
+  },
+  "st-int-arvl": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "入境旅游统计关心跨境访问有多频繁，同一人一年可以贡献多次行程。",
+    "source": "联合国旅游组织 · 世界银行",
+    "collection": "汇集边境或住宿登记等资料，主要统计入境过夜游客人次，各地覆盖范围有差异。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cró 与 Martins（2017）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115523/",
+        "summary": "作者用 25 国入境游客人次，检查旅游需求突然变化的时间是否与危机或自然灾害相吻合。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, IND, KEN 的有效观测。"
+  },
+  "it-cel-sets-p2": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "双卡和多设备会让移动通信订阅数超过人口总数。",
+    "source": "国际电信联盟 · 世界银行",
+    "collection": "合并移动电话后付费和活跃预付费订阅，折算为每百人的订阅数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Le 等（2026）",
+        "url": "https://doi.org/10.1016/j.nxener.2026.101067",
+        "summary": "团队结合通信基础设施、外资和可再生能源消费等指标，研究金砖国家数字化与经济增长的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "it-mlt-main-p2": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "从传统座机到固定网络电话，固定语音服务在各地的普及时间并不一致。",
+    "source": "国际电信联盟 · 世界银行",
+    "collection": "汇总活跃固定电话线路和符合定义的网络语音订阅，按每百人换算。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Sun 等（2020）",
+        "url": "https://doi.org/10.1371/journal.pone.0234057",
+        "summary": "研究者用固定电话和出口等数据描述东道国条件，检验资源依赖如何影响中国的海外承包工程。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "it-net-bbnd-p2": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一个家庭往往共用一条固定宽带，这个指标更接近接入线路的普及程度。",
+    "source": "国际电信联盟 · 世界银行",
+    "collection": "汇集运营商的固定高速互联网订阅，除以总人口后乘以 100，不含移动宽带。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Le 等（2026）",
+        "url": "https://doi.org/10.1016/j.nxener.2026.101067",
+        "summary": "团队结合通信基础设施、外资和可再生能源消费等指标，研究金砖国家数字化与经济增长的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "it-net-secr-p6": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "网站托管地可能与用户所在地相距很远。这个指标描述加密网站基础设施的分布。",
+    "source": "Netcraft · 安全服务器调查 · 世界银行",
+    "collection": "网络调查按托管地统计不同的受信任 TLS 或 SSL 证书，再按每百万人换算。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Le 等（2026）",
+        "url": "https://doi.org/10.1016/j.nxener.2026.101067",
+        "summary": "团队结合通信基础设施、外资和可再生能源消费等指标，研究金砖国家数字化与经济增长的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ip-jrn-artc-sc": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "不同地区的科研产出可以通过收录论文数量比较，数据库收录范围也会影响排名。",
+    "source": "美国国家科学基金会 · Scopus · 世界银行",
+    "collection": "从选定的科学和工程期刊及会议论文中识别作者机构，按机构所在地分配论文数量。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2026）",
+        "url": "https://doi.org/10.1038/s41598-026-39949-8",
+        "summary": "作者结合中国的高等教育、论文和专利数据，研究科技能力、经济增长和低碳转型之间的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ip-pat-resd": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "本地居民向本地专利机构申请专利的次数，是观察发明活动的一条线索。",
+    "source": "世界知识产权组织 · 世界银行",
+    "collection": "根据专利机构受理统计，按申请人居住地和受理地匹配居民申请，统计申请件数，含尚未授权的申请。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Meinhold 等（2026）",
+        "url": "https://doi.org/10.1007/s43621-025-02551-5",
+        "summary": "作者综合专利申请、保护区覆盖等指标，分析各国环境与社会投入同自然灾害减损的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ip-pat-nres": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "外地申请人选择在哪里申请保护，可以反映他们关注哪些市场。",
+    "source": "世界知识产权组织 · 世界银行",
+    "collection": "将申请人居住地与受理专利机构所在地对照，汇总非居民提出的专利申请件数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2026）",
+        "url": "https://doi.org/10.1038/s41598-026-39949-8",
+        "summary": "作者结合中国的高等教育、论文和专利数据，研究科技能力、经济增长和低碳转型之间的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "gb-xpd-rsdv-gd-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "研发强度把研究投入与整个经济体的规模放在同一尺度上。",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "汇总机构在境内开展基础研究、应用研究和试验开发的经常与资本支出，再除以 GDP。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Van Haute 等（2023）",
+        "url": "https://doi.org/10.1371/journal.pgph.0002593",
+        "summary": "团队将研发投入和研究人员密度纳入跨国比较，研究东南亚各国疫情初期检测率的差异。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sp-pop-scie-rd-p6": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "人口规模不同的地方，每百万人中有多少人从事研发？",
+    "source": "联合国教科文组织统计研究所 · 世界银行",
+    "collection": "汇集各地研发调查中的研究人员统计，按每百万人折算，覆盖不同类型的研发机构。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Van Haute 等（2023）",
+        "url": "https://doi.org/10.1371/journal.pgph.0002593",
+        "summary": "团队将研发投入和研究人员密度纳入跨国比较，研究东南亚各国疫情初期检测率的差异。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, FRA, DEU, GBR 的有效观测。"
+  },
+  "tx-val-tech-mf-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一地出口的制成品中，有多大比例属于研发投入密集的产品？",
+    "source": "联合国商品贸易统计数据库 · 世界银行",
+    "collection": "按商品分类识别航空航天、计算机、医药等高技术产品，计算其出口额占制成品出口额的比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Polyzos 等（2021）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501893/",
+        "summary": "作者把高技术出口占比列入经济指标集，用来模拟疫情冲击下银行监管政策的影响。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ny-gdp-pcap-kd": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "去掉价格变动后，人均经济产出能在同一地区跨年比较。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "将实际 GDP 统一到 2015 年不变美元，再除以年中人口。人均产出不能当作居民到手收入。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2024）",
+        "url": "https://doi.org/10.1371/journal.pone.0305482",
+        "summary": "研究者在分析中国对撒哈拉以南非洲投资与青年失业的关系时，将教育、经济增长和贸易开放度纳入比较。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ny-gdp-mktp-kd-zg": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "经济增长率描述扣除价格变动后，一年内产出扩大或收缩了多少。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "从国民账户提取按不变价计算的 GDP，计算相对上一年的百分比变化。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2024）",
+        "url": "https://doi.org/10.1371/journal.pone.0305482",
+        "summary": "研究者在分析中国对撒哈拉以南非洲投资与青年失业的关系时，将教育、经济增长和贸易开放度纳入比较。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "fp-cpi-totl-zg": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "消费者面对的食品、住房和交通价格会以不同速度变化。",
+    "source": "国际货币基金组织 · 世界银行",
+    "collection": "用代表性消费篮子编制居民消费价格指数，再计算指数的年度百分比变化。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ruggeri 等（2022）",
+        "url": "https://doi.org/10.1038/s41562-022-01392-w",
+        "summary": "作者把收入分配和通胀纳入跨国比较，考察人们宁可现在少拿钱还是以后多拿钱的选择。"
+      }
+    ],
+    "sampleNote": "任务包选取 USA, JPN, FRA, IND, KEN, AUS 的有效观测。"
+  },
+  "ne-trd-gnfs-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "货物和服务跨境流动的规模，可以超过本地一年的经济产出。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "按国民账户把进出口额相加，再除以 GDP，结果可能高于 100%。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Liu 等（2024）",
+        "url": "https://doi.org/10.1371/journal.pone.0305482",
+        "summary": "研究者在分析中国对撒哈拉以南非洲投资与青年失业的关系时，将教育、经济增长和贸易开放度纳入比较。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ne-exp-gnfs-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "出口占比反映一地向境外出售的货物和服务相对经济规模有多大。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "将国民账户中的货物和服务出口总额除以当年 GDP，进口不从分子中扣除。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Sun 等（2020）",
+        "url": "https://doi.org/10.1371/journal.pone.0234057",
+        "summary": "研究者用固定电话和出口等数据描述东道国条件，检验资源依赖如何影响中国的海外承包工程。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "bx-klt-dinv-wd-gd-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "跨境投资者在本地企业建立长期权益时，会形成直接投资流入。",
+    "source": "国际货币基金组织 · 国际收支统计 · 世界银行",
+    "collection": "按国际收支口径以新增直接投资减去撤资，再除以 GDP，净撤资年份可以为负。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Le 等（2026）",
+        "url": "https://doi.org/10.1016/j.nxener.2026.101067",
+        "summary": "团队结合通信基础设施、外资和可再生能源消费等指标，研究金砖国家数字化与经济增长的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "bx-trf-pwkr-dt-gd-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "在境外工作的人汇回的收入，对不同经济体的重要性相差很大。",
+    "source": "世界银行与国际货币基金组织 · 世界银行",
+    "collection": "依据国际收支表汇总个人转移和雇员报酬流入，以 GDP 的百分比表示。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Middelanis 等（2026）",
+        "url": "https://doi.org/10.1038/s41893-026-01947-z",
+        "summary": "研究者结合人口、就业、汇款和灾害资料，估算各地家庭承受灾害冲击的能力。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "nv-ind-manf-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "制造业对经济产出的贡献，要扣除生产中已经用掉的原材料和服务。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "从制造业总产出减去中间投入，计算所得增加值占 GDP 的百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ridwan 等（2026）",
+        "url": "https://doi.org/10.1016/j.clwat.2026.100311",
+        "summary": "作者用拉美各地的数据检验饮水与卫生服务扩展和细颗粒物暴露之间的关系，同时考虑发电结构和制造业比重。"
+      }
+    ],
+    "sampleNote": "任务包选取 BRA, FRA, IND, KEN, BFA, BGD 的有效观测。"
+  },
+  "ny-gns-ictr-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "整个经济体留下多少收入没有用于当期消费？这里同时包括政府、企业和家庭。",
+    "source": "各地统计机构 · 世界银行 · 世界银行",
+    "collection": "按国民账户从可支配收入中扣除最终消费并作相关调整，再折算为 GDP 占比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Majekodunmi 等（2025）",
+        "url": "https://doi.org/10.1007/s43621-025-01369-5",
+        "summary": "作者用马来西亚的长期数据检验国民储蓄和预期寿命之间的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 USA, BRA, FRA, IND, KEN, DEU 的有效观测。"
+  },
+  "pa-nus-fcrf": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "同样一美元在不同年份可以兑换的本币数额不同。",
+    "source": "国际货币基金组织 · 国际金融统计 · 世界银行",
+    "collection": "采用官方或合法外汇市场的本币兑美元汇率，汇总月度数据得到年平均值。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Siebert 等（2026）",
+        "url": "https://doi.org/10.1007/s10198-026-01965-w",
+        "summary": "研究团队在比较欧洲各地神经系统疾病成本时，使用官方汇率将支出折回当地货币。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "is-rrs-good-mt-k6": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "货运周转量同时考虑铁路运了多重的货、运了多远。",
+    "source": "国际铁路联盟与经合组织 · 世界银行",
+    "collection": "将各段货物吨数乘以运输公里数再求和，以百万吨千米为单位。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, FRA, IND, AUS 的有效观测。"
+  },
+  "is-rrs-totl-km": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "铁路网络延伸到多远，可以从实际运营的线路总长度观察。",
+    "source": "国际铁路联盟 · 世界银行",
+    "collection": "汇集办理客运或货运的铁路线路长度，以公里计。复线区段按线路长度统计。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, FRA, IND, DEU, GBR 的有效观测。"
+  },
+  "is-air-psgr": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "这里衡量在一地注册的航空公司运送了多少人次，包括它们在境外运营的航线。",
+    "source": "国际民航组织 · 世界银行",
+    "collection": "按承运人注册地汇总国内、国际航班搭载的旅客人次。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "is-air-good-mt-k1": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "同样一吨货物，跨洲飞行比短途飞行贡献更多货运周转量。",
+    "source": "国际民航组织 · 世界银行",
+    "collection": "将各航段承运的货物、快件等重量乘以航段距离，再汇总为百万吨千米。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "is-shp-good-tu": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "为了比较不同大小的集装箱，港口把吞吐量换算成统一尺寸的箱数。",
+    "source": "联合国贸易和发展会议 · 世界银行",
+    "collection": "汇集港口装卸统计，以 20 英尺标准箱为单位。中转箱的卸下和装上会分别计数。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将运输等 47 项基础设施指标合成指数，比较基础设施发展与各国出口产品复杂度变化的先后关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-elc-accs-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "电力接入率关注有多少居民用得上电，供电是否稳定还需要其他资料。",
+    "source": "世界银行 · SDG 7.1.1 · 世界银行",
+    "collection": "综合住户调查、普查和模型估计，计算可以获得电力服务的人口占比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Arezki 等（2026）",
+        "url": "https://doi.org/10.1038/s44458-026-00185-w",
+        "summary": "作者将非洲各地通电率与太阳能潜力和融资成本放在一起，研究电力投资面临的障碍。"
+      }
+    ],
+    "sampleNote": "任务包选取 USA, JPN, BRA, FRA, IND, KEN 的有效观测。"
+  },
+  "eg-use-elec-kh-pc": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "人均用电量把所有部门的用电都摊到人口上，工业用电也包括在内。",
+    "source": "国际能源署 · 世界银行",
+    "collection": "从发电量扣除输配损耗和电厂自用等，计算用电量，再除以人口。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将用电和发电结构纳入基础设施指数，研究各国基础设施与出口产品复杂度的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-fec-rnew-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "可再生能源既能发电，也能用于供热和交通。这里看所有终端用途。",
+    "source": "国际能源署 · 世界银行",
+    "collection": "从能源平衡表汇总可再生能源终端消费量，除以全部终端能源消费量。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Le 等（2026）",
+        "url": "https://doi.org/10.1016/j.nxener.2026.101067",
+        "summary": "团队结合通信基础设施、外资和可再生能源消费等指标，研究金砖国家数字化与经济增长的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-elc-rnew-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "水电、风电和太阳能等在一地电力生产中占多少份额？",
+    "source": "国际能源署 · 世界银行",
+    "collection": "合计可再生能源的实际发电量，除以全部电源发电量。装机容量不参与计算。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ridwan 等（2026）",
+        "url": "https://doi.org/10.1016/j.clwat.2026.100311",
+        "summary": "作者用拉美各地的数据检验饮水与卫生服务扩展和细颗粒物暴露之间的关系，同时考虑发电结构和制造业比重。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-elc-nucl-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "核电机组是否运行、其他电源增减，都会改变核电在发电结构中的比例。",
+    "source": "国际能源署 · 世界银行",
+    "collection": "以核能发电量除以当年全部发电量，换算为百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将用电和发电结构纳入基础设施指数，研究各国基础设施与出口产品复杂度的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-elc-hyro-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "降水和水库来水会影响水电产量，其他电源的变化也会影响它的份额。",
+    "source": "国际能源署 · 世界银行",
+    "collection": "从各类电源的实际产量中提取水力发电量，计算其占总发电量的百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "作者将用电和发电结构纳入基础设施指数，研究各国基础设施与出口产品复杂度的长期联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "eg-imp-cons-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一个经济体用的能源有多少依靠净进口？负值表示当年出口超过进口。",
+    "source": "国际能源署 · 世界银行",
+    "collection": "统一折算能源当量，从进口量扣去出口量，再除以能源使用总量。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ersoy 等（2024）",
+        "url": "https://doi.org/10.1007/s11625-023-01382-5",
+        "summary": "作者用能源净进口等指标描述中东北非地区的能源条件，比较各地生产和出口绿氢的基础。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-prd-crel-mt": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "谷物产量同时受耕种面积与每公顷收成影响。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "按年汇总收获作干粮的小麦、稻谷、玉米等作物的重量，排除作为青饲料收割的部分。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Chakraborti 等（2023）",
+        "url": "https://doi.org/10.1038/s44221-023-00135-z",
+        "summary": "作者以印度谷物产量为背景，模拟在恒河平原改变作物组合能否节水并维持粮食供给。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-lnd-crel-ha": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一个地区每年实际收获多少面积的谷物，可能随复种和灾害发生变化。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "按作物汇总谷物收获面积，以公顷计。少数地区上报播种或耕作面积。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Uyeh 等（2021）",
+        "url": "https://doi.org/10.3390/foods10081869",
+        "summary": "作者引用谷物种植面积资料，评估扩大粳稻种植对粮食供应和气候的潜在影响。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-lnd-arbl-ha-pc": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "总耕地面积不变时，人口增长也会减少人均耕地。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "将短期作物用地、临时草场和短期休耕地等合计，同一块复种地只计一次，再除以人口。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Tang 等（2024）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11275272/",
+        "summary": "作者将人均耕地作为土地资源条件，比较中国和美国粮食安全状况随时间的变化。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-lnd-agri-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "农业使用的土地既包括种庄稼的地方，也包括果园和长期牧场。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "合计耕地、永久作物用地及永久草场，再计算占陆地总面积的比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-con-fert-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "不同化肥产品的有效成分不同，按养分重量才能比较投入强度。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "合计氮、磷、钾等化肥养分用量，除以耕地面积，以千克每公顷表示。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Chen 等（2025）",
+        "url": "https://doi.org/10.1371/journal.pone.0317282",
+        "summary": "作者把农业投入和产出纳入跨国乡村发展评价，比较各国的主要制约因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-prd-food-xd": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "食品生产指数关注可食用且能提供营养的农产品产量变化，咖啡和茶不计入。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "把多种产品的产量按统一价格加权，以 2014–2016 年平均水平为 100。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Novianti 等（2026）",
+        "url": "https://doi.org/10.1016/j.resglo.2026.100397",
+        "summary": "研究者结合食品生产指数和淡水压力，检验贸易全球化与严重粮食不安全持续性的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-prd-lvsk-xd": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "肉、奶、蛋等畜产品单位各异，指数让这些产品的产量变化可以合在一起看。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "按固定价格权重合并畜产品产量，以 2014–2016 年平均水平为 100。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Chen 等（2025）",
+        "url": "https://doi.org/10.1371/journal.pone.0317282",
+        "summary": "作者把农业投入和产出纳入跨国乡村发展评价，比较各国的主要制约因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "sl-agr-empl-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "农业在就业结构中的比重可以帮助追踪劳动力从第一产业转出的过程。",
+    "source": "国际劳工组织 · 世界银行",
+    "collection": "统一劳动力调查中的行业分类，估算农林牧渔业就业人数占全部就业人数的比例。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Nguyen（2024）",
+        "url": "https://doi.org/10.1371/journal.pgph.0003764",
+        "summary": "作者比较大湄公河次区域的多年数据，从世界银行指标中筛选与当地疟疾发病率同步变化的因素。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "er-fsh-aqua-mt": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "除了天然水域捕捞，鱼、贝类和水生植物也可以通过人工养殖生产。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "按地区汇总有人工干预的水生生物养殖产量，以公吨为单位。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Debus 与 Cisneros-Montemayor（2026）",
+        "url": "https://doi.org/10.1016/j.marpol.2026.107198",
+        "summary": "作者用养殖和捕捞产量等资料，比较不同海洋产业的生产活动在少数国家集中的程度。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "er-fsh-capt-mt": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "野生水产捕捞量受资源状况和捕捞投入共同影响。",
+    "source": "联合国粮农组织 · 世界银行",
+    "collection": "汇总内陆与海洋捕捞上岸的水产品重量，以公吨计，与人工养殖分开统计。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Debus 与 Cisneros-Montemayor（2026）",
+        "url": "https://doi.org/10.1016/j.marpol.2026.107198",
+        "summary": "作者用养殖和捕捞产量等资料，比较不同海洋产业的生产活动在少数国家集中的程度。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "ag-lnd-frst-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "森林覆盖率统计天然林和符合定义的人工林，无法单独说明原始森林状况。",
+    "source": "联合国粮农组织 · FAOSTAT · 世界银行",
+    "collection": "结合森林资源清查和土地统计，按统一森林定义估算面积，再除以陆地面积。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "er-lnd-ptld-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "划入保护区的陆地面积反映法定保护的范围，管理成效还需单独评估。",
+    "source": "世界保护区数据库 · WDPA · 世界银行",
+    "collection": "根据各地指定的保护区边界汇总符合口径的陆地保护面积，计算其占陆地总面积的百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Meinhold 等（2026）",
+        "url": "https://doi.org/10.1007/s43621-025-02551-5",
+        "summary": "作者综合专利申请、保护区覆盖等指标，分析各国环境与社会投入同自然灾害减损的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "en-atm-pm25-mc-m3": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "人口密集地区的空气质量，对居民平均暴露水平影响更大。",
+    "source": "全球疾病负担研究 · GBD · 世界银行",
+    "collection": "结合地面监测、卫星观测和模型估算细颗粒物浓度，再按各地人口加权计算年平均值。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Ridwan 等（2026）",
+        "url": "https://doi.org/10.1016/j.clwat.2026.100311",
+        "summary": "作者用拉美各地的数据检验饮水与卫生服务扩展和细颗粒物暴露之间的关系，同时考虑发电结构和制造业比重。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "er-h2o-fwst-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "河流和湿地也需要维持生态流量。扣除这部分后，人类取水占可用资源的比例有多高？",
+    "source": "联合国粮农组织 · AQUASTAT · 世界银行",
+    "collection": "合计各行业淡水取用量，除以扣除环境需水量后的可再生淡水资源。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Novianti 等（2026）",
+        "url": "https://doi.org/10.1016/j.resglo.2026.100397",
+        "summary": "研究者结合食品生产指数和淡水压力，检验贸易全球化与严重粮食不安全持续性的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 IND, BRB, URY, DNK, DZA, FIN 的有效观测。"
+  },
+  "er-h2o-intr-pc": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "本地降水每年能补充多少河流和地下水？这里不含从境外流入的水量。",
+    "source": "联合国粮农组织 · AQUASTAT · 世界银行",
+    "collection": "估计境内形成的长期平均可再生水量，扣除地表和地下水重复部分，再按人口折算。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "研究者把水资源和取水资料与交通、电力等数据合并，研究基础设施发展与经济复杂度的联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "er-h2o-fwtl-k3": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "取水量描述从水源提取了多少水，其中一部分使用后可能回到河流。",
+    "source": "联合国粮农组织 · AQUASTAT · 世界银行",
+    "collection": "按部门合计年度取水量，排除水库蒸发损失，以十亿立方米表示。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "研究者把水资源和取水资料与交通、电力等数据合并，研究基础设施发展与经济复杂度的联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 IND, BRB, URY, DNK, DZA, FIN 的有效观测。"
+  },
+  "er-h2o-fwag-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "灌溉和畜牧业占了多大比例的取水量？农业规模和其他行业的用水会共同影响占比。",
+    "source": "联合国粮农组织 · AQUASTAT · 世界银行",
+    "collection": "以灌溉和畜牧生产取水量除以各部门淡水取用总量，换算为百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Cristelli 等（2018）",
+        "url": "https://doi.org/10.3390/e20100761",
+        "summary": "研究者把水资源和取水资料与交通、电力等数据合并，研究基础设施发展与经济复杂度的联系。"
+      }
+    ],
+    "sampleNote": "任务包选取 IND, URY, DNK, GHA, GRC, HUN 的有效观测。"
+  },
+  "ny-gdp-totl-rt-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "资源租金反映开采自然资源所得价值扣除生产成本后的余额。",
+    "source": "世界银行 · 各国财富核算 · 世界银行",
+    "collection": "分别估计石油、天然气、煤、矿产和森林租金，合计后除以 GDP。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Munir 等（2026）",
+        "url": "https://doi.org/10.1007/s44274-026-00788-z",
+        "summary": "研究者把人口、教育、土地利用和资源依赖放在一起，检验资源型经济体的森林变化与经济增长有何关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "en-bir-thrd-no": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "有多少种分布在当地的鸟类面临灭绝风险？一个候鸟物种可以在多地出现。",
+    "source": "世界自然保护联盟 · 红色名录 · 世界银行",
+    "collection": "将物种分布和受威胁等级匹配，按地区统计鸟种数。相邻两次评估也可能因资料更新而变化。",
+    "studies": [],
+    "sampleNote": "任务包选取覆盖地区最多的 2018 年。"
+  },
+  "en-mam-thrd-no": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "这里按物种统计受威胁的哺乳动物，无法从数量直接推出野外还剩多少个体。",
+    "source": "世界自然保护联盟 · 红色名录 · 世界银行",
+    "collection": "按分布地汇总列为易危、濒危或极危的哺乳动物种数，跨境物种会在多地出现。",
+    "studies": [],
+    "sampleNote": "任务包选取覆盖地区最多的 2018 年。"
+  },
+  "en-fsh-thrd-no": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "一个地区记录的受威胁鱼种数同时受生物多样性和调查覆盖影响。",
+    "source": "FishBase 鱼类数据库 · 世界银行",
+    "collection": "按物种分布匹配保护等级，汇总各地受威胁的鱼种数，跨地区不能直接相加。",
+    "studies": [],
+    "sampleNote": "任务包选取覆盖地区最多的 2018 年。"
+  },
+  "en-hpt-thrd-no": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "受威胁高等植物种数可以提示保护需求，尚未评估的物种不会被算入。",
+    "source": "世界自然保护联盟 · 红色名录 · 世界银行",
+    "collection": "对照名录中的受威胁等级和地理分布，在每个地区统计符合条件的植物种数。",
+    "studies": [],
+    "sampleNote": "任务包选取覆盖地区最多的 2018 年。"
+  },
+  "er-mrn-ptmr-zs": {
+    "measure": "{economies} 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "brief": "海洋保护区覆盖了多大比例的当地海域？它描述划定范围，区内保护强度可能不同。",
+    "source": "世界保护区数据库 · WDPA · 世界银行",
+    "collection": "将已登记保护区边界与相应海域叠加，计算受保护面积占海域面积的百分比。",
+    "studies": [
+      {
+        "relation": "indicator",
+        "citation": "Meinhold 等（2026）",
+        "url": "https://doi.org/10.1007/s43621-025-02551-5",
+        "summary": "作者综合专利申请、保护区覆盖等指标，分析各国环境与社会投入同自然灾害减损的关系。"
+      }
+    ],
+    "sampleNote": "任务包选取 CHN, USA, JPN, BRA, FRA, IND 的有效观测。"
+  },
+  "alice": {
+    "measure": "{n} 章",
+    "rowUnit": "一章正文",
+    "brief": "爱丽丝一路上问了多少问题？把每章的问号数除以篇幅，可以分开看情节起伏和章节长短的影响。",
+    "source": "古登堡计划 · 英文第 11 号电子书",
+    "collection": "本站按章标题定位正文，将连续英文字母转成小写后计词，同时数不同词形、问号和叹号。问号也可能来自其他角色。",
+    "studies": []
+  },
+  "approval": {
+    "measure": "{n} 个季度",
+    "rowUnit": "一个季度的支持率",
+    "brief": "从杜鲁门到尼克松，多位美国总统的任期可以放在一条曲线上比较。",
+    "source": "盖洛普民调 · R presidents",
+    "collection": "民调询问受访者是否认可总统的工作。教学版将支持率整理为近似季度值，部分数值经过调整或缺失。",
+    "studies": []
+  },
+  "australia": {
+    "measure": "{n} 届选举",
+    "rowUnit": "一次众议院选举",
+    "brief": "澳大利亚众议院选举采用偏好投票制。工党的第一偏好得票率与最终席位占比未必一致。",
+    "source": "澳大利亚选举委员会 · pscl",
+    "collection": "按届汇总全国第一偏好票及席位分配，本站保留日期、总席位、工党席位和第一偏好票比例。",
+    "studies": []
+  },
+  "bard": {
+    "measure": "{n} 个频次档",
+    "rowUnit": "一个出现次数对应的词形数量",
+    "brief": "只在莎士比亚全集中出现一次的词有多少？这些罕见词能帮助推测他还有多少词从未写进传世作品。",
+    "source": "Efron 与 Thisted · ShakeWords",
+    "collection": "整理者按词形统计出现次数，再数每种频次有多少个不同词形。这里只展示出现 1 至 100 次的部分。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Efron 与 Thisted（1976）",
+        "url": "https://doi.org/10.1093/biomet/63.3.435",
+        "summary": "作者利用罕见词的出现频率，估计如果再发现一批莎士比亚作品，可能多出多少未见过的词。"
+      }
+    ]
+  },
+  "beaver": {
+    "measure": "{n} 次测温",
+    "rowUnit": "同一只河狸的一次测量",
+    "brief": "河狸离开巢穴活动时，体温也可能随之改变。这份连续记录来自威斯康星州的一只雌性河狸。",
+    "source": "P. S. Reynolds · MASS",
+    "collection": "研究者用遥测设备每隔约 10 分钟测量体温，并记录活动状态。本站采用第一只河狸不到一天的观测片段。",
+    "studies": []
+  },
+  "bechdel": {
+    "measure": "{n} 部电影",
+    "rowUnit": "一部电影",
+    "brief": "一部电影里是否有两位有名字的女性谈论男性以外的话题？贝克德尔测试把这个问题变成可以逐片查看的标签。",
+    "source": "FiveThirtyEight · Bechdel Test 与 The Numbers",
+    "collection": "整理者把观众对影片的测试标注和预算、票房匹配，并按 2013 年美元调整金额。标签不能概括角色的全部表现。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "billboard": {
+    "measure": "{n} 首单曲",
+    "rowUnit": "一首上榜单曲",
+    "brief": "有些歌刚上榜就到达峰值，有些会缓慢爬升。2000 年榜单保留了两条路径。",
+    "source": "Whitburn Project · Billboard Hot 100",
+    "collection": "整理者逐周记录名次。本站跳过空白周，计算首周名次、最高名次、首次达到峰值的有效周序和在榜周数。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Wickham（2014）",
+        "url": "https://doi.org/10.18637/jss.v059.i10",
+        "summary": "作者使用 2000 年的单曲周榜演示如何把每周一列的表改成每首歌每周一行，本站展示的是按歌汇总的结果。"
+      }
+    ]
+  },
+  "books": {
+    "measure": "{n} 本书",
+    "rowUnit": "一本实物书",
+    "brief": "同样体积的书，精装封面会多出多少重量？这是一组来自同一个人书架的小样本。",
+    "source": "J. H. Maindonald · DAAG",
+    "collection": "逐本记录装帧、体积、封面面积和重量。样书取自个人藏书，纸张与开本没有统一控制。",
+    "studies": []
+  },
+  "cars": {
+    "measure": "{n} 款车",
+    "rowUnit": "一款车型",
+    "brief": "20 世纪 70 年代初的美国汽车路测同时记录了车辆重量、动力和每加仑行驶里程。",
+    "source": "Motor Trend · mtcars",
+    "collection": "整理者从 1974 年杂志摘录 1973–1974 年款车辆的规格及路测结果。每加仑行驶越远，耗油越少。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Henderson 与 Velleman（1981）",
+        "url": "https://doi.org/10.2307/2530428",
+        "summary": "作者用汽车路测数据演示如何选择变量并检查模型，分析哪些车辆特征有助于预测燃油经济性。"
+      }
+    ]
+  },
+  "cars93": {
+    "measure": "{n} 款车",
+    "rowUnit": "一款在售车型",
+    "brief": "同一辆车在市区和公路上的燃油效率可能相差很大。这里可以按车型和标价比较两套评级。",
+    "source": "Consumer Reports 与 PACE · Cars93",
+    "collection": "从两份购车资料共同列出的 1993 年美国在售乘用车型中抽样，排除资料不全的皮卡和越野车型，匹配两种路况的油耗评级。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Lock（1993）",
+        "url": "https://doi.org/10.1080/10691898.1993.11910459",
+        "summary": "作者介绍 93 款汽车的抽样和测量方式，并展示怎样用它们比较价格、车辆特征与油耗。"
+      }
+    ]
+  },
+  "castle": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的平均气温",
+    "brief": "诺丁汉城堡的气温序列覆盖两次世界大战之间的二十年，适合比较同一个月份在不同年份的变化。",
+    "source": "诺丁汉城堡气温记录 · nottem",
+    "collection": "将当地气温读数按月平均，以华氏度表示。表中用带小数的年份依次标记月份。",
+    "studies": []
+  },
+  "census": {
+    "measure": "{n} 次普查",
+    "rowUnit": "一轮全国人口普查",
+    "brief": "从第一次美国人口普查开始，每隔十年的全国人口总数记录了两个世纪内的人口扩张。",
+    "source": "美国人口普查 · uspop",
+    "collection": "整理者按普查年份摘录全国人口，以百万人为单位。历次人口统计的地域和纳入范围存在变化。",
+    "studies": []
+  },
+  "chess": {
+    "measure": "{n} 次转会",
+    "rowUnit": "一次代表协会变更",
+    "brief": "职业棋手可以更换自己代表的国际象棋协会。这些变更把不同协会之间的人才流动连成一张网。",
+    "source": "国际棋联 · FiveThirtyEight",
+    "collection": "按转会登记提取原协会、新协会和变更年份。同一人可能多次转会，更换协会也不一定意味着迁居。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "chuci": {
+    "measure": "{n} 篇作品",
+    "rowUnit": "电子本中的一篇作品",
+    "brief": "《离骚》和《九歌》篇幅悬殊。比较句式时，可以先看每百句有多少次原句重现。",
+    "source": "chinese-poetry · 《楚辞》",
+    "collection": "本站按原文标点切分，保留汉字，在每篇内统计五字句、七字句、重复句和长短句的字数差。",
+    "studies": []
+  },
+  "coffee": {
+    "measure": "{n} 批咖啡豆",
+    "rowUnit": "一批送评咖啡豆",
+    "brief": "同一产区的咖啡也可能采用不同加工方法。杯测把香气、酸度等感官特征转成了可比较的分数。",
+    "source": "咖啡品质研究所（CQI）· James LeDoux",
+    "collection": "评审按批次杯测并打分，整理者把评分与申报产地、海拔、品种和处理方式匹配。样本限于送评批次。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Beverages（2024）",
+        "url": "https://doi.org/10.3390/beverages10010010",
+        "summary": "作者使用同一机构的咖啡评级库，比较品种与处理方式的不同组合如何对应杯测得分。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "crabs": {
+    "measure": "{n} 只海蟹",
+    "rowUnit": "一只海蟹",
+    "brief": "澳大利亚岩岸的两类海蟹颜色不同。只看蟹壳的比例，能不能把它们区分开？",
+    "source": "Campbell 与 Mahon · MASS",
+    "collection": "研究者按颜色组与性别各取 50 只，逐只测量额叶宽、后缘宽、甲长、甲宽和体高，以毫米计。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Campbell 与 Mahon（1974）",
+        "url": "https://doi.org/10.1071/ZO9740417",
+        "summary": "作者把多项甲壳尺寸联合起来，比较两类岩蟹的形态差异并考察性别的影响。"
+      }
+    ]
+  },
+  "election": {
+    "measure": "{year} 届选举",
+    "rowUnit": "一州或特区在一届选举中的结果",
+    "brief": "美国总统大选的全国得票率可能掩盖各州的变化。这里可以追踪民主党在同一州历届的得票比例。",
+    "source": "David Leip 美国大选地图集 · pscl",
+    "collection": "按州或特区汇总民主党候选人得票占比。各地进入序列的时间不同，比较前应先匹配选举年份。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "equations": {
+    "measure": "{n} 篇论文",
+    "rowUnit": "一篇研究论文",
+    "brief": "公式写在正文还是放进附录，会不会和论文后来被引用的次数有关？样本来自三本演化生物学期刊。",
+    "source": "Fawcett 与 Higginson · AER",
+    "collection": "研究者选取 1998 年发表的论文，分别数正文和附录中的公式，再登记页数、总被引和自引次数。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Fawcett 与 Higginson（2012）",
+        "url": "https://doi.org/10.1073/pnas.1205259109",
+        "summary": "研究发现正文每页公式越多，论文往往被引用得越少，来自非理论论文的引用差异尤其明显。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "europe": {
+    "measure": "{n} 个交易日",
+    "rowUnit": "四项股指在同一交易日的收盘值",
+    "brief": "德国、瑞士、法国和英国股市面对同一消息时未必同步涨跌。四条指数可以按交易日对齐比较。",
+    "source": "奥地利第一储蓄银行 · EuStockMarkets",
+    "collection": "整理者并列 DAX、SMI、CAC 和 FTSE 的日收盘点位，跳过非交易日。本站保留先后次序。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "fiji": {
+    "measure": "{n} 次地震",
+    "rowUnit": "一次地震",
+    "brief": "斐济附近的震源分布在不同深度。把震源位置与深度放在一起，可以看到俯冲带的轮廓。",
+    "source": "John Woodhouse · 哈佛 PRIM-H",
+    "collection": "地震台网测定震中、深度和震级。教学档案从较大的事件目录中选取样本，并保留参与测定的台站数。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "film": {
+    "measure": "{n} 部电影",
+    "rowUnit": "一部电影",
+    "brief": "2003 年上映的影片中，影评分数和市场表现能在同一张表中比较。",
+    "source": "OpenIntro · movies",
+    "collection": "教学资料按片汇集类型、影评得分、分级和票房，票房以百万美元计。资料没有完整说明评分者如何抽样。",
+    "studies": []
+  },
+  "football": {
+    "measure": "{n} 支球队",
+    "rowUnit": "一支代表队的两次评级",
+    "brief": "国际足球队的实力可以用历场胜负更新的 Elo 分数概括。这里保留相隔 17 年的两次排名依据。",
+    "source": "FiveThirtyEight · 世界足球 Elo 评级",
+    "collection": "按国家或地区配对 1998 年与 2015 年的评级，并附所属足联。两次快照之间的路径没有保留。",
+    "studies": []
+  },
+  "gas": {
+    "measure": "{n} 个季度",
+    "rowUnit": "一个季度的燃气用量",
+    "brief": "英国居民取暖有很强的季节性。全国燃气消费序列可以用来分辨季节起伏和长期增长。",
+    "source": "英国燃气消费统计 · UKgas",
+    "collection": "整理者把全国燃气消耗按季度累计，单位为百万撒姆。小数年份的小数部分标记季度。",
+    "studies": []
+  },
+  "glass": {
+    "measure": "{count} 对父子",
+    "rowUnit": "一组父子职业配对的汇总",
+    "brief": "英国社会流动调查用父子职业对照，观察不同家庭背景的男性进入哪些职业。",
+    "source": "D. V. Glass · 英国社会流动调查",
+    "collection": "将两代职业分别归入五组，交叉汇总为 25 格。每格的 count 表示对应人数，比较比例时以父辈组为分母。",
+    "studies": []
+  },
+  "growth": {
+    "measure": "{n} 个经济体",
+    "rowUnit": "一个经济体在研究期内的汇总值",
+    "brief": "这份跨国样本把起点收入、贸易和教育水平与随后几十年的经济增长联系起来。",
+    "source": "Stock 与 Watson · GrowthSW",
+    "collection": "按经济体整理 1960–1995 年的平均增长率和解释变量。起点值与长期平均值采用不同时间口径。",
+    "studies": []
+  },
+  "hauser": {
+    "measure": "{n} 种组合",
+    "rowUnit": "一组父子职业配对的汇总",
+    "brief": "美国社会流动调查把受访者的第一份全职工作与他 16 岁时父辈的职业做了对照。",
+    "source": "R. M. Hauser · 美国职业流动表",
+    "collection": "研究者将两代职业各分五类，按抽样设计加权后汇总为 25 格。count 是加权频数。",
+    "studies": []
+  },
+  "housing": {
+    "measure": "{count} 份回答",
+    "rowUnit": "一种住房与问卷回答的组合",
+    "brief": "哥本哈根住户调查询问居民对住房是否满意，以及他们能否影响居住环境、是否常与邻里接触。",
+    "source": "哥本哈根住房调查 · MASS",
+    "collection": "将满意度、影响力、住房类型和邻里接触交叉成 72 组，按组记录人数。计算满意比例要用 count 加权。",
+    "studies": []
+  },
+  "hurricanes": {
+    "measure": "{n} 场飓风",
+    "rowUnit": "一场有名称的飓风",
+    "brief": "登陆美国本土的大西洋飓风中，最低气压和最强风速是衡量强度的两条线索。",
+    "source": "美国大西洋飓风档案 · DAAG",
+    "collection": "整理者按风暴汇总登陆时的持续风速、气压和登陆次数。同一场风暴可多次登陆。",
+    "studies": []
+  },
+  "inventions": {
+    "measure": "{n} 年",
+    "rowUnit": "一个年份的入选条目数",
+    "brief": "1975 年版《世界年鉴》回顾了一个世纪的发明和发现，反映当时编者怎样选择科学史上的重要事件。",
+    "source": "《世界年鉴》1975 年版",
+    "collection": "整理者按发生年份统计入选条目。每年的数量同时受历史活动和编辑取舍影响。",
+    "studies": []
+  },
+  "iris": {
+    "measure": "{n} 朵花",
+    "rowUnit": "一朵鸢尾花的四项测量",
+    "brief": "三种鸢尾花的花瓣和萼片形态各异。这批样本后来成为研究如何辨别物种的经典材料。",
+    "source": "Edgar Anderson · iris",
+    "collection": "安德森每种采集 50 朵，分别测量花瓣和萼片的长度与宽度，以厘米记录。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Fisher（1936）",
+        "url": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+        "summary": "费舍尔把四项花部测量合成一个判别分数，检验这些尺寸能在多大程度上区分三种鸢尾花。"
+      }
+    ]
+  },
+  "islands": {
+    "measure": "{n} 块陆地",
+    "rowUnit": "一座岛屿或一块大陆",
+    "brief": "当大陆和岛屿一起按面积排序，最大的几块陆地会显著改变整条分布曲线。",
+    "source": "《世界年鉴》1975 年版",
+    "collection": "从年鉴摘录主要陆块名称和面积，以千平方英里计。清单只覆盖较大的陆块。",
+    "studies": []
+  },
+  "journals": {
+    "measure": "{n} 种期刊",
+    "rowUnit": "一种经济学期刊",
+    "brief": "图书馆订阅期刊的费用差异很大。用页数或被引次数折算后，期刊之间的价格差距还剩多少？",
+    "source": "Theodore Bergstrom · Ecdat",
+    "collection": "按刊汇集 2000 年图书馆订价、页数、被引次数、领域和学会背景。价格采用机构订阅口径。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Bergstrom（2001）",
+        "url": "https://doi.org/10.1257/jep.15.4.183",
+        "summary": "作者比较商业出版与非营利经济学期刊的图书馆订价，并按页数和引用数折算成本。"
+      }
+    ]
+  },
+  "judges": {
+    "measure": "{n} 名法官",
+    "rowUnit": "一位法官的汇总评分",
+    "brief": "律师从正直、举止和裁决表达等方面评价法官，并给出是否支持留任的意见。",
+    "source": "美国法官评价调查 · USJudgeRatings",
+    "collection": "整理者按法官汇总律师评分，同时记录接触频率。无法从汇总分数还原每位律师的回答。",
+    "studies": []
+  },
+  "loom": {
+    "measure": "{n} 次试织",
+    "rowUnit": "一台织机织完固定长度的观测",
+    "brief": "纱线张力影响断线频率，换一种羊毛后效果可能改变。这组生产试验同时改变了这两个条件。",
+    "source": "L. H. C. Tippett · warpbreaks",
+    "collection": "把两种羊毛和三档张力配成六组，每组九次，统计织完固定长度纱线发生的断线次数。",
+    "studies": []
+  },
+  "lunyu": {
+    "measure": "{n} 篇",
+    "rowUnit": "《论语》的一篇",
+    "brief": "《论语》各篇收录不同数量的语录和对话。按原文段落拆开后，可以比较篇幅来自段落多还是每段更长。",
+    "source": "chinese-poetry · 《论语》",
+    "collection": "本站保留原电子本的分篇和段落，按标点分句，统计汉字总数、句长和篇内重复。",
+    "studies": []
+  },
+  "mammals": {
+    "measure": "{n} 种动物",
+    "rowUnit": "一种哺乳动物",
+    "brief": "大象和小型啮齿动物的体重相差许多倍，脑重是否也按相同比例变化？",
+    "source": "Allison 与 Cicchetti · OpenIntro",
+    "collection": "研究者从不同物种的资料汇集体重和脑重。两列分别用千克和克表示，每行是物种层面的代表值。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Allison 与 Cicchetti（1976）",
+        "url": "https://doi.org/10.1126/science.982039",
+        "summary": "研究者用体重、脑重等物种特征解释哺乳动物的睡眠差异，本站节选未包含睡眠时长。"
+      }
+    ]
+  },
+  "mercury": {
+    "measure": "{n} 个温度点",
+    "rowUnit": "一个温度对应的蒸气压",
+    "brief": "随着温度升高，液态汞上方的平衡蒸气压迅速增加。这组查表值可以检验增长速度是否恒定。",
+    "source": "《CRC 化学与物理手册》1973 年版",
+    "collection": "整理者按温度摘录汞蒸气压，温度用摄氏度、压力用毫米汞柱。手册摘表未列单次实验误差。",
+    "studies": []
+  },
+  "moby": {
+    "measure": "{n} 章",
+    "rowUnit": "一章英文正文",
+    "brief": "《白鲸》在航海叙事和鲸类知识之间来回切换。章节词汇和标点能提供文风变化的线索。",
+    "source": "古登堡计划 · 英文第 2701 号电子书",
+    "collection": "本站提取 135 章正文，剔除尾声。连续英文字母转小写后计词，另数不同词形、问号和叹号。",
+    "studies": []
+  },
+  "moma": {
+    "measure": "{n} 位艺术家",
+    "rowUnit": "一位艺术家的入藏摘要",
+    "brief": "纽约现代艺术博物馆可能隔了几十年，再次收藏同一位艺术家的作品。这里可以看到首次与末次入藏的跨度。",
+    "source": "纽约现代艺术博物馆 · MoMA",
+    "collection": "整理者从 2020 年 12 月的藏品档案按艺术家汇总部门、作品数和入藏年份，排除团体及公司。本站隐去姓名。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "occupations": {
+    "measure": "{count} 对父子",
+    "rowUnit": "一种父子职业等级组合",
+    "brief": "英国男性样本中的两代职业各分八级。对角线上的人数反映有多少人留在父辈所属等级。",
+    "source": "L. A. Goodman · occupationalStatus",
+    "collection": "研究者把父亲和儿子的职业等级交叉计数，得到 64 格。比较流动方向时需要按每格人数加权。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Goodman（1979）",
+        "url": "https://doi.org/10.2307/2286971",
+        "summary": "作者利用父子职业的有序等级，比较几种描述两代职业关联强度的统计模型。"
+      }
+    ]
+  },
+  "ozone": {
+    "measure": "{n} 个观测日",
+    "rowUnit": "一个日期的城市观测",
+    "brief": "纽约夏季的地面臭氧受阳光和风影响。这里把 1973 年 5 至 9 月的污染和天气读数按日对齐。",
+    "source": "纽约州环保部门与美国国家气象局",
+    "collection": "臭氧来自罗斯福岛午后观测，日照辐射来自中央公园，风和气温来自机场。相同日期的测量地点和时段并不完全相同。",
+    "studies": []
+  },
+  "painters": {
+    "measure": "{n} 位画家",
+    "rowUnit": "一位画家的四项评分",
+    "brief": "法国评论家德皮尔尝试把绘画评价拆成构图、素描、色彩和表现力。分数记录的是他的审美判断。",
+    "source": "Roger de Piles · MASS",
+    "collection": "评论家按四个维度分别给画家打分，满分 20 分。整理者按画家列出分数与画派。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Davenport 与 Studdert-Kennedy（1972）",
+        "url": "https://doi.org/10.2307/2346281",
+        "summary": "研究者分析德皮尔的四项评分，寻找哪些审美维度常一起变化，以及画家之间如何分组。"
+      }
+    ]
+  },
+  "peas": {
+    "measure": "{n} 块试验田",
+    "rowUnit": "一个区组中的一块试验田",
+    "brief": "一块豌豆田里，土质差异可能掩盖肥料效果。分区试验让人可以在相近地块间比较施肥组合。",
+    "source": "伦敦帝国理工学院 · NPK 试验",
+    "collection": "将试验田分为六个区组，每组四块地，分别记录是否施氮、磷、钾和收获的豌豆产量。",
+    "studies": []
+  },
+  "phd": {
+    "measure": "{n} 名博士生",
+    "rowUnit": "一名生物化学博士生",
+    "brief": "博士毕业前的论文数通常分布很不均匀。这份调查还记录了所在项目的声望和导师的发文量。",
+    "source": "J. S. Long · PhDPublications",
+    "collection": "研究者按学生统计博士阶段最后三年的发文数，匹配导师和培养项目资料。本站只保留三项数值。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "Long（1990）",
+        "url": "https://doi.org/10.1093/sf/68.4.1297",
+        "summary": "作者考察生物化学研究者早期发表差异与训练环境和导师的关系，原研究使用了更多个人背景信息。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "plant": {
+    "measure": "{n} 份样本",
+    "rowUnit": "一份样本的干重",
+    "brief": "把植物烘干后称重，能减少含水量对生长比较的干扰。这份试验对照了两种处理与一组对照。",
+    "source": "A. J. Dobson · PlantGrowth",
+    "collection": "三组各有 10 次干重观测，表中保留组别和重量。来源没有给出具体处理成分，不能据此推断作用机制。",
+    "studies": []
+  },
+  "plants": {
+    "measure": "{n} 家发电企业",
+    "rowUnit": "一家企业的年度成本与产出",
+    "brief": "发电规模扩大，平均成本会不会下降？这份美国电力行业截面把不同规模的企业放在同一年比较。",
+    "source": "Christensen 与 Greene · Ecdat",
+    "collection": "按企业汇集 1970 年总成本、发电产出和劳动、资本、燃料三项成本份额。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Christensen 与 Greene（1976）",
+        "url": "https://doi.org/10.1086/260470",
+        "summary": "作者估计美国发电企业的成本函数，检验扩大生产规模能否继续降低平均成本。"
+      }
+    ]
+  },
+  "rainfall": {
+    "measure": "{n} 座城市",
+    "rowUnit": "一座城市的多年平均降水量",
+    "brief": "从美国不同城市的气候常年值，可以比较干湿地区的差距。",
+    "source": "《美国统计摘要》1975 年版",
+    "collection": "按城市统计 1941–1970 年平均年降水量，以英寸计。本站保留序号，未收录逐年变化。",
+    "studies": []
+  },
+  "residents": {
+    "measure": "{n} 个季度",
+    "rowUnit": "一个季度的人口估计",
+    "brief": "澳大利亚的季度人口序列能显示短期增长怎样累积成长期变化。",
+    "source": "Brockwell 与 Davis · austres",
+    "collection": "按季度汇集澳大利亚居民总数，单位为千人。小数年份每增加 0.25 代表下一个季度。",
+    "studies": [],
+    "period": "1971–1993"
+  },
+  "rivers": {
+    "measure": "{n} 条河流",
+    "rowUnit": "一条北美主要河流",
+    "brief": "少数特别长的河流会把平均长度拉高。这里可以把均值与典型河流的长度放在一起比较。",
+    "source": "《世界年鉴》1975 年版",
+    "collection": "按年鉴名录摘录主要河流的长度，以英里计。本站只保留序号与长度，短小支流代表性有限。",
+    "studies": []
+  },
+  "rocks": {
+    "measure": "{n} 个切面",
+    "rowUnit": "一根岩芯的一个切面",
+    "brief": "岩石孔隙决定流体能否穿过岩层。研究者用切面图像来解释整根岩芯的渗透率。",
+    "source": "BP 研究中心与牛津大学 · rock",
+    "collection": "12 根岩芯各取 4 个切面，测量孔隙面积、周长和形状。48 个切面只对应 12 次岩芯级渗透率测量。",
+    "studies": []
+  },
+  "savings": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的美国经济指标",
+    "brief": "家庭储蓄率和失业时间可能同时随经济周期变化。这里可以对照两者的先后顺序。",
+    "source": "圣路易斯联储 · FRED",
+    "collection": "按月份对齐个人储蓄率、失业持续时间中位数和失业人数。全国序列不能追踪同一个家庭。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "schools": {
+    "measure": "{n} 个学区",
+    "rowUnit": "一个学区的汇总值",
+    "brief": "加州各学区的班级规模和教育投入不同。这份资料把学区资源与五年级标准化考试成绩放在一起。",
+    "source": "加州教育部门 · CASchools",
+    "collection": "整理 1998–1999 年有可用数据的学区，按区汇总师生人数、电脑、生均支出和阅读、数学平均分。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "seatbelts": {
+    "measure": "{n} 个月",
+    "rowUnit": "一个月的道路安全统计",
+    "brief": "英国在 1983 年实施前排安全带法规。法令前后的伤亡曲线还受到行驶里程和季节的影响。",
+    "source": "英国道路交通统计 · Seatbelts",
+    "collection": "逐月汇总驾驶员死亡或重伤人数和车辆行驶里程，另用标记注明法规是否生效。人数不含乘客。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Harvey 与 Durbin（1986）",
+        "url": "https://doi.org/10.2307/2981553",
+        "summary": "研究者对英国月度伤亡数据建立时间序列模型，估计强制使用安全带后驾驶员伤亡发生了怎样的变化。"
+      }
+    ]
+  },
+  "serve": {
+    "measure": "{n} 次计时",
+    "rowUnit": "一分结束到下一次发球的间隔",
+    "brief": "网球比赛里有多少时间花在等下一次发球？这里记录了 2015 年法国网球公开赛中的真实停顿。",
+    "source": "FiveThirtyEight · 法网计时",
+    "collection": "观察者用秒表应用记录一分结束到下一次发球的秒数，同时记下日期、盘、局和比分。",
+    "studies": []
+  },
+  "song": {
+    "measure": "{n} 首词",
+    "rowUnit": "一首词",
+    "brief": "同一词牌有固定格律，也可能有不同写法。把作品按词牌分组，就能比较同一格式下的篇幅差异。",
+    "source": "chinese-poetry · 宋词",
+    "collection": "本站只取词集第一个数据文件，按标点切句、保留汉字，统计字数和句长。样本未覆盖全部宋词。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "PoemBERT（COLING 2025）",
+        "url": "https://aclanthology.org/2025.coling-main.5/",
+        "summary": "研究者用同一文库的唐诗、宋词等原文训练诗歌生成模型，本站按篇计算的句长表未用于该研究。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "summit": {
+    "measure": "{n} 次攀登",
+    "rowUnit": "一位队员参加一次远征的记录",
+    "brief": "喜马拉雅登山队里，同队成员到达的最高点并不总是相同。这里可按山峰和季节比较攀登结果。",
+    "source": "Himalayan Database · bayesrules",
+    "collection": "整理者从远征档案抽取队员记录，匹配山峰海拔、最高到达高度和登顶标记。一个人可有多次攀登。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "swim": {
+    "measure": "{n} 次纪录",
+    "rowUnit": "一次世界纪录成绩",
+    "brief": "百米游泳世界纪录一次能提高多少？把男女组的刷新时间与成绩放在一起，可以比较两个组别的进步节奏。",
+    "source": "mosaicData · SwimRecords",
+    "collection": "按组别汇编百米游泳世界纪录的刷新年份和秒数。表中只有纪录成绩，无法代表同时期所有选手。",
+    "studies": []
+  },
+  "tang": {
+    "measure": "{n} 首诗",
+    "rowUnit": "一首诗",
+    "brief": "五言和七言是唐诗中常见的节奏。按篇数和按句数计算，两种句式所占的份额可能不同。",
+    "source": "chinese-poetry · 全唐诗",
+    "collection": "本站取唐诗集第一个数据文件，按标点分句，剔除非汉字后统计五字句、七字句和重复句。只覆盖部分作品。",
+    "studies": [
+      {
+        "relation": "related",
+        "citation": "PoemBERT（COLING 2025）",
+        "url": "https://aclanthology.org/2025.coling-main.5/",
+        "summary": "研究者用同一文库的唐诗、宋词等原文训练诗歌生成模型，本站按篇计算的句长表未用于该研究。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "tempo": {
+    "measure": "{subject} 名参与者",
+    "rowUnit": "一人完成一种条件的计时",
+    "brief": "听快歌、听慢歌和保持安静时，主观上的 45 秒一样长吗？同一批人体验了三种条件。",
+    "source": "Stat2Data · MusicTime 实验",
+    "collection": "每人按随机顺序经历三种条件，觉得 45 秒过去时示意。研究者记录实际秒数和绝对误差，共 60 次计时。",
+    "studies": []
+  },
+  "tennis": {
+    "measure": "{n} 组赛事数据",
+    "rowUnit": "一项赛事在指定场地和时段的估计",
+    "brief": "比赛场地影响球速，也可能影响一分需要多长时间。这里比较不同赛事里每分多花的秒数。",
+    "source": "FiveThirtyEight · 网球赛事分析",
+    "collection": "分析者用回归模型控制选手、年份等因素，估算赛事和场地对应的每分额外用时。表内是估计值。",
+    "studies": []
+  },
+  "travel": {
+    "measure": "{id} 名旅客",
+    "rowUnit": "一名旅客的一种备选方式",
+    "brief": "悉尼到墨尔本可以坐飞机、火车、长途巴士或开车。这份调查同时保留了旅客没有选择的出行方案。",
+    "source": "TravelMode 出行调查 · AER",
+    "collection": "每位旅客对应四行，分别记录等候时间、费用、在途时间及是否选用。840 行来自 210 人，比较时要按旅客配对。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "windsor": {
+    "measure": "{n} 笔交易",
+    "rowUnit": "一笔住宅交易",
+    "brief": "在加拿大温莎，同样卧室数的住宅也可能卖出不同价格。地块和房屋结构提供了进一步比较的线索。",
+    "source": "Anglin 与 Gençay · 住宅成交档案",
+    "collection": "按房屋配对 1987 年成交价、地块面积、卧室数、浴室数和层数。价格以当时的加元计。",
+    "studies": [
+      {
+        "relation": "direct",
+        "citation": "Anglin 与 Gençay（1996）",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291099-1255%28199611%2911%3A6%3C633%3A%3AAID-JAE414%3E3.0.CO%3B2-T",
+        "summary": "作者用温莎的住宅交易比较不同估价模型，研究地块和住宅特征如何对应成交价格。"
+      }
+    ],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  },
+  "wnba": {
+    "measure": "{n} 名球员",
+    "rowUnit": "一名球员的赛季统计",
+    "brief": "上场时间不同，场均得分也会受影响。这里可以比较职业女篮球员每场和每分钟的表现。",
+    "source": "Basketball Reference · WNBA",
+    "collection": "从 2019 赛季球员统计汇集队伍、出场次数和场均时间、篮板、助攻、得分。本站省去姓名。",
+    "studies": []
+  },
+  "work": {
+    "measure": "{n} 个部门",
+    "rowUnit": "一个部门的问卷汇总",
+    "brief": "一家大型金融机构让办公室员工评价管理方式。部门间的差异能用来观察哪些评价常常一起变化。",
+    "source": "Chatterjee 与 Price · 员工意见调查",
+    "collection": "随机选取 30 个部门，每个部门约 35 名员工填写问卷，各项记录给出正面回答的百分比。",
+    "studies": []
+  },
+  "yuan": {
+    "measure": "{n} 篇作品",
+    "rowUnit": "电子本中的一篇作品",
+    "brief": "元曲的长短句交错出现。每篇最长与最短句相差多少字，可以作为观察节奏变化的起点。",
+    "source": "chinese-poetry · 元曲",
+    "collection": "本站按电子本标点切句，只保留汉字，逐篇统计段落数、句长差、五字句、七字句和重复句。",
+    "studies": [],
+    "sampleNote": "任务包沿记录顺序等距抽样。"
+  }
+}
