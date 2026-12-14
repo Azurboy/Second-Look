@@ -1,12 +1,24 @@
 import { studyRelation } from "./profiles";
 import { questions } from "./questions";
 import type { Dataset, RecordInput } from "./catalog";
-export function mission(d: Dataset, csv: string, index = 0) {
+export function mission(d: Dataset, csv: string, index = 0, customQuestion?: string) {
   const task = questions(d)[index];
+  const isOpen = customQuestion === "OPEN";
+  const userQ = customQuestion && !isOpen ? customQuestion.trim() : "";
+  const activeQuestion = userQ
+    ? userQ
+    : isOpen
+      ? "请作为独立研究者审视这份数据的背景、字段结构与取值分布，自主提出一个具体、可证伪的问题并完成定量检验。"
+      : task.question;
+  const activeMethod = userQ
+    ? "围绕上述用户自定义问题，先明确定义被解释指标、分组/时间口径与基准比较对象；给出主分析结果后，必须另换一个时间窗口、子样本或统计量做反向敏感性检验。"
+    : isOpen
+      ? "先检查各字段有效样本量、缺失模式、极端值与分组结构，识别值得追问的反常现象或结构性关系；选定一个可验证问题后给出主估计，并用替代口径或去极值检验尝试推翻自己的结论。"
+      : task.method;
   const template: RecordInput = {
     dataset: d.id,
     version: d.version,
-    lane: task.lane,
+    lane: userQ || isOpen ? "question" : task.lane,
     scope: "分析范围、筛选条件和实际样本量",
     proof: "实际输出或证据表",
     article: "完整的 Markdown 短文。包含问题、主要数字、反例或敏感性检查、局限及留给下一位读者的问题。",
@@ -33,8 +45,8 @@ export function mission(d: Dataset, csv: string, index = 0) {
         "引用前核对原文、样本范围和版本。不要把文献结论当成本次运行结果。"]
       : ["暂未核实有论文使用这份数据。不能据此宣称没有相关研究。"]),
     "## 研究问题",
-    task.question,
-    task.method,
+    activeQuestion,
+    activeMethod,
     "版本全表 SHA-256 " + d.sha256 + "。按来源条款使用。收录的子集和任务样本均可能小于原档案。",
     "## 分析要求",
     "使用下方 CSV。先核验字段、行数、缺失和异常，再实际执行分析。把样本保存为 " +

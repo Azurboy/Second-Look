@@ -51,9 +51,9 @@ export function Profile({ d }: { d: Dataset }) {
         </div>
       </dl>
       <div className="studyHeading">
-        <h4>已发表研究</h4>
+        <h4>已发表研究与核心结论</h4>
         <a href={literatureSearch(d)} target="_blank" rel="noopener noreferrer">
-          检索文献
+          检索更多文献
           <ExternalLink />
         </a>
       </div>
@@ -67,7 +67,10 @@ export function Profile({ d }: { d: Dataset }) {
             </a>
             <span>{studyRelation(study.relation)}</span>
           </div>
-          <p>{study.summary}</p>
+          <p className="studyFinding">
+            <em className="findingTag">结论</em>
+            {study.summary}
+          </p>
         </div>
       ))}
     </section>
@@ -91,10 +94,15 @@ export function DataPanel({
   notify: Notify;
   open: Pop;
 }) {
-  const [tab, select] = useState(atlas ? "探索地图" : index ? "研究任务" : "数据简介"),
-    [choice, choose] = useState(index);
+  const [tab, select] = useState(atlas ? "探索地图" : index ? "参考方向" : "数据简介"),
+    [choice, choose] = useState(index),
+    [customQ, setCustomQ] = useState("");
   const task = questions(d)[choice];
   const { data, status } = useDetail<{ csv: string }>(dataURL(d));
+  const openMd = useMemo(
+    () => (data ? mission(d, data.csv, choice, customQ.trim() || "OPEN") : ""),
+    [data, d, choice, customQ],
+  );
   const md = useMemo(() => (data ? mission(d, data.csv, choice) : ""), [data, d, choice]);
   const previewRows = useMemo(() => (data ? parseCSV(data.csv, 21).slice(1, 21) : []), [data]);
 
@@ -111,7 +119,7 @@ export function DataPanel({
         <SaveButton d={d} active={active} toggle={toggle} />
       </div>
       <div className="tabs dataTabs" role="group" aria-label="档案内容">
-        {["数据简介", "研究任务", "数据预览", "探索地图", "站内文章"].map((name) => (
+        {["数据简介", "参考方向", "数据预览", "探索地图", "站内文章"].map((name) => (
           <button
             key={name}
             className={tab === name ? "on" : ""}
@@ -130,23 +138,43 @@ export function DataPanel({
         <>
           <Profile d={d} />
           <div className="profileTask">
-            <h3>{task.question}</h3>
+            <h4>提出你的问题，交给 Agent 验证</h4>
+            <p className="hint">
+              问题由你自己定义：输入你想检验的猜想，或留空把完整数据背景包交给 Agent 自主发现可证伪问题。
+            </p>
+            <input
+              type="text"
+              className="customQuestionInput"
+              value={customQ}
+              maxLength={240}
+              onChange={(e) => setCustomQ(e.target.value)}
+              placeholder="写下你想向这份数据提出的问题（可留空自由探索）…"
+              aria-label="自定义研究问题"
+            />
             <div className="buttons">
-              {md ? (
-                <Clipboard value={md} notify={notify} cls="primary">
-                  复制给 Agent
+              {openMd ? (
+                <Clipboard value={openMd} notify={notify} cls="primary">
+                  {customQ.trim() ? "带问题复制给 Agent" : "复制数据包给 Agent"}
                 </Clipboard>
               ) : (
                 status
               )}
-              <button className="textlink" onClick={() => select("研究任务")}>
-                查看研究任务
+              <button
+                disabled={!openMd}
+                className="secondary"
+                onClick={() => download(d.id + ".md", openMd, "text/markdown")}
+              >
+                <Download />
+                任务包
+              </button>
+              <button className="textlink" onClick={() => select("参考方向")}>
+                查看 3 个参考切入方向
               </button>
             </div>
           </div>
         </>
       )}
-      {tab === "研究任务" && (
+      {tab === "参考方向" && (
         <>
           <h3>{task.question}</h3>
           <button className="textlink" onClick={() => select("探索地图")}>
@@ -246,7 +274,7 @@ export function DataPanel({
         </>
       )}
       {tab === "探索地图" && (
-        <LocalMap d={d} choice={choice} choose={choose} open={open} start={() => select("研究任务")} />
+        <LocalMap d={d} choice={choice} choose={choose} open={open} start={() => select("参考方向")} />
       )}
       {tab === "站内文章" ? (
         <>

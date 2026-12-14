@@ -44,7 +44,8 @@ export function match(d: Dataset, q: string) {
       d.brief,
       d.collection,
       d.rowUnit,
-      ...d.studies.map((s) => s.citation),
+      ...d.fields,
+      ...d.studies.map((s) => s.citation + " " + s.summary),
       d.id.replaceAll("-", "."),
     ]
       .join(" ")

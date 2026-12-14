@@ -117,6 +117,7 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     for (const study of meta.studies) {
       assert.ok(["direct", "related", "indicator"].includes(study.relation));
       assert.equal(new URL(study.url).protocol, "https:");
+      assert.ok(study.summary.length >= 45, d.id + ": study conclusion too brief");
       for (const k of ["url","citation","summary"]) assert.ok(task.includes(study[k]));
       cited.add(study.url);
     }

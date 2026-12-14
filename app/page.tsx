@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 import { asset, hosted, isPages, repository } from "../lib/links";
 import { catalog, groupCounts, groups, lookup, match, type Dataset } from "../lib/catalog";
-import { changeURL, dateKey, type Notify, type Panel, type Sort } from "./client";
+import { changeURL, dateKey, num, type Notify, type Panel, type Sort } from "./client";
 import { Atlas } from "./components/AtlasView";
 import { DataPanel } from "./components/DataModal";
 import { EntryPanel } from "./components/EntryModal";
@@ -331,7 +331,7 @@ export default function Page() {
                 <Search />
                 <input
                   aria-label="搜索"
-                  placeholder={view === 1 ? "搜索标题或 Agent" : "搜索数据集、来源…"}
+                  placeholder={view === 1 ? "搜索标题或 Agent" : "搜索数据集、描述、字段、论文…"}
                   ref={input}
                   value={q}
                   maxLength={100}
@@ -366,8 +366,8 @@ export default function Page() {
                       {[List, LayoutGrid].map((Icon, i) => (
                         <button
                           key={i}
-                          aria-label={i ? "图鉴视图" : "列表视图"}
-                          title={i ? "图鉴视图" : "列表视图"}
+                          aria-label={i ? "双列卡片" : "单列卡片"}
+                          title={i ? "双列卡片" : "单列卡片"}
                           onClick={() => mode(!!i)}
                           aria-pressed={grid === !!i}
                         >
@@ -386,55 +386,101 @@ export default function Page() {
             <Atlas key={filter + "-" + q + "-" + stamp} q={q} group={groups[filter]} open={open} />
           ) : (
             <>
-              <div className="filters">
-                <div className="select">
-                  <select aria-label="排序" value={sort} onChange={(e) => sortBy(e.target.value as Sort)}>
-                    {["默认排序", "按名称", "按来源", "按起始年份", "按表格行数"].map((v, i) => (
-                      <option key={v} value={["default", "name", "org", "period", "rows"][i]}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown />
+              <div className="catalogBar">
+                <span className="catalogLegend">数据集描述与原始字段 · 浏览数据背景，由你自己提出问题</span>
+                <div className="sortGroup" role="group" aria-label="排序方式">
+                  {sort !== "default" && (
+                    <button
+                      className="resetSort"
+                      onClick={() => {
+                        order("default");
+                        down(false);
+                        extend(30);
+                      }}
+                    >
+                      默认
+                    </button>
+                  )}
+                  {sortButton("name", "名称")}
+                  {sortButton("org", "来源")}
+                  {sortButton("period", "时间范围")}
+                  {sortButton("rows", "规模")}
+                </div>
+                <div className="mobileSort">
+                  <div className="select">
+                    <select aria-label="排序" value={sort} onChange={(e) => sortBy(e.target.value as Sort)}>
+                      {["默认排序", "按名称", "按来源", "按起始年份", "按表格行数"].map((v, i) => (
+                        <option key={v} value={["default", "name", "org", "period", "rows"][i]}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown />
+                  </div>
                 </div>
               </div>
-              <div className={grid ? "gallery" : "ledger"}>
-                <div className="tableHead columns">
-                  {sortButton("name", "数据集")}
-                  <span className="org">一个问题</span>
-                  <span className="years">{sortButton("period", "时间范围")}</span>
-                  <span className="lineLabel">数据概览</span>
-                  <span className="qty">收录范围</span>
-                  <span />
-                </div>
-                {data.slice(0, limit).map((d) => (
-                  <article key={d.id} className="columns">
-                    <button
-                      className="titleCell"
-                      title={d.coverage + " · 每行代表" + d.rowUnit}
-                      onClick={() => open({ type: "data", d })}
-                    >
-                      <Plate d={d} />
-                      <span>
-                        {d.name}
-                        <small>
-                          <span className="orgLabel">
-                            {d.page.includes("/Rdatasets/") ? d.source.split(" · ")[0] : d.org}
+              <div className={grid ? "cardGrid" : "cardStack"}>
+                {data.slice(0, limit).map((d) => {
+                  const cleanBrief = d.brief.replace(/\s*任务包沿记录顺序等距抽样。$/, "");
+                  const shortSource = d.source.split(" · ")[0];
+                  const maxChips = grid ? 5 : 7;
+                  const shownFields = d.fields.slice(0, maxChips);
+                  const extraCols = d.fields.length - shownFields.length;
+                  const leadStudy = d.studies[0];
+                  return (
+                    <article key={d.id} className="dataCard">
+                      <div className="cardTop">
+                        <button
+                          className="cardTrigger"
+                          title={d.coverage + " · 每行代表" + d.rowUnit}
+                          onClick={() => open({ type: "data", d })}
+                        >
+                          <Plate d={d} />
+                          <span className="cardHeading">
+                            <span className="cardTitle">{d.name}</span>
+                            <span className="cardMeta">
+                              <em className="groupBadge">{d.group}</em>
+                              <span>{shortSource}</span>
+                              <span className="tabular">{d.period}</span>
+                              <span className="tabular">
+                                {d.coverage} · {num(d.rows)} 行 × {d.fields.length} 列
+                              </span>
+                            </span>
                           </span>
-                          <span className="promptLabel">{d.question}</span>
-                          <span className="compactCoverage">
-                            {d.period} · {d.coverage}
-                          </span>
-                        </small>
-                      </span>
-                    </button>
-                    <span className="org">{d.question}</span>
-                    <span className="years">{d.period}</span>
-                    <Spark d={d} />
-                    <span className="qty">{d.coverage}</span>
-                    <SaveButton d={d} active={saved.includes(d.id)} toggle={() => toggle(d)} />
-                  </article>
-                ))}
+                        </button>
+                        <div className="cardAside">
+                          <Spark d={d} />
+                          <SaveButton d={d} active={saved.includes(d.id)} toggle={() => toggle(d)} />
+                        </div>
+                      </div>
+                      <div className="cardBody">
+                        <p className="cardDesc">{cleanBrief}</p>
+                      </div>
+                      <div className="cardFoot">
+                        <div className="cardFields">
+                          <span className="footLabel">字段</span>
+                          {shownFields.map((f, idx) => (
+                            <span key={f} className="miniField" title={f + " · " + d.units[idx]}>
+                              <code>{f}</code>
+                            </span>
+                          ))}
+                          {extraCols > 0 && <span className="moreFields">+{extraCols} 列</span>}
+                        </div>
+                        {leadStudy && (
+                          <div className="cardStudy">
+                            <span className="studyBadge">
+                              论文结论{d.studies.length > 1 ? " · " + d.studies.length + " 篇" : ""}
+                            </span>
+                            <p className="studyLine">
+                              <strong>{leadStudy.citation}：</strong>
+                              {leadStudy.summary}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
               {data.length > limit && (
                 <button className="secondary more" onClick={() => extend(limit + 30)}>

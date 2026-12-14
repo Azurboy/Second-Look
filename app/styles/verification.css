@@ -146,3 +146,126 @@
   color: #556058;
 }
 
+/* Study conclusion badge & custom user question box in DataModal */
+.study {
+  padding: 10px 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  background: #f6f8f5;
+  border: 1px solid #e3e8e2;
+}
+.profile .study p.studyFinding {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #29322d;
+}
+.findingTag {
+  display: inline-block;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #e3eee8;
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+
+.profileTask h4 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  color: var(--fg);
+}
+.profileTask p.hint {
+  margin: 0 0 11px;
+  font-size: 13.5px;
+  color: #59635d;
+}
+.customQuestionInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 7px;
+  border: 1px solid #d4dcd5;
+  background: #ffffff;
+  font-size: 14px;
+  color: var(--fg);
+}
+.customQuestionInput:focus {
+  outline: none;
+  border-color: #4c7f6c;
+  box-shadow: 0 0 0 2px rgba(28, 80, 62, 0.1);
+}
+.customQuestionInput::placeholder {
+  color: #848d87;
+}
+
+/* Responsive card catalog & sort bar */
+.mobileSort {
+  display: none;
+}
+.cardStack .dataCard .graph {
+  display: block;
+}
+.cardGrid .dataCard .graph {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .sortGroup {
+    display: none;
+  }
+  .mobileSort {
+    display: block;
+    flex-shrink: 0;
+  }
+  .mobileSort .select {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .mobileSort select {
+    padding: 4px 22px 4px 0;
+    font-size: 13px;
+    color: #46504a;
+  }
+  .mobileSort svg {
+    position: absolute;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  .cardStack .dataCard .graph {
+    display: none;
+  }
+  .dataCard {
+    padding: 16px 16px 15px;
+    gap: 11px;
+  }
+  .dataCard .plate {
+    width: 56px;
+    height: 56px;
+  }
+  .cardTitle {
+    font-size: 15.5px;
+  }
+  .cardDesc {
+    font-size: 13.8px;
+  }
+  .cardStudy {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+
