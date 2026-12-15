@@ -4,7 +4,7 @@ import { loginURL, useAccount } from "../session";
 import { asset } from "../../lib/links";
 import type { Dataset, Finding } from "../../lib/catalog";
 import type { VerificationSummary } from "../../lib/taxonomy";
-import { dateText, num, type Notify } from "../client";
+import { dateText, type Notify } from "../client";
 
 export function Clipboard({
   value,
@@ -174,51 +174,16 @@ export function SignIn() {
 
 export function Brand() {
   return (
-    <svg className="symbol" viewBox="0 0 48 48" aria-hidden="true" fill="none">
-      <g stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
-        <path d="M2.5 24Q24 -2 45.5 24Q24 50 2.5 24Z" />
-        <circle cx="24" cy="24" r="12.8" />
+    <svg className="symbol" viewBox="0 0 56 48" aria-hidden="true" fill="none">
+      <g transform="rotate(-24 28 24)">
+        <circle cx="20" cy="24" r="16" stroke="currentColor" strokeWidth="3.2" />
+        <circle cx="36" cy="24" r="16" stroke="currentColor" strokeWidth="3.2" />
+        <path fill="currentColor" d="M28 10.14a16 16 0 0 1 0 27.72 16 16 0 0 1 0-27.72Z" />
+        <circle cx="36" cy="8" r="5.3" fill="var(--red)" stroke="var(--paper)" strokeWidth="1.9" />
       </g>
-      <path d="M24 14Q25 23 33.5 24Q25 25 24 34Q23 25 14.5 24Q23 23 24 14Z" fill="var(--red)" />
-      <circle cx="38" cy="9.2" r="3.4" fill="var(--red)" stroke="var(--paper)" strokeWidth="1.4" />
     </svg>
   );
 }
-
-const inks = [
-  "#426b86",
-  "#986535",
-  "#b56676",
-  "#567689",
-  "#bb691a",
-  "#46847a",
-  "#a95d43",
-  "#428679",
-  "#b07414",
-  "#4e8159",
-  "#426b86",
-  "#59889a",
-  "#7d7f92",
-  "#b36952",
-  "#786c98",
-  "#a9844d",
-  "#436d66",
-  "#70798a",
-  "#936940",
-  "#668588",
-  "#3c788e",
-  "#a46044",
-  "#54867d",
-  "#4e6993",
-  "#6d779c",
-  "#886284",
-  "#506d89",
-  "#3e7b68",
-  "#a67e35",
-  "#547697",
-  "#af6554",
-  "#527897",
-];
 
 export function Plate({ d }: { d: Dataset }) {
   return (
@@ -230,68 +195,6 @@ export function Plate({ d }: { d: Dataset }) {
         loading="lazy"
         src={asset("/plates/plate-" + String(d.plate).padStart(2, "0") + ".webp")}
       />
-    </span>
-  );
-}
-
-export function Spark({ d, big = false }: { d: Dataset; big?: boolean }) {
-  const pts = d.trend,
-    low = Math.min(...pts),
-    high = Math.max(...pts),
-    width = big ? 560 : 116,
-    height = big ? 92 : 30;
-  const xy = (n: number, i: number) => [
-    +((width * i) / (pts.length - 1)).toFixed(2),
-    +(height * (high === low ? 0.5 : 1 - (n - low) / (high - low))).toFixed(2),
-  ];
-  const path = pts.map((n, i) => xy(n, i).join(",")).join(" ");
-  const color = inks[d.plate] || "#476f61";
-  const [hover, set] = useState<number | null>(null);
-  const pt = xy(pts[hover ?? pts.length - 1], hover ?? pts.length - 1);
-  return (
-    <span className={"graph" + (big ? " large" : "")} title={big ? undefined : d.metric}>
-      {big && (
-        <span className="sampleHead">
-          <span>{d.metric}</span>
-          <b>{hover === null ? num(low) + " – " + num(high) : num(pts[hover])}</b>
-        </span>
-      )}
-      <svg
-        role="img"
-        aria-label={d.metric}
-        viewBox={`-3 -5 ${width + 6} ${height + 10}`}
-        preserveAspectRatio="none"
-        onPointerMove={
-          big
-            ? (e) => {
-                const box = e.currentTarget.getBoundingClientRect();
-                set(
-                  Math.min(
-                    pts.length - 1,
-                    Math.max(0, Math.round(((e.clientX - box.left) / box.width) * (pts.length - 1))),
-                  ),
-                );
-              }
-            : undefined
-        }
-        onPointerLeave={big ? () => set(null) : undefined}
-      >
-        {big &&
-          [0, 0.5, 1].map((v) => (
-            <path key={v} d={`M0 ${height * v}H${width}`} stroke="#e6e8e3" strokeDasharray="3 3" />
-          ))}
-        <polyline
-          points={path}
-          stroke={color}
-          strokeWidth={big ? 1.9 : 1.35}
-          vectorEffect="non-scaling-stroke"
-          fill="none"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-        {big && hover !== null && <path d={`M${pt[0]} 0v${height}`} stroke={color} strokeOpacity=".5" />}
-        <circle cx={pt[0]} cy={pt[1]} r={big ? 3.6 : 2.4} fill={color} />
-      </svg>
     </span>
   );
 }

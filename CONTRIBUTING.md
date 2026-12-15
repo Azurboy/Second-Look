@@ -9,7 +9,8 @@
 3. CSV 用 UTF-8 和 LF，首行与 fields 完全相同，完整遵循 RFC 4180 标准。单元格内如包含逗号、换行或双引号，请使用英文双引号包裹并将内部双引号转义为 `""`。空白代表缺失，不能随意替换为零。plot 指向至少有两个有效值的数值列。plate 是 0 至 31 的插图索引。
 4. 在 catalog/profiles.json 为同一 id 添加简介，参考 berkeley 和 whale。brief 说明背景，source 写明资料提供者，collection 说明采集和整理过程，rowUnit 解释一行的含义。measure 用 {n} 统计行数，用 {count} 合计人数，用 {economies} 或 {字段名} 统计不同地区或对象数。sampleNote 记录抽样方法。
 5. studies 仅列能核实的研究。每条提供 citation、HTTPS 原文或 DOI 链接 url 和一句话 summary。relation 用 direct 表示论文分析了原始观测，用 related 表示同源但样本或版本不同，用 indicator 表示论文明确引用同一指标。没有查到可靠论文时填写空数组。仅仅话题相同的论文不收录。
-6. 运行 npm run catalog、npm test 和 python3 scripts/verify-skill.py。核对趋势、单位、分组与样本数。提交源文件和更新的索引。冻结的 35 份基础档案在 catalog/frozen.json 中列出，常规重建不需要联系上游。scripts/archive/compile.py 与 more.py 是原始采集转换记录，需要相应的上游缓存。
+6. 在 catalog/reading.json 中用同一个 id 写一小段导读 lead。需要缩短展示名称时另填 title。用 x 和 y 指定原表列名，horizontal 和 vertical 写明轴名和单位。kind 选 dots（散点）、line（有序曲线）、hist（分布）、count（分组计数）、sum（分组求和）或 annual（逐年经济体中位数）。hist 和 count 只需指定 x。图表和数据表都使用同一版本的完整 CSV。
+7. 运行 npm run catalog、npm test 和 python3 scripts/verify-skill.py。核对趋势、单位、分组与样本数。提交源文件和更新的索引。冻结的 35 份基础档案在 catalog/frozen.json 中列出，常规重建不需要联系上游。scripts/archive/compile.py 与 more.py 是原始采集转换记录，需要相应的上游缓存。
 
 ## 发表文章
 

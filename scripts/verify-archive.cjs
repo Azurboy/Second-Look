@@ -4,6 +4,7 @@ const path = require("node:path");
 const { readFileSync, existsSync } = require("node:fs");
 const { load, db } = require("./sqlite.cjs");
 const { parseCSV, splitCSVRecords, formatCSV } = load("lib/csv");
+const { makePlot, reading, tableFor } = load("lib/plots");
 const { verificationMission, parseReviewImport } = load("lib/verification");
 const mcp = load("app/mcp/route"),
   api = load("app/api/results/route");
@@ -145,6 +146,62 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     }
     const lineset = new Set(lines);
     for (const row of splitCSVRecords(csv)) assert.ok(lineset.has(row));
+    const note = reading[d.id];
+    assert.ok(note?.lead.trim() && note.horizontal && note.vertical, d.id + ": missing introduction or axis");
+    assert.ok(["dots", "line", "annual", "sum", "count", "hist"].includes(note.kind), d.id);
+    assert.ok(meta.fields.includes(note.x), d.id + ": unknown horizontal variable");
+    if (!["hist", "count"].includes(note.kind)) assert.ok(meta.fields.includes(note.y), d.id);
+    const rowsForPlot = tableFor(meta, full);
+    const { points, valid } = makePlot(meta, rowsForPlot);
+    assert.ok(points.length > 1 && valid <= d.rows, d.id);
+    for (const point of points) {
+      assert.ok(Number.isFinite(point.x) && Number.isFinite(point.y) && point.label, d.id);
+      if (note.log) assert.ok(point.x > 0 && point.y > 0, d.id);
+    }
+    if (["count", "hist"].includes(note.kind))
+      assert.equal(
+        points.reduce((sum, p) => sum + p.y, 0),
+        valid,
+        d.id,
+      );
+    if (note.kind === "annual")
+      assert.equal(
+        points.reduce((sum, p) => sum + p.n, 0),
+        valid,
+        d.id,
+      );
+    if (d.id === "cherry") {
+      assert.equal(points.length, 827);
+      assert.deepEqual(
+        points.slice(0, 2).map((p) => [p.x, p.y]),
+        [
+          [812, 92],
+          [815, 105],
+        ],
+      );
+    }
+    if (d.id === "classic-rock") {
+      assert.equal(points.length, 1650);
+      assert.ok(points.every((p) => p.x >= 1955 && p.x <= 2014));
+      assert.ok(rowsForPlot.some((row) => row[2] === "1071"));
+    }
+    if (d.id === "berkeley")
+      assert.equal(
+        points.reduce((total, p) => total + p.y, 0),
+        4526,
+      );
+    if (d.id === "whale") assert.equal(points.at(-1).label, "2021-05-07");
+    if (d.id === "wdi-demographics") {
+      const year = points.find((p) => p.x === 2024);
+      assert.equal(year.n, 217);
+      assert.equal(
+        year.y,
+        rowsForPlot
+          .filter((r) => r[1] === "2024")
+          .map((r) => +r[3])
+          .sort((a, b) => a - b)[108],
+      );
+    }
     const parsedFull = parseCSV(full);
     assert.equal(parsedFull.length, d.rows + 1, d.id);
     for (const row of parsedFull) assert.equal(row.length, meta.fields.length);

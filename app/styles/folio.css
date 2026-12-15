@@ -1,0 +1,762 @@
+/* An open archive sheet. Keep navigation and the close action above the scrolling paper. */
+dialog:has(.folio) {
+  --gutter: clamp(28px, 4vw, 54px);
+  width: min(980px, 94vw);
+  max-width: none;
+  max-height: min(94dvh, 1040px);
+  border-radius: 12px;
+  scrollbar-width: thin;
+  color: var(--fg);
+}
+.dialogBody:has(.folio) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+}
+.dialogBody:has(.folio) > .close {
+  position: sticky;
+  top: 9px;
+  grid-area: 1/1;
+  align-self: start;
+  justify-self: end;
+  z-index: 8;
+  margin-right: 16px;
+  color: var(--fg);
+}
+.folio {
+  grid-area: 1/1;
+  min-width: 0;
+  padding: 0 var(--gutter);
+  --rule: 1px solid var(--line);
+}
+.folioBar,
+.folioTabs,
+.folioFacts,
+.folioKicker,
+.askHeading,
+.pageStepper,
+.askActions,
+.folioEnd,
+.endActions,
+.tableInfo,
+.paperCredit {
+  display: flex;
+  align-items: center;
+}
+.folioBar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  justify-content: space-between;
+  height: 57px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 57px 0 var(--gutter);
+  border-bottom: var(--rule);
+  background: var(--paper);
+}
+.folioTabs {
+  height: 100%;
+  gap: clamp(17px, 2.3vw, 34px);
+}
+.folioTabs button {
+  font-size: 14px;
+  height: 100%;
+  color: var(--muted);
+  position: relative;
+  white-space: nowrap;
+  gap: 0;
+}
+.folioTabs sup {
+  font: 11px var(--mono);
+  margin: -6px 0 0 4px;
+}
+.folioTabs [aria-pressed="true"] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.folioTabs [aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--red);
+}
+.folioTabs button:hover,
+.folio .save:hover,
+.folio .save.marked {
+  color: var(--red);
+}
+.folio .save {
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.folioTitle {
+  position: relative;
+  padding: 34px 30% 27px 0;
+  border-bottom: var(--rule);
+  min-height: 238px;
+}
+.folioKicker {
+  gap: 10px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.folioKicker span {
+  font: italic 16px var(--serif);
+  font-variant-numeric: lining-nums;
+}
+.folioKicker i {
+  height: 1px;
+  width: 23px;
+  background: currentColor;
+  opacity: 0.65;
+}
+.folioKicker em {
+  font: italic 14px var(--serif);
+  opacity: 0.55;
+}
+.folio .folioTitle h2 {
+  font: 600 clamp(32px, 3.3vw, 44px) / 1.3 var(--serif);
+  letter-spacing: 0.015em;
+  margin: 12px 0 8px;
+  text-wrap: balance;
+}
+.folioFacts {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.folioFacts span + span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.folioFacts span + span:before {
+  content: "";
+  background: currentColor;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+.folioLead {
+  font-size: 17px;
+  line-height: 1.92;
+  margin: 19px 0 0;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+  color: #2e4140;
+}
+.folioArt {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 27%;
+  aspect-ratio: 1;
+  max-width: 220px;
+  mix-blend-mode: multiply;
+}
+.folioArt:before,
+.folioArt:after {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 1px solid #244f451f;
+  border-radius: 50%;
+}
+.folioArt:after {
+  border-style: dashed;
+  inset: 8%;
+  opacity: 0.8;
+}
+.folioArt .plate {
+  position: relative;
+  width: 90%;
+  height: 90%;
+  z-index: 1;
+}
+.folioArt .plate img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  position: absolute;
+}
+.folioTitle.shortTitle {
+  min-height: 0;
+  padding: 21px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+.shortTitle .folioKicker {
+  display: none;
+}
+.folio .shortTitle h2 {
+  margin: 0;
+  font-size: 27px;
+}
+.shortTitle .folioFacts {
+  justify-content: end;
+  font-size: 13px;
+}
+.folioPage {
+  padding: 28px 0;
+}
+.folioSpread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+.chartColumn {
+  min-width: 0;
+  padding-right: clamp(22px, 3vw, 42px);
+}
+.archiveChart {
+  margin: 0;
+  font-size: 13px;
+}
+.archiveChart figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  min-height: 30px;
+}
+.archiveChart figcaption b {
+  font-weight: 550;
+  font-size: 15px;
+}
+.archiveChart figcaption span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.chartInk {
+  position: relative;
+  margin: 21px 24px 0 52px;
+  height: 148px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.chartInk canvas {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+}
+.chartRule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #2948482b;
+}
+.chartRule:first-child {
+  border-top-style: solid;
+}
+.chartTick,
+.chartRule i {
+  position: absolute;
+  font: 11px var(--mono);
+  color: #657674;
+  white-space: nowrap;
+}
+.chartRule i {
+  top: -1px;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.chartTick {
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+.chartProbe {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 4px #b9462e2a;
+  pointer-events: none;
+}
+.chartReadout {
+  margin-top: 29px;
+  text-align: center;
+  min-height: 21px;
+  color: var(--muted);
+}
+.chartReadout strong {
+  color: var(--red);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.readingNote {
+  font-size: 13px;
+  line-height: 1.78;
+  color: #576965;
+  margin-top: 15px;
+  text-wrap: pretty;
+}
+.tableWait {
+  display: grid;
+  place-content: center;
+  min-height: 200px;
+  color: var(--muted);
+}
+.askSection {
+  border-left: var(--rule);
+  padding-left: clamp(22px, 3vw, 42px);
+  min-width: 0;
+  align-self: stretch;
+}
+.askHeading,
+.tableInfo {
+  justify-content: space-between;
+  gap: 8px;
+}
+.askHeading {
+  min-height: 32px;
+  margin-top: -5px;
+  font-size: 14px;
+  color: var(--red);
+  letter-spacing: 0.035em;
+}
+.askSection h3 {
+  font: 600 clamp(19px, 1.65vw, 23px) / 1.55 var(--serif);
+  text-wrap: pretty;
+  margin: 13px 0;
+  letter-spacing: 0.02em;
+}
+.askSection textarea {
+  background: #fffdf7aa;
+  border: 1px solid #29452542;
+  width: 100%;
+  margin: 12px 0 6px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 107px;
+  border-radius: 6px;
+  resize: vertical;
+}
+.pageStepper {
+  justify-content: end;
+  gap: 4px;
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+.pageStepper small {
+  font: inherit;
+  min-width: 40px;
+  text-align: center;
+}
+.pageStepper button {
+  width: 30px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.pageStepper button:enabled:hover {
+  background: var(--tint);
+}
+.pageStepper svg,
+.askSwitch svg,
+.askActions svg,
+.publishQuestion svg,
+.folio summary svg {
+  height: 16px;
+  width: 16px;
+}
+.askSwitch button,
+.publishQuestion,
+.folio summary,
+.folioEnd .textlink {
+  font-size: 13.5px;
+  color: var(--muted);
+  min-height: 30px;
+}
+.askSwitch button:hover,
+.publishQuestion:hover,
+.folio summary:hover,
+.folioEnd .textlink:hover {
+  color: var(--red);
+}
+.askActions {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 14px;
+}
+.askActions .primary,
+.folio .primary {
+  border-radius: 25px;
+  min-height: 41px;
+  padding: 0 20px;
+}
+.askActions .round {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  height: 41px;
+  width: 41px;
+}
+.folio summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  list-style: none;
+}
+.folio summary::-webkit-details-marker {
+  display: none;
+}
+.folio details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.askSection .method {
+  margin-top: 10px;
+}
+.method p,
+.sourceText p,
+.folioPage > p {
+  line-height: 1.8;
+  color: #425858;
+  font-size: 15px;
+  margin: 8px 0;
+}
+.publishQuestion {
+  color: var(--ink);
+  margin-top: 3px;
+}
+.folioEnd {
+  position: relative;
+  justify-content: space-between;
+  align-items: start;
+  border-top: var(--rule);
+  padding: 13px 0 16px;
+  gap: 14px;
+}
+.folioFold {
+  width: 100%;
+  margin: 0;
+}
+.folioFold summary {
+  width: fit-content;
+  min-height: 35px;
+  color: var(--ink);
+}
+.sourceText {
+  max-width: 68ch;
+  padding-bottom: 14px;
+}
+.sourceText small {
+  color: var(--muted);
+  line-height: 1.75;
+}
+.folioEnd .endActions {
+  gap: 20px;
+  position: absolute;
+  right: 0;
+  top: 15px;
+}
+.folioEnd .endActions:has(textarea) {
+  position: static;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.folioEnd:has(textarea) {
+  flex-wrap: wrap;
+}
+.folioEnd .textlink {
+  color: var(--ink);
+  gap: 6px;
+}
+.folio .buttons {
+  gap: 15px;
+  margin: 15px 0 0;
+}
+.folio .buttons .textlink {
+  margin: 0;
+}
+.tableInfo {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.tableInfo code {
+  color: var(--muted);
+  font-size: 12px;
+}
+.folio .preview {
+  background: transparent;
+  border: var(--rule);
+  max-height: min(40dvh, 395px);
+  border-radius: 4px;
+}
+.folio th {
+  background: #eeede5;
+  z-index: 1;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.folio th small {
+  white-space: normal;
+  line-height: 1.45;
+  min-width: 115px;
+  max-width: 260px;
+  font-size: 13px;
+  color: #536765;
+}
+.folio td,
+.folio th {
+  border-color: var(--line);
+  padding: 10px 17px;
+}
+.folio tr:hover td {
+  background: #28453f09;
+}
+.folio .preview + .pageStepper {
+  padding-top: 8px;
+}
+.folio .preview + .pageStepper span {
+  margin-right: auto;
+}
+.folioPage p.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.paperList {
+  max-width: 690px;
+  margin: auto;
+}
+.paperList article {
+  padding-bottom: 24px;
+  margin-bottom: 22px;
+  border-bottom: var(--rule);
+}
+.paperCredit {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.paperCredit a {
+  display: inline;
+  font: 600 21px/1.38 var(--serif);
+  color: var(--ink);
+}
+.paperCredit a:hover {
+  color: var(--red);
+}
+.paperCredit svg {
+  display: inline;
+  width: 16px;
+  height: 16px;
+  vertical-align: baseline;
+}
+.paperCredit span {
+  color: var(--red);
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.paperList p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.paperList .boundary {
+  font-size: 15px;
+  color: #445958;
+  border-left: 2px solid #b9462e70;
+  padding: 0 0 0 16px;
+}
+.boundary strong {
+  display: block;
+  font-weight: 600;
+  color: var(--fg);
+}
+.citationTitle {
+  font: italic 16px/1.45 var(--serif);
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .folioSpread {
+    grid-template-columns: 100%;
+    gap: 20px;
+  }
+  .chartColumn {
+    padding: 0;
+  }
+  .askSection {
+    padding: 19px 0 0;
+    border: 0;
+    border-top: var(--rule);
+  }
+  .folioArt {
+    width: 29%;
+  }
+  .folio .folioTitle h2 {
+    font-size: 29px;
+  }
+  .folio .shortTitle h2 {
+    font-size: 23px;
+  }
+  .folioTitle {
+    min-height: 0;
+  }
+  .folioTitle.shortTitle {
+    display: block;
+  }
+  .shortTitle .folioFacts {
+    justify-content: start;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 615px) {
+  dialog:has(.folio) {
+    --gutter: 20px;
+    width: 100%;
+    max-height: 94dvh;
+    margin: auto auto 0;
+    border-radius: 16px 16px 0 0;
+  }
+  .dialogBody:has(.folio) > .close {
+    margin-right: 7px;
+  }
+  .folioBar {
+    padding-right: 44px;
+  }
+  .folioTabs {
+    gap: clamp(12px, 4.5vw, 25px);
+  }
+  .folioTabs button span {
+    display: none;
+  }
+  .folioTabs sup {
+    display: none;
+  }
+  .folioTitle {
+    padding: 22px 0 19px;
+  }
+  .folioTitle:not(.shortTitle) h2,
+  .folioTitle:not(.shortTitle) .folioFacts,
+  .folioKicker {
+    max-width: 72%;
+  }
+  .folioKicker {
+    font-size: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .folioKicker i {
+    width: 12px;
+  }
+  .folioKicker span {
+    font-size: 14px;
+  }
+  .folioArt {
+    top: 12px;
+    width: 27%;
+    transform: none;
+  }
+  .folioLead {
+    font-size: 16px;
+    line-height: 1.82;
+    margin-top: 14px;
+  }
+  .folioFacts {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .folioPage {
+    padding: 19px 0;
+  }
+  .chartInk {
+    height: 120px;
+    margin: 16px 26px 0 48px;
+  }
+  .archiveChart figcaption b {
+    font-size: 14px;
+  }
+  .archiveChart figcaption span {
+    font-size: 12px;
+  }
+  .folio .endActions {
+    gap: 12px;
+  }
+  .folio .textlink,
+  .folio summary {
+    font-size: 13px;
+  }
+  .folioLead {
+    text-wrap: pretty;
+  }
+  .folioKicker {
+    letter-spacing: 0;
+  }
+  .folioTitle:not(.shortTitle) {
+    min-height: 160px;
+  }
+  .tableInfo {
+    align-items: start;
+    flex-direction: column;
+  }
+  .paperCredit {
+    align-items: start;
+  }
+  .paperList p {
+    font-size: 16px;
+  }
+  .paperCredit a {
+    font-size: 18px;
+  }
+}
+@media (max-width: 365px) {
+  dialog:has(.folio) {
+    --gutter: 15px;
+  }
+  .folioTabs {
+    gap: 10px;
+  }
+  .folioTabs button {
+    font-size: 13px;
+  }
+  .chartTick,
+  .chartRule i {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folioPage,
+  .askSection h3 {
+    animation: revealInk 0.32s var(--settle) backwards;
+  }
+  .folioArt .plate img {
+    animation: unveilPlate 0.6s var(--settle) backwards;
+  }
+  .folioTabs [aria-pressed="true"]:after {
+    animation: leaderLine 0.28s var(--settle);
+  }
+  .folio summary svg {
+    transition: transform 0.24s var(--settle);
+  }
+}
+.folio .backgroundText {
+  margin: 4px 0 12px;
+}
+.folio .backgroundText summary {
+  color: var(--ink);
+}
+.folio .paperList .pendingStudy {
+  margin: 12px 0 0;
+}

@@ -119,89 +119,6 @@
   margin: 12px 0 14px;
 }
 
-.fieldChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-  padding-top: 2px;
-}
-.fieldChip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: #f1f4f0;
-  border: 1px solid #dfe5de;
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-.fieldChip code {
-  font-family: var(--mono);
-  color: var(--ink);
-  font-size: 12px;
-}
-.fieldChip em {
-  font-style: normal;
-  color: #556058;
-}
-
-/* Study conclusion badge & custom user question box in DataModal */
-.study {
-  padding: 10px 13px;
-  margin: 8px 0;
-  border-radius: 8px;
-  background: #f6f8f5;
-  border: 1px solid #e3e8e2;
-}
-.profile .study p.studyFinding {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #29322d;
-}
-.findingTag {
-  display: inline-block;
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink);
-  background: #e3eee8;
-  padding: 1px 7px;
-  border-radius: 4px;
-  margin-right: 7px;
-  vertical-align: 1px;
-}
-
-.profileTask h4 {
-  font-size: 16px;
-  margin: 0 0 5px;
-  color: var(--fg);
-}
-.profileTask p.hint {
-  margin: 0 0 11px;
-  font-size: 13.5px;
-  color: #59635d;
-}
-.customQuestionInput {
-  width: 100%;
-  height: 40px;
-  padding: 0 13px;
-  border-radius: 7px;
-  border: 1px solid #d4dcd5;
-  background: #ffffff;
-  font-size: 14px;
-  color: var(--fg);
-}
-.customQuestionInput:focus {
-  outline: none;
-  border-color: #4c7f6c;
-  box-shadow: 0 0 0 2px rgba(28, 80, 62, 0.1);
-}
-.customQuestionInput::placeholder {
-  color: #848d87;
-}
-
 /* Responsive card catalog & sort bar */
 .mobileSort {
   display: none;
@@ -270,16 +187,12 @@
 
 
 
-.profile .studyTitle, .profile .studyScope, .questionText {
+.questionText {
   overflow-wrap: anywhere;
   color: #46554d;
   font-size: 14px;
   line-height: 1.65;
 }
-.profile .studyTitle { margin: 8px 0; font-style: italic; }
-.profile .studyScope { border-top: 1px solid #d5e1d7; padding-top: 8px; margin: 8px 0 2px; }
-.studyScope strong { color: var(--ink); display: block; }
-.profile .study p.studyFinding, .profileTask .customQuestionInput { font-size: 16px; }
 .pendingStudy { font-size: 14px; color: #785423; overflow-wrap: anywhere; }
 .cardStudy .studyLine { overflow-wrap: anywhere; font-size: 14px; }
 .cardStudy .studyBadge { font-size: 14px; }
