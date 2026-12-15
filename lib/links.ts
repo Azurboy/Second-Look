@@ -15,7 +15,7 @@ export const repository =
 const serviceOrigin = (
   envVar("VITE_SECOND_LOOK_ORIGIN") ||
   envVar("SECOND_LOOK_ORIGIN") ||
-  "http://localhost:8978"
+  "https://second-look.azurboy.workers.dev"
 ).replace(/\/+$/, "");
 
 export const pagesOrigin = (

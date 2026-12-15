@@ -4,7 +4,7 @@ const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const archive = require("../public/data/catalog.json");
-const service = process.env.SECOND_LOOK_ORIGIN || "http://localhost:8978";
+const service = process.env.SECOND_LOOK_ORIGIN || "https://second-look.azurboy.workers.dev";
 const pages = process.env.SECOND_LOOK_PAGES_URL || "https://azurboy.github.io/Second-Look";
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const read = url => execFileSync("curl", ["--fail", "--silent", "--show-error", "--max-time", "35",

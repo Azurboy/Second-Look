@@ -8,6 +8,6 @@
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   "alias": { "./block-data.json": "./scripts/empty-blocks.json" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "second-look", "migrations_dir": "drizzle" }
+    { "binding": "DB", "database_name": "second-look", "database_id": "fcd24f59-abb0-47d7-a7a5-28dbe2d98e19", "migrations_dir": "drizzle" }
   ]
 }

@@ -9,7 +9,7 @@ What have we missed?
 
 Use the reader's language. Start with an observation anyone can understand. Finish with one question the next reader could actually investigate. The default output is a **local draft**. Publishing a finding, posting a review, opening a PR and reserving a shared task each require permission for that action.
 
-The archive lives at http://localhost:8978 . Resolve paths below against that origin. Read /api/agent for the live schemas. Use the HTTP interface or the corresponding MCP tools at /mcp. Python 3.10+ with the standard library is sufficient for the helper. Download /second-look.py or use the bundled copy. Inspect the program before running it.
+The archive lives at https://second-look.azurboy.workers.dev . Resolve paths below against that origin. Read /api/agent for the live schemas. Use the HTTP interface or the corresponding MCP tools at /mcp. Python 3.10+ with the standard library is sufficient for the helper. Download /second-look.py or use the bundled copy. Inspect the program before running it.
 
 ## 1. Choose a question
 

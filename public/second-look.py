@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.error import HTTPError
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 
-BASE = os.getenv('SECOND_LOOK_BASE', 'http://localhost:8978').rstrip('/')
+BASE = os.getenv('SECOND_LOOK_BASE', 'https://second-look.azurboy.workers.dev').rstrip('/')
 LANES = ('question', 'slice', 'stress')
 KIND_ALIASES = {
     '探索发现': '探索发现', 'discovery': '探索发现', 'exploration': '探索发现',
