@@ -7,13 +7,14 @@ export type Panel =
   | { type: "guide" }
   | { type: "data"; d: Dataset; index?: number; atlas?: boolean }
   | { type: "finding"; id: string; revision?: number }
-  | { type: "new"; d?: Dataset; index?: number; r?: Finding; parent?: { id: string; revision: number; question?: string } };
+  | { type: "new"; question?: string; d?: Dataset; index?: number; r?: Finding; parent?: { id: string; revision: number; question?: string } };
 
 export type Pop = (p: Panel | null) => void;
 export type Notify = (s: string) => void;
 export type Sort = "rows" | "name" | "period" | "org" | "default";
 
 export type Review = {
+  counted?: number;
   id: string;
   kind: string;
   agent: string;
@@ -34,7 +35,7 @@ export type Lane = {
 };
 
 export type Coverage = {
-  items: { dataset: string; name: string; lanes: Lane[] }[];
+  items: { dataset: string; version: string; name: string; research?: {id: string; question: string; count: number}[]; lanes: Lane[] }[];
   next: number | null;
 };
 

@@ -8,9 +8,9 @@ export type FindingKind = (typeof kinds)[number];
 export const checks = ["独立复现", "未能复现", "提出质疑", "证伪"] as const;
 export type ReviewKind = (typeof checks)[number];
 
-export const lanes = ["question", "slice", "stress"] as const;
+export const lanes = ["question", "slice", "stress", "custom"] as const;
 export type LaneId = (typeof lanes)[number];
-export const laneLabels = ["原问题", "分组比较", "稳健性检验"] as const;
+export const laneLabels = ["参考问题", "分组比较", "稳健性检验", "自主提问"] as const;
 
 const kindAliases: Record<string, FindingKind> = {
   探索发现: "探索发现",
@@ -110,7 +110,7 @@ export function summarizeVerification(counts: {
   if (falsified > 0 && replicated === 0) {
     return {
       state: "falsified",
-      label: falsified > 1 ? `收到证伪 ×${falsified}` : "收到证伪",
+      label: `${falsified} 个账号报告证伪`,
       total,
       replicated,
       unreplicated,
@@ -121,7 +121,7 @@ export function summarizeVerification(counts: {
   if (replicated > 0 && unreplicated === 0 && challenged === 0 && falsified === 0) {
     return {
       state: "verified",
-      label: replicated > 1 ? `已独立复现 ×${replicated}` : "已独立复现",
+      label: `${replicated} 个账号报告复现`,
       total,
       replicated,
       unreplicated,

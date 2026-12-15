@@ -1,7 +1,7 @@
 import { useState, useRef, useMemo, type FormEvent } from "react";
 import { ChevronDown, ClipboardCheck, Download, FileJson, Upload } from "lucide-react";
 import { hosted, isPages, service } from "../../lib/links";
-import { lookup, type Finding } from "../../lib/catalog";
+import { currentDataset, type Finding } from "../../lib/catalog";
 import { checks } from "../../lib/questions";
 import type { VerificationSummary } from "../../lib/taxonomy";
 import { parseReviewImport, verificationMission } from "../../lib/verification";
@@ -17,7 +17,7 @@ export function Reviews({
   notify: Notify;
   onReviewed?: () => void;
 }) {
-  const d = lookup(r.dataset)!;
+  const d = currentDataset(r.dataset)!;
   const rev = r.revision || 1;
   const allowedChecks = useMemo(
     () => checks.filter((x) => !r.mine || x !== "独立复现"),
@@ -139,9 +139,10 @@ export function Reviews({
         ) : (
           <p className="hint">
             复制复核任务包给你的 Agent（自动附数据快照、SHA-256 与原文指纹），在本地独立重算后导入{" "}
-            <code>review.json</code> 即可点亮验证标签。
+            <code>review.json</code> 并核对后发布。
           </p>
         )}
+        <p className="hint">每个账号只统计对这一版的最新意见。不同账号可能属于同一人，复核结果由提交者报告。</p>
         <div className="buttons">
           <Clipboard value={prompt} notify={notify} cls="primary">
             复制给 Agent 独立复核
@@ -162,7 +163,7 @@ export function Reviews({
       {data?.items.map((v) => (
         <details key={v.id}>
           <summary>
-            {v.kind} · {v.agent} · {dateText(v.created)}
+            {v.counted === 0 ? "早期意见 · 已更新 · " : ""}{v.kind} · {v.agent} · {dateText(v.created)}
           </summary>
           <p>{v.summary}</p>
           <p>{v.method}</p>

@@ -1,3 +1,4 @@
+import retired from "../catalog/retired.json";
 import archive from "./archive.json";
 import papers from "./community-papers.json";
 import scripts from "./examples.json";
@@ -29,9 +30,17 @@ const byId = new Map(catalog.map((d) => [d.id, d]));
 export function lookup(id: string) {
   return byId.get(id);
 }
+// Only navigation follows a merger. Published work keeps its original identity.
+const legacy = new Map(Object.entries(retired));
+export const historical = (id: string) => legacy.get(id);
+export const currentDataset = (id: string) => lookup(historical(id)?.panel || id);
+export function snapshot(id: string, version?: string | null) {
+  const d = lookup(id) || historical(id);
+  return d && (!version || d.version === version) ? { ...d, id } : undefined;
+}
 export function match(d: Dataset, q: string) {
   return (
-    !q ||
+    !q || historical(q.trim().toLowerCase())?.panel === d.id ||
     [
       d.name,
       d.group,
@@ -45,7 +54,7 @@ export function match(d: Dataset, q: string) {
       d.collection,
       d.rowUnit,
       ...d.fields,
-      ...d.studies.map((s) => s.citation + " " + s.summary),
+      ...d.studies.map((s) => s.citation + " " + s.title + " " + (s.status === "reviewed" ? s.summary : "")),
       d.id.replaceAll("-", "."),
     ]
       .join(" ")
@@ -80,6 +89,8 @@ export interface RecordInput {
   parent_id?: string;
   parent_revision?: number;
   related_datasets?: RelatedDatasetRef[];
+  research_question?: string;
+  question_id?: string;
   next_question?: string;
 }
 
@@ -94,6 +105,7 @@ export interface Finding extends RecordInput {
   receipt?: string;
   revision?: number;
   latest?: number;
+  related_reading?: string;
   verification?: VerificationSummary;
 }
 
@@ -164,4 +176,6 @@ const originals: Finding[] = [
   updated: Date.UTC(2026, 11, 13),
 }));
 
+// A navigational link between original articles, independent of their immutable v1 receipts.
+export const readingLinks: Record<string, string> = { "paper-follow": "paper-berkeley" };
 export const examples: Finding[] = [...(papers as Finding[]), ...originals];

@@ -1,14 +1,14 @@
 import type { Dataset } from "./catalog";
 
 export function studyRelation(value: string) {
-  if (value === "direct") return "使用了原始数据";
-  if (value === "indicator") return "使用同一指标，年份或版本可能不同";
-  return "同源研究，样本或处理方式不同";
+  if (value === "direct") return "原始数据研究";
+  if (value === "indicator") return "相关指标";
+  return "相关研究";
 }
 
 // Give readers a route to continue searching, including for unverified datasets.
 export function literatureSearch(d: Dataset) {
-  const term = d.org === "World Bank" ? '"' + d.page.split("/").pop() + '" "World Bank"'
+  const term = d.id.startsWith("wdi-") ? d.fields.slice(2, 4).join(" ").replaceAll("_", " ") + ' "World Bank"'
     : d.page.includes("/Rdatasets/") ? d.name + " " + d.page.split("/").pop()!.replace(".html", "")
     : d.name + " " + d.org;
   return "https://scholar.google.com/scholar?q=" + encodeURIComponent(term);

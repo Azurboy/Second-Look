@@ -11,6 +11,13 @@ modules["/articles"] = load("app/articles/[id]/route");
 module.exports = async (req, res, next) => {
   try {
     const url = new URL(req.url, "http://127.0.0.1");
+    if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".csv")) {
+      const old = require("./retired.cjs")(null, url.pathname);
+      if (old) {
+        res.writeHead(200, { "Content-Type": "text/csv; charset=utf-8" });
+        return res.end(old);
+      }
+    }
     const route = modules[url.pathname.startsWith("/articles/") ? "/articles" : url.pathname];
     if (!route || !Object.hasOwn(modules, url.pathname.startsWith("/articles/") ? "/articles" : url.pathname))
       return next();

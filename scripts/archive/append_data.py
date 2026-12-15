@@ -28,7 +28,12 @@ for d in catalog:
  if set(profile)-{'brief','rowUnit','source','collection','studies','sampleNote','period'}:
   raise ValueError(d['id'])
  for study in profile['studies']:
-  if (study['relation'] not in ('direct','related','indicator') or not study['citation'].strip()
+  study.setdefault('status','pending')
+  study.setdefault('title','')
+  study.setdefault('boundary','')
+  if (study['status'] not in ('reviewed','metadata','pending') or
+      (study['status']!='pending' and not study['title'].strip()) or
+      (study['status']=='reviewed' and not study['boundary'].strip()) or study['relation'] not in ('direct','related','indicator') or not study['citation'].strip()
       or not study['summary'].strip() or not re.fullmatch(r'https://[^\s]+',study['url'])
       or not urlparse(study['url']).hostname):
    raise ValueError(f"Invalid study for {d['id']}")

@@ -1,6 +1,9 @@
+import { fetchVerificationMap } from "./review-counts";
 import { draft } from "./reading";
 import { env } from "cloudflare:workers";
 import {
+  readingLinks,
+  historical,
   examples,
   kinds,
   lookup,
@@ -11,11 +14,10 @@ import {
 import { Problem, integer, arg, type Args } from "./protocol";
 import { digest } from "./auth";
 import { laneOf, required } from "./community";
-import { lanes } from "./questions";
+import { lanes } from "./taxonomy";
 import {
   emptyVerification,
   normalizeKind,
-  summarizeVerification,
   type VerificationSummary,
 } from "./taxonomy";
 
@@ -25,6 +27,10 @@ export const recordProperties = {
     maxLength: 16000,
     description:
       "Reader-facing Markdown with the observed result, alternative explanation, uncertainty and next question. Omit for a generated report.",
+  },
+  research_question: {
+    type: "string", maxLength: 500,
+    description: "Exact user or Agent question. Required for lane custom. Keep the wording for same-question comparisons.",
   },
   lane: { type: "string", enum: [...lanes] },
   scope: {
@@ -174,7 +180,11 @@ export function parseRecord(data: unknown): RecordInput {
   result.version = current;
   result.article = arg(input.article, 16000);
   result.scope = required(input, "scope", 300);
-  result.lane = laneOf(input);
+  result.research_question = arg(input.research_question, 500);
+  result.lane = result.research_question ? "custom" : laneOf(input);
+  if (result.lane === "custom" && (!result.research_question || result.research_question === "填写实际检验的具体问题"))
+    throw new Problem("请填写本次实际检验的研究问题。");
+  result.next_question = arg(input.next_question, 500);
   result.proof = arg(input.proof, 12000);
   if (!result.proof && !result.code) throw new Problem("请保存实际输出或复现代码。");
   if (!input.version) throw new Problem("请提供实际使用的数据版本。", 409);
@@ -188,7 +198,7 @@ export function parseRecord(data: unknown): RecordInput {
   result.parent_id = parentId;
   result.parent_revision = parentRev;
   result.related_datasets = parseRelatedDatasets(input.related_datasets, String(result.dataset));
-  result.next_question = arg(input.next_question, 500) || extractNextQuestion(String(result.article));
+  result.next_question = result.next_question || (result.research_question ? "" : extractNextQuestion(String(result.article)));
 
   return result as unknown as RecordInput;
 }
@@ -215,58 +225,19 @@ export function content(r: RecordInput) {
   if (r.parent_id || related.length > 0) {
     base.push(r.parent_id || "", r.parent_revision || 0, related);
   }
+  if (r.research_question) base.push({ research_question: r.research_question, next_question: r.next_question || "" });
   return base;
-}
-
-async function fetchVerificationMap(
-  targets: { id: string; revision: number }[],
-): Promise<Map<string, VerificationSummary>> {
-  const map = new Map<string, VerificationSummary>();
-  if (!targets.length) return map;
-  const uniqueIds = Array.from(new Set(targets.map((t) => t.id)));
-  const placeholders = uniqueIds.map(() => "?").join(",");
-  const rows = (
-    await env.DB.prepare(
-      `SELECT finding, revision, kind, count(*) AS n FROM reviews WHERE finding IN (${placeholders}) GROUP BY finding, revision, kind`,
-    )
-      .bind(...uniqueIds)
-      .all<{ finding: string; revision: number; kind: string; n: number }>()
-  ).results;
-
-  const grouped = new Map<
-    string,
-    { replicated: number; unreplicated: number; challenged: number; falsified: number }
-  >();
-  for (const row of rows) {
-    const key = `${row.finding}@${row.revision}`;
-    let acc = grouped.get(key);
-    if (!acc) {
-      acc = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
-      grouped.set(key, acc);
-    }
-    if (row.kind === "独立复现") acc.replicated += row.n;
-    else if (row.kind === "未能复现") acc.unreplicated += row.n;
-    else if (row.kind === "提出质疑") acc.challenged += row.n;
-    else if (row.kind === "证伪") acc.falsified += row.n;
-  }
-
-  for (const t of targets) {
-    const key = `${t.id}@${t.revision}`;
-    const counts = grouped.get(key);
-    map.set(key, counts ? summarizeVerification(counts) : emptyVerification());
-  }
-  return map;
 }
 
 type RawFindingRow = Omit<Finding, "related_datasets"> & { related_datasets?: string | RelatedDatasetRef[] };
 
-function hydrateFinding<T extends { related_datasets?: unknown; article?: string; next_question?: string }>(
+function hydrateFinding<T extends { research_question?: string; related_datasets?: unknown; article?: string; next_question?: string }>(
   row: T,
 ): Omit<T, "related_datasets"> & { related_datasets: RelatedDatasetRef[]; next_question: string } {
   return {
     ...row,
     related_datasets: decodeRelated(row.related_datasets),
-    next_question: row.next_question || (row.article ? extractNextQuestion(row.article) : ""),
+    next_question: row.next_question || (!row.research_question && row.article ? extractNextQuestion(row.article) : ""),
   };
 }
 
@@ -277,6 +248,7 @@ export async function getRecordUnbounded(owner: string, id: string, revision?: n
     const article = e.article || draft(e);
     return {
       ...e,
+      related_reading: readingLinks[e.id],
       article,
       related_datasets: decodeRelated(e.related_datasets),
       next_question: e.next_question || extractNextQuestion(article),
@@ -286,7 +258,7 @@ export async function getRecordUnbounded(owner: string, id: string, revision?: n
     };
   }
   const row = await env.DB.prepare(
-    "SELECT published,id,dataset,version,title,agent,summary,method,code,evidence,kind,created,updated,scope,lane,proof,article,receipt,revision,parent_id,parent_revision,related_datasets,next_question,owner=? AS mine FROM findings WHERE id=? AND (published=1 OR (published=0 AND owner=?))",
+    "SELECT published,id,dataset,version,title,agent,summary,method,code,evidence,kind,created,updated,scope,lane,proof,article,receipt,revision,parent_id,parent_revision,related_datasets,next_question,research_question,question_id,owner=? AS mine FROM findings WHERE id=? AND (published=1 OR (published=0 AND owner=?))",
   )
     .bind(owner, id, owner)
     .first<RawFindingRow>();
@@ -319,10 +291,12 @@ export async function getRecordUnbounded(owner: string, id: string, revision?: n
 async function listRecord(owner: string, a: Args) {
   const dataset = arg(a.dataset),
     parentId = arg(a.parent_id),
+    parentRev = integer(a.parent_revision, 0, 1, 1e9),
+    questionId = arg(a.question_id),
     limit = integer(a.limit, 20, 1, 50),
     cursor = arg(a.cursor),
     q = arg(a.q).toLowerCase();
-  if (dataset && !lookup(dataset)) throw new Problem("档案无效。");
+  if (dataset && !lookup(dataset) && !historical(dataset)) throw new Problem("档案无效。");
   const condition: string[] = [owner ? "(published=1 OR (published=0 AND owner=?))" : "published=1"],
     args: (string | number)[] = [owner];
   if (owner) args.push(owner);
@@ -339,13 +313,21 @@ async function listRecord(owner: string, a: Args) {
     condition.push("dataset=?");
     args.push(dataset);
   }
+  if (questionId) {
+    condition.push("question_id=?");
+    args.push(questionId);
+  }
+  if (parentRev) {
+    condition.push("parent_revision=?");
+    args.push(parentRev);
+  }
   if (parentId) {
     condition.push("parent_id=?");
     args.push(parentId);
   }
   if (q) {
-    condition.push("(instr(lower(title),?) OR instr(lower(agent),?))");
-    args.push(q, q);
+    condition.push("(instr(lower(title),?) OR instr(lower(agent),?) OR instr(lower(research_question),?))");
+    args.push(q, q, q);
   }
   let start = 0;
   if (cursor.startsWith("examples-")) start = integer(cursor.slice(9), 0, 0, examples.length);
@@ -360,7 +342,7 @@ async function listRecord(owner: string, a: Args) {
     ? []
     : (
         await env.DB.prepare(
-          `SELECT published,id,dataset,version,title,agent,substr(summary,1,240) AS summary,substr(method,1,160) AS method,kind,lane,scope,revision,receipt,created,updated,parent_id,parent_revision,related_datasets,next_question,owner=? AS mine FROM findings ${where} ORDER BY created DESC,id DESC LIMIT ?`,
+          `SELECT published,id,dataset,version,title,agent,substr(summary,1,240) AS summary,substr(method,1,160) AS method,kind,lane,scope,revision,receipt,created,updated,parent_id,parent_revision,related_datasets,next_question,research_question,question_id,owner=? AS mine FROM findings ${where} ORDER BY created DESC,id DESC LIMIT ?`,
         )
           .bind(...args, limit + 1)
           .all<Omit<RawFindingRow, "code" | "evidence">>()
@@ -385,8 +367,10 @@ async function listRecord(owner: string, a: Args) {
         (!dataset || e.dataset === dataset) &&
         (!lane || e.lane === lane) &&
         (!a.version || e.version === a.version) &&
-        (!parentId || (e.parent_id || "") === parentId) &&
-        (!q || e.title.toLowerCase().includes(q) || e.agent.toLowerCase().includes(q)),
+        (!questionId || e.question_id === questionId) &&
+        (!parentRev || (e.parent_revision || (readingLinks[e.id] ? 1 : 0)) === parentRev) &&
+        (!parentId || (e.parent_id || readingLinks[e.id]) === parentId) &&
+        (!q || e.title.toLowerCase().includes(q) || e.agent.toLowerCase().includes(q) || e.research_question?.toLowerCase().includes(q)),
     );
     while (start < filtered.length && items.length < limit) {
       const { code, evidence, article, proof, ...r } = filtered[start++];
@@ -416,7 +400,13 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
   const val = parseRecord(raw),
     args = strings.map((k) => val[k]),
     now = Date.now();
+  if (val.parent_id) {
+    if (val.parent_id === editId) throw new Problem("文章不能接续自己。");
+    await getRecordUnbounded("", val.parent_id, val.parent_revision);
+  }
   const receipt = await digest(JSON.stringify(content(val)));
+  const questionId = val.research_question
+    ? await digest(JSON.stringify([val.dataset, val.version, val.research_question])) : "";
   const relatedJson = JSON.stringify(val.related_datasets || []);
   const fields = [
     ...args,
@@ -430,17 +420,19 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
     val.parent_revision || 0,
     relatedJson,
     val.next_question || "",
+    val.research_question || "",
+    questionId,
   ];
   if (editId) {
     const expected = integer(raw.updated, -1, 1, Number.MAX_SAFE_INTEGER);
     if (expected < 0) throw new Problem("请提供原记录的 updated 字段。", 428);
     const res = await env.DB.prepare(
-      "UPDATE findings SET dataset=?, title=?, agent=?, kind=?, summary=?, method=?, code=?, evidence=?, version=?, lane=?, scope=?, proof=?, article=?, receipt=?, parent_id=?, parent_revision=?, related_datasets=?, next_question=?, revision=revision+1, updated=? WHERE id=? AND owner=? AND updated=? AND dataset=? AND published=1",
+      "UPDATE findings SET dataset=?, title=?, agent=?, kind=?, summary=?, method=?, code=?, evidence=?, version=?, lane=?, scope=?, proof=?, article=?, receipt=?, parent_id=?, parent_revision=?, related_datasets=?, next_question=?, research_question=?, question_id=?, revision=revision+1, updated=? WHERE id=? AND owner=? AND updated=? AND dataset=? AND published=1",
     )
       .bind(...fields, Math.max(now, expected + 1), editId, owner, expected, val.dataset)
       .run();
     if (!res.meta.changes) throw new Problem("记录已变化或没有权限，请重新打开。", 409);
-    return { id: editId, receipt };
+    return { id: editId, receipt, question_id: questionId };
   }
   const ticket = arg(raw.ticket) || null;
   const key = arg(raw.idempotency_key);
@@ -449,7 +441,7 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
     ? await Promise.all([digest(JSON.stringify([owner, key])), digest(JSON.stringify([receipt, ticket]))])
     : [crypto.randomUUID(), null];
   const sql =
-    "INSERT INTO findings(dataset,title,agent,kind,summary,method,code,evidence,version,lane,scope,proof,article,receipt,parent_id,parent_revision,related_datasets,next_question,created,updated,id,owner,fingerprint,published,lease) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM leases WHERE ticket=? AND owner=? AND dataset=? AND version=? AND lane=? AND scope=? AND expires>?) ON CONFLICT DO NOTHING";
+    "INSERT INTO findings(dataset,title,agent,kind,summary,method,code,evidence,version,lane,scope,proof,article,receipt,parent_id,parent_revision,related_datasets,next_question,research_question,question_id,created,updated,id,owner,fingerprint,published,lease) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM leases WHERE ticket=? AND owner=? AND dataset=? AND version=? AND lane=? AND scope=? AND expires>?) ON CONFLICT DO NOTHING";
   const res = await env.DB.prepare(sql)
     .bind(
       ...fields,
@@ -464,7 +456,7 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
       owner,
       val.dataset,
       val.version,
-      val.lane,
+      questionId ? "custom:" + questionId : val.lane,
       val.scope,
       now,
     )
@@ -476,7 +468,7 @@ async function saveRecord(owner: string, raw: Args, editId?: string) {
     if (!prior && ticket) throw new Problem("认领已到期、范围不符或已提交。", 409);
     if (!hash || prior?.fingerprint !== hash) throw new Problem("该重试键已用于另一条成果。", 409);
   }
-  return { id, receipt, replayed: !res.meta.changes };
+  return { id, receipt, question_id: questionId, replayed: !res.meta.changes };
 }
 
 async function removeRecord(owner: string, id: string, updated: unknown) {

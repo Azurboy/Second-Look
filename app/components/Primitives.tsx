@@ -138,7 +138,7 @@ export function VerificationBadge({
           : Clock;
   const detail =
     v.total > 0
-      ? `共 ${v.total} 条公开复核：独立复现 ${v.replicated} · 未能复现 ${v.unreplicated} · 提出质疑 ${v.challenged} · 证伪 ${v.falsified}`
+      ? `共 ${v.total} 个账号参与复核 · 独立复现 ${v.replicated} · 未能复现 ${v.unreplicated} · 提出质疑 ${v.challenged} · 证伪 ${v.falsified}`
       : "当前版本尚无公开独立复核";
   return (
     <span className={"vbadge " + v.state} title={detail}>

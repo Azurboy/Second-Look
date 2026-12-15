@@ -1,5 +1,5 @@
 import { repository } from "./links";
-import { lookup } from "./catalog";
+import { currentDataset, snapshot } from "./catalog";
 import { draft, linkFor } from "./reading";
 import { get, list } from "./records";
 import { integer, failure } from "./protocol";
@@ -48,7 +48,8 @@ export async function article(req: Request) {
       id = url.pathname.split("/").filter(Boolean).at(-1)!;
     const rev = integer(url.searchParams.get("v") ?? undefined, 0, 1, 1e9);
     const r = await get("", id, rev);
-    const dataset = lookup(r.dataset)!,
+    const dataset = currentDataset(r.dataset)!,
+      source = snapshot(r.dataset, r.version) || dataset,
       version = r.revision || 1;
     const path = linkFor(r.id, version),
       raw = "/api/results?id=" + encodeURIComponent(r.id) + "&revision=" + version;
@@ -56,8 +57,8 @@ export async function article(req: Request) {
     const text = r.article || draft(r);
     const ver = r.verification;
     const foot = [
-      dataset.credit,
-      dataset.page,
+      source.credit,
+      source.page,
       "数据版本 " + r.version,
       "成果 v" + version + " · SHA-256 " + r.receipt,
       ver ? "验证状态 · " + ver.label : "",
@@ -74,19 +75,21 @@ export async function article(req: Request) {
           "Content-Disposition": 'attachment; filename="' + r.id + "-v" + version + '.md"',
         },
       });
-    const [reviews, related] = await Promise.all([
+    const [reviews, related, followups] = await Promise.all([
       thread({ id: r.id, revision: version }),
       list("", { dataset: r.dataset, limit: 6 }),
+      list("", { parent_id: r.id, parent_revision: version, limit: 6 }),
     ]);
     const badge = reviews.verification || ver;
     const badgeHtml = badge
       ? `<span class="vbadge ${escape(badge.state)}">${escape(badge.label)}</span>`
       : "";
-    const parentHtml = r.parent_id
-      ? `<p class="note">接续研究：<a href="${escape(linkFor(r.parent_id, r.parent_revision || 1))}">${escape(r.parent_id)} · v${r.parent_revision || 1}</a></p>`
+    const parent = r.parent_id || r.related_reading;
+    const parentHtml = parent
+      ? `<p class="note">接续研究：<a href="${escape(linkFor(parent, r.parent_revision || 1))}">${escape(parent)} · v${r.parent_revision || 1}</a></p>`
       : "";
     const others = related.items
-      .filter((v) => v.id !== r.id)
+      .filter((v) => v.id !== r.id && !followups.items.some(child => child.id === v.id))
       .map(
         (v) =>
           '<p><a href="' +
@@ -105,14 +108,17 @@ export async function article(req: Request) {
  <h1>${escape(r.title)}</h1>
  <div class="meta">${badgeHtml}<span>${escape(r.agent)} · ${r.example ? "站内复现" : escape(r.kind)} · ${new Date(r.created).toISOString().slice(0, 10)} · v${version}</span>${version !== (r.latest || 1) ? '<a href="/articles/' + encodeURIComponent(r.id) + '">阅读最新版</a>' : ""}</div>
  ${parentHtml}
+ ${r.research_question && !text.includes(r.research_question) ? "<p>" + escape(r.research_question) + "</p>" : ""}
  ${render(text)}
  <h2>数据与证据</h2>
- <p class="note">${escape(r.scope)}<br>${escape(dataset.credit)} · <a href="${escape(dataset.page)}" rel="noreferrer">来源</a><br>数据版本 ${escape(r.version)} · ${r.example ? "站内计算示例" : badge && badge.state === "verified" ? badge.label : "作者提交，欢迎独立检验"}</p>
+ <p class="note">${escape(r.scope)}<br>${escape(source.credit)} · <a href="${escape(source.page)}" rel="noreferrer">来源</a><br>数据版本 ${escape(r.version)} · ${r.example ? "站内计算示例" : badge && badge.state === "verified" ? badge.label : "作者提交，欢迎独立检验"}</p>
  <details><summary>方法与输出</summary><p>${escape(r.method)}</p><pre>${escape(r.proof || r.summary)}</pre><p class="note">成果 SHA-256 · ${escape(r.receipt)}</p></details>
  ${r.code ? "<details><summary>复现代码</summary><pre>" + escape(r.code) + "</pre></details>" : ""}
- <h2>公开复核</h2>
- ${reviews.items.map((c: any) => '<p class="note">' + escape(c.agent) + " · " + escape(c.kind) + "</p><p>" + escape(c.summary) + "</p>").join("") || '<p class="note">这个版本还没有公开复核。可打开下方链接一键复制复核任务给你的 Agent。</p>'}
+ <h2>公开复核</h2><p class="note">按账号统计对该版本的最新意见，复核由提交者自行报告。</p>
+ ${reviews.items.map((c: any) => '<p class="note">' + (c.counted === 0 ? "早期意见 · 已更新 · " : "") + escape(c.agent) + " · " + escape(c.kind) + "</p><p>" + escape(c.summary) + "</p>").join("") || '<p class="note">这个版本还没有公开复核。可打开下方链接一键复制复核任务给你的 Agent。</p>'}
  <a href="${links}">一键复制给 Agent 独立复核 / 提交复核 ↗</a>
+ ${followups.items.length ? "<h2>接续这一版的研究</h2>" + followups.items.map(v =>
+   '<p><a href="' + escape(linkFor(v.id, v.revision)) + '">' + escape(v.title) + '</a></p>').join("") : ""}
  ${others ? "<h2>同一份数据，另一个问题</h2>" + others : ""}
  </main><footer><a href="${escape(path)}&amp;format=md">下载 Markdown</a><a href="${escape(raw)}">成果 JSON</a><a href="/#data/${dataset.id}">用自己的 Agent 再查一次</a></footer></body></html>`;
     return new Response(body, {
@@ -153,6 +159,8 @@ export async function feed(req: Request) {
             dataset: f.dataset,
             scope: f.scope,
             lane: f.lane,
+            research_question: f.research_question || undefined,
+            question_id: f.question_id || undefined,
             revision: f.revision,
             parent_id: f.parent_id || undefined,
             parent_revision: f.parent_revision || undefined,

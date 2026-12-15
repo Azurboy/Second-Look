@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { ChevronRight, RefreshCw } from "lucide-react";
-import { lookup } from "../../lib/catalog";
+import { currentDataset, historical, lookup } from "../../lib/catalog";
 import { call, dateText, type Pop, type ShortFinding } from "../client";
 import { Plate, VerificationBadge } from "./Primitives";
 
@@ -12,12 +12,16 @@ export function Results({
   q = "",
   dataset = "",
   lane = "",
+  questionId = "",
+  parent,
   showFilters = false,
 }: {
   open: Pop;
   lane?: string;
   q?: string;
   dataset?: string;
+  questionId?: string;
+  parent?: { id: string; revision: number };
   showFilters?: boolean;
 }) {
   const [rows, setRows] = useState<ShortFinding[]>([]),
@@ -35,6 +39,8 @@ export function Results({
       q,
       lane,
       limit: "20",
+      ...(questionId ? { question_id: questionId } : {}),
+      ...(parent ? { parent_id: parent.id, parent_revision: String(parent.revision) } : {}),
       ...(dataset && lane ? { version: lookup(dataset)!.version } : {}),
     });
     if (cursor) params.set("cursor", cursor);
@@ -61,7 +67,7 @@ export function Results({
       clearTimeout(timer);
       abort.abort();
     };
-  }, [cursor, dataset, lane, q, stamp]);
+  }, [cursor, dataset, lane, q, stamp, questionId, parent?.id, parent?.revision]);
 
   const visible = useMemo(() => {
     if (!showFilters || pill === "all") return rows;
@@ -75,14 +81,16 @@ export function Results({
     });
   }, [rows, pill, showFilters]);
 
+  if (parent && !busy && !error && !rows.length) return null;
   return (
     <div>
+      {parent && !!rows.length && <h4>接续这一版的研究</h4>}
       {showFilters && rows.length > 0 && (
         <div className="filterPills" role="group" aria-label="验证状态筛选">
           {(
             [
               ["all", "全部成果"],
-              ["verified", "已独立复现"],
+              ["verified", "有复现报告"],
               ["contested", "存在质疑 / 证伪"],
               ["unverified", "待独立复核"],
               ["negative", "阴性结果"],
@@ -96,11 +104,12 @@ export function Results({
       )}
       <div className="findings">
         {visible.map((r) => {
-          const d = lookup(r.dataset)!;
+          const d = currentDataset(r.dataset);
           return (
             <button className="result" key={r.id} onClick={() => open({ type: "finding", id: r.id })}>
-              {!dataset && <Plate d={d} />}
+              {!dataset && d && <Plate d={d} />}
               <span className="resultContent">
+                {r.research_question && !questionId && <small className="questionText">{r.research_question}</small>}
                 <strong>{r.title}</strong>
                 <span>{r.summary}</span>
                 {dataset && (
@@ -112,7 +121,7 @@ export function Results({
                   <em>{r.published === 0 ? "私人记录" : r.example ? "站内复现" : r.kind}</em>
                   {r.published !== 0 && <VerificationBadge v={r.verification} />}
                   <span>
-                    {!dataset && d.name + " · "}
+                    {!dataset && (historical(r.dataset)?.name || d?.name || r.dataset) + " · "}
                     {r.agent} · {dateText(r.created)}
                   </span>
                 </span>

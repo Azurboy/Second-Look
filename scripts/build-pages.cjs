@@ -5,6 +5,7 @@ const { load } = require("./sqlite.cjs");
 const { parseCSV } = load("lib/csv");
 
 const out = "dist-pages";
+require("./retired.cjs")(out);
 const index = out + "/index.html";
 const home = fs.readFileSync(index, "utf8");
 assert.ok(home.includes("/Second-Look/assets/"), "Use npm run pages for the GitHub project URL");

@@ -1,6 +1,6 @@
 import type { Dataset } from "./catalog";
 export const lanes = ["question", "slice", "stress"] as const;
-export const labels = ["原问题", "分组比较", "稳健性检验"];
+export const labels = ["参考问题", "分组比较", "稳健性检验"];
 export const checks = ["独立复现", "未能复现", "提出质疑", "证伪"] as const;
 export function questions(d: Dataset) {
   const name = d.name,

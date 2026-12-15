@@ -13,12 +13,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { asset, hosted, isPages, service } from "../../lib/links";
-import { lookup, type Finding } from "../../lib/catalog";
+import { currentDataset, snapshot, lookup, type Finding } from "../../lib/catalog";
 import { lanes } from "../../lib/questions";
 import { linkFor } from "../../lib/reading";
 import { verificationMission } from "../../lib/verification";
 import { call, download, exportRecord, useDetail, type Notify, type Pop } from "../client";
 import { Byline, Clipboard } from "./Primitives";
+import { Results } from "./ResultsList";
 import { Reviews } from "./ReviewsSection";
 
 export function FindingPanel({
@@ -36,11 +37,14 @@ export function FindingPanel({
 }) {
   const [deleting, confirm] = useState(false),
     [busy, wait] = useState(false);
-  const d = lookup(r.dataset)!;
+  const d = currentDataset(r.dataset);
+  const source = snapshot(r.dataset, r.version);
   const verifyPrompt = useMemo(
-    () => verificationMission(r, d, isPages ? service : location.origin),
+    () => d ? verificationMission(r, d, isPages ? service : location.origin) : "",
     [r, d],
   );
+  if (!d || !source) return <div className="pad"><h2 id="modal-title">{r.title}</h2>
+    <p>{r.summary}</p><p>该数据版本暂不可用，已暂停生成复核任务。</p></div>;
   const laneIdx = Math.max(0, lanes.indexOf((r.lane || "question") as (typeof lanes)[number]));
 
   async function remove() {
@@ -59,7 +63,7 @@ export function FindingPanel({
       <div className="lineageRow">
         <button className="textlink" onClick={() => open({ type: "data", d })}>
           <Database />
-          {d.name}
+          {source.id === d.id ? d.name : source.name + " · 查看合并面板"}
         </button>
         {r.related_datasets?.map((rel) => {
           const rd = lookup(rel.dataset);
@@ -71,18 +75,19 @@ export function FindingPanel({
         })}
       </div>
       <h2 id="modal-title">{r.title}</h2>
+      {r.research_question && <p className="questionText">{r.research_question}</p>}
       <Byline r={r} showUnverified />
 
-      {r.parent_id && (
+      {(r.parent_id || r.related_reading) && (
         <div className="lineageBox">
           <div className="lineageRow">
             <GitBranch />
             <span>接续前序研究：</span>
             <button
               className="textlink"
-              onClick={() => open({ type: "finding", id: r.parent_id!, revision: r.parent_revision || 1 })}
+              onClick={() => open({ type: "finding", id: (r.parent_id || r.related_reading)!, revision: r.parent_revision || 1 })}
             >
-              {r.parent_id} · v{r.parent_revision || 1}
+              {r.parent_id || r.related_reading} · v{r.parent_revision || 1}
             </button>
           </div>
         </div>
@@ -161,6 +166,7 @@ export function FindingPanel({
         </>
       )}
 
+      {r.published !== 0 && <Results parent={{ id: r.id, revision: r.revision || 1 }} open={open} />}
       {r.next_question && r.published !== 0 && (
         <div className="lineageBox">
           <strong>留给下一位研究者的问题</strong>
@@ -194,11 +200,11 @@ export function FindingPanel({
         {r.example
           ? "基于随附样本实际运行的站内示例，可用 Python 3 复现。"
           : r.verification?.state === "verified"
-            ? `该版本已有 ${r.verification.replicated} 次公开独立复现记录；运行他人代码前仍请自行审阅。`
+            ? `该版本已有 ${r.verification.replicated} 个账号报告复现；运行他人代码前仍请自行审阅。`
             : "此成果由提交者提供，欢迎用自己的 Agent 独立重算并提交复核。运行代码前请先检查。"}
       </p>
       <div className="buttons">
-        <a className="secondary" href={asset(d.file)} download={d.id + ".csv"}>
+        <a className="secondary" href={asset(source.file)} download={source.id + ".csv"}>
           <Download />
           下载全表
         </a>
@@ -211,7 +217,7 @@ export function FindingPanel({
         </button>
         {r.mine && r.latest === r.revision && (
           <>
-            {r.published !== 0 && (
+            {r.published !== 0 && d.id === r.dataset && (
               <button className="secondary" onClick={() => open({ type: "new", d, r })}>
                 <PenLine />
                 修订

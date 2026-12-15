@@ -1,0 +1,2417 @@
+{
+  "is-rrs-pasg-km": {
+    "panel": "wdi-transport",
+    "field": "rail_passenger_mkm",
+    "name": "铁路客运周转量",
+    "version": "e792ec1b77e4",
+    "sha256": "e792ec1b77e49118c22faf41236af86d4eaeaaa8df1301f79d101177a7132755",
+    "file": "/data/is-rrs-pasg-km.e792ec1b77e4.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百万人千米"
+    ],
+    "coverage": "107 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.RRS.PASG.KM · Railways, passengers carried (million passenger-km) · Railisa Database (UIC), International Union of Railways (UIC), uri: https://uic-stats.uic.org/select/;\nOECD Statistics, Organisation for Economic Co-operation and Development (OECD)",
+    "page": "https://data.worldbank.org/indicator/IS.RRS.PASG.KM"
+  },
+  "sp-urb-totl-in-zs": {
+    "panel": "wdi-urbanization",
+    "field": "urban_share",
+    "name": "城镇化率",
+    "version": "5d7ddb3496dd",
+    "sha256": "5d7ddb3496dd4c0defa00d550a7a7d29458bc92847213b31d6e1ece04ccaa796",
+    "file": "/data/sp-urb-totl-in-zs.5d7ddb3496dd.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总人口的百分比"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.URB.TOTL.IN.ZS · Urban population (% of total population) · World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+    "page": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "it-net-user-zs": {
+    "panel": "wdi-telecom",
+    "field": "internet_users_pct",
+    "name": "互联网使用率",
+    "version": "3a7d5e63ec87",
+    "sha256": "3a7d5e63ec87a913d07ff90df93167befefa218c0febddc3698d8bbeed16524a",
+    "file": "/data/it-net-user-zs.3a7d5e63ec87.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占人口的百分比"
+    ],
+    "coverage": "213 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IT.NET.USER.ZS · Individuals using the Internet (% of population) · World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+    "page": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "ag-yld-crel-kg": {
+    "panel": "wdi-agriculture",
+    "field": "cereal_yield_kgha",
+    "name": "谷物单产",
+    "version": "a8b23177ae00",
+    "sha256": "a8b23177ae001a1f577a4a5331f92414764eb40337b0b0fcc7a9a4b8d61ecbaa",
+    "file": "/data/ag-yld-crel-kg.a8b23177ae00.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每公顷千克"
+    ],
+    "coverage": "181 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.YLD.CREL.KG · Cereal yield (kg per hectare) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG"
+  },
+  "carbon": {
+    "panel": "greenhouse-gases",
+    "field": "",
+    "name": "大气二氧化碳浓度",
+    "version": "2cfc14a547e4",
+    "sha256": "2cfc14a547e487992977e5178550664e9c8eadea4249cc71ec8eb534e8862077",
+    "file": "/data/carbon.2cfc14a547e4.csv",
+    "fields": [
+      "year",
+      "co2_ppm",
+      "uncertainty"
+    ],
+    "units": [
+      "年份",
+      "二氧化碳年均浓度，ppm",
+      "年均浓度不确定度，ppm"
+    ],
+    "coverage": "67 年",
+    "rowUnit": "一年的平均浓度",
+    "caution": "2022 年火山喷发后，一段时间由附近的冒纳凯阿观测站补测。年均值可能随校准更新。",
+    "credit": "NOAA Global Monitoring Laboratory & Scripps Institution of Oceanography · Mauna Loa annual mean CO₂",
+    "page": "https://gml.noaa.gov/ccgg/trends/"
+  },
+  "methane": {
+    "panel": "greenhouse-gases",
+    "field": "",
+    "name": "全球大气甲烷",
+    "version": "cd02dfda1fed",
+    "sha256": "cd02dfda1fed94338ebd14393a56db6a365c775be8605e7ebffcfb718ac0ebbd",
+    "file": "/data/methane.cd02dfda1fed.csv",
+    "fields": [
+      "year",
+      "mean",
+      "error"
+    ],
+    "units": [
+      "年份",
+      "干空气摩尔分数，ppb",
+      "不确定度，ppb"
+    ],
+    "coverage": "42 年",
+    "rowUnit": "一年的全球甲烷平均浓度",
+    "caution": "最近年份可能修订。请区分浓度和排放量。",
+    "credit": "NOAA Global Monitoring Laboratory, Global Greenhouse Gas Reference Network",
+    "page": "https://gml.noaa.gov/ccgg/trends/"
+  },
+  "nitrous": {
+    "panel": "greenhouse-gases",
+    "field": "",
+    "name": "大气氧化亚氮",
+    "version": "ea17582cfc9c",
+    "sha256": "ea17582cfc9cdf96b81222e3b4d0872789418a2816b037f1f0d6ad8954653e61",
+    "file": "/data/nitrous.ea17582cfc9c.csv",
+    "fields": [
+      "year",
+      "mean",
+      "error"
+    ],
+    "units": [
+      "年份",
+      "干空气摩尔分数，ppb",
+      "不确定度，ppb"
+    ],
+    "coverage": "25 年",
+    "rowUnit": "一年的全球氧化亚氮平均浓度",
+    "caution": "最近年份可能修订。请区分浓度和排放量。",
+    "credit": "NOAA Global Monitoring Laboratory, Global Greenhouse Gas Reference Network",
+    "page": "https://gml.noaa.gov/ccgg/trends/"
+  },
+  "sf6": {
+    "panel": "greenhouse-gases",
+    "field": "",
+    "name": "大气六氟化硫",
+    "version": "2184fbb288d4",
+    "sha256": "2184fbb288d4f7eeccd7136b0fa6d7ab976b7ba0875baab976b2af2c77a1e428",
+    "file": "/data/sf6.2184fbb288d4.csv",
+    "fields": [
+      "year",
+      "mean",
+      "error"
+    ],
+    "units": [
+      "年份",
+      "干空气摩尔分数，ppt",
+      "不确定度，ppt"
+    ],
+    "coverage": "28 年",
+    "rowUnit": "一年的全球六氟化硫平均浓度",
+    "caution": "最近年份可能修订。请区分浓度和排放量。",
+    "credit": "NOAA Global Monitoring Laboratory, Global Greenhouse Gas Reference Network",
+    "page": "https://gml.noaa.gov/ccgg/trends/"
+  },
+  "nina34-index": {
+    "panel": "enso-pacific",
+    "field": "",
+    "name": "赤道太平洋海温距平",
+    "version": "6a4cf195909a",
+    "sha256": "6a4cf195909a33d803f65c4dbd5b0d5fb570db235c6fcf7d30639b3011bb16ea",
+    "file": "/data/nina34-index.6a4cf195909a.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "海温距平，°C"
+    ],
+    "coverage": "947 个月",
+    "rowUnit": "一个月的海温异常值",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · nina34.anom · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "pdo-index": {
+    "panel": "enso-pacific",
+    "field": "",
+    "name": "太平洋年代际振荡",
+    "version": "a0578967085e",
+    "sha256": "a0578967085e9607747b3dd8fc3767a02c23b5e6e7e7e8604304ee9365cc2512",
+    "file": "/data/pdo-index.a0578967085e.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "932 个月",
+    "rowUnit": "一个月的振荡指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · pdo · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "tna-index": {
+    "panel": "atlantic-warm-pool",
+    "field": "",
+    "name": "热带北大西洋海温距平",
+    "version": "97a83cb3de47",
+    "sha256": "97a83cb3de47974516a48eb8d646b3fb1741a1a5db1276a988ef78ce8e66a45f",
+    "file": "/data/tna-index.97a83cb3de47.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "海温距平，°C"
+    ],
+    "coverage": "945 个月",
+    "rowUnit": "一个月的北部海温距平",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · tna · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "tsa-index": {
+    "panel": "atlantic-warm-pool",
+    "field": "",
+    "name": "热带南大西洋海温距平",
+    "version": "009583f79300",
+    "sha256": "009583f7930016a65279f534cb79b221db718f489993c9acfd61fe56b2b0b610",
+    "file": "/data/tsa-index.009583f79300.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "海温距平，°C"
+    ],
+    "coverage": "945 个月",
+    "rowUnit": "一个月的南部海温距平",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · tsa · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "whwp-index": {
+    "panel": "atlantic-warm-pool",
+    "field": "",
+    "name": "西半球暖池面积距平",
+    "version": "b1326526f611",
+    "sha256": "b1326526f611eb359b882b2363c98a49e25ba791b38be7493f98dfd688d9297c",
+    "file": "/data/whwp-index.b1326526f611.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "暖池面积距平，百万平方千米"
+    ],
+    "coverage": "945 个月",
+    "rowUnit": "一个月的暖池面积异常值",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · whwp · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "nao-index": {
+    "panel": "atmospheric-oscillations",
+    "field": "",
+    "name": "北大西洋涛动",
+    "version": "93a3ad7fde9a",
+    "sha256": "93a3ad7fde9a8ca041912a7c1f9f36652c5e5f364647116737e1b7c21531d6a1",
+    "file": "/data/nao-index.93a3ad7fde9a.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "919 个月",
+    "rowUnit": "一个月的北大西洋涛动指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · nao · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "pna-index": {
+    "panel": "atmospheric-oscillations",
+    "field": "",
+    "name": "太平洋北美遥相关",
+    "version": "ab58dc353944",
+    "sha256": "ab58dc353944382fcb4157dafd894f245ff12122886475d4edf895d54590cf3e",
+    "file": "/data/pna-index.ab58dc353944.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "922 个月",
+    "rowUnit": "一个月的遥相关指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · pna · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "ao-index": {
+    "panel": "atmospheric-oscillations",
+    "field": "",
+    "name": "北极涛动",
+    "version": "7f155b826386",
+    "sha256": "7f155b826386c1c2aebda7edbad739c1ca289e1b7afbb50f4d4c4cd85dc508ea",
+    "file": "/data/ao-index.7f155b826386.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "923 个月",
+    "rowUnit": "一个月的北极涛动指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · ao · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "aao-index": {
+    "panel": "atmospheric-oscillations",
+    "field": "",
+    "name": "南极涛动",
+    "version": "8447f0995dd8",
+    "sha256": "8447f0995dd8d4910f21dc3dea4c34f49cda904615e339a32ea0468123d96cc0",
+    "file": "/data/aao-index.8447f0995dd8.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "565 个月",
+    "rowUnit": "一个月的南极涛动指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · aao · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "qbo-index": {
+    "panel": "atmospheric-oscillations",
+    "field": "",
+    "name": "赤道平流层风速",
+    "version": "10951b1409ce",
+    "sha256": "10951b1409cee7f12e6a7051314d53ff493af92d86ee0dbc5c47031f86922b06",
+    "file": "/data/qbo-index.10951b1409ce.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "30 hPa 纬向风速，米/秒"
+    ],
+    "coverage": "938 个月",
+    "rowUnit": "一个月的平均纬向风速",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · qbo · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "soi-index": {
+    "panel": "enso-pacific",
+    "field": "",
+    "name": "南方涛动指数",
+    "version": "ba39f80fdbd5",
+    "sha256": "ba39f80fdbd579a69ae0b940c007a35240b5cad6baed1587b3a2270ffb4c42c4",
+    "file": "/data/soi-index.ba39f80fdbd5.csv",
+    "fields": [
+      "year",
+      "month",
+      "value"
+    ],
+    "units": [
+      "年份",
+      "月份",
+      "月指数，来源表尺度"
+    ],
+    "coverage": "911 个月",
+    "rowUnit": "一个月的南方涛动指数",
+    "caution": "不同指数的参考基准期和量纲不同，月度序列存在自相关。",
+    "credit": "NOAA Physical Sciences Laboratory · soi · Monthly Atmospheric and Ocean Time Series",
+    "page": "https://psl.noaa.gov/data/climateindices/list/"
+  },
+  "sp-pop-totl": {
+    "panel": "wdi-demographics",
+    "field": "population",
+    "name": "总人口",
+    "version": "6f3e7d29f7a2",
+    "sha256": "6f3e7d29f7a2653b826c5f3b9d5ee11d846ac6037ec6303c898f108af05a8632",
+    "file": "/data/sp-pop-totl.6f3e7d29f7a2.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "人"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.POP.TOTL · Population, total · World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eu",
+    "page": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "sp-dyn-le00-in": {
+    "panel": "wdi-demographics",
+    "field": "life_expectancy",
+    "name": "出生时预期寿命",
+    "version": "2fbf2e02549a",
+    "sha256": "2fbf2e02549acc9da89b25d634623176d6a326378badef62ce03f4f5de6cc056",
+    "file": "/data/sp-dyn-le00-in.2fbf2e02549a.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "年"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.DYN.LE00.IN · Life expectancy at birth, total (years) · World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources ",
+    "page": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "sp-dyn-tfrt-in": {
+    "panel": "wdi-demographics",
+    "field": "fertility_rate",
+    "name": "总和生育率",
+    "version": "5c2b7d0344d8",
+    "sha256": "5c2b7d0344d85786b0f03375a16fdcd7bf844e5108472118d79aa16f472df07f",
+    "file": "/data/sp-dyn-tfrt-in.5c2b7d0344d8.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每名妇女的生育数"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.DYN.TFRT.IN · Fertility rate, total (births per woman) · World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+    "page": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN"
+  },
+  "sp-pop-65up-to-zs": {
+    "panel": "wdi-demographics",
+    "field": "elderly_share",
+    "name": "老年人口占比",
+    "version": "bad8dc8dd5ca",
+    "sha256": "bad8dc8dd5ca9472a7563b665aee301f98ff9ee306ee0a251a796238055f8729",
+    "file": "/data/sp-pop-65up-to-zs.bad8dc8dd5ca.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总人口的百分比"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.POP.65UP.TO.ZS · Population ages 65 and above (% of total population) · World Population Prospects, United Nations (UN), publisher: UN Population Division",
+    "page": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+  },
+  "sp-pop-dpnd": {
+    "panel": "wdi-demographics",
+    "field": "dependency_ratio",
+    "name": "年龄抚养比",
+    "version": "0b3e7e2c11f4",
+    "sha256": "0b3e7e2c11f4bd40685a741966f94fbf162bc6780c019bd5d699ec60cdc0801e",
+    "file": "/data/sp-pop-dpnd.0b3e7e2c11f4.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百名劳动年龄人口对应的被抚养人数"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.POP.DPND · Age dependency ratio (% of working-age population) · World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/SP.POP.DPND"
+  },
+  "sp-dyn-cbrt-in": {
+    "panel": "wdi-demographics",
+    "field": "birth_rate",
+    "name": "粗出生率",
+    "version": "bebcc9a43379",
+    "sha256": "bebcc9a433790cd8d68e234f247c89098a8a73f5bb8966e230e1ad8da3fe1335",
+    "file": "/data/sp-dyn-cbrt-in.bebcc9a43379.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每千人出生数"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.DYN.CBRT.IN · Birth rate, crude (per 1,000 people) · World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United Nations (UN), publisher: UN Statistical Division",
+    "page": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+  },
+  "sp-dyn-cdrt-in": {
+    "panel": "wdi-demographics",
+    "field": "death_rate",
+    "name": "粗死亡率",
+    "version": "8c2b906a8b01",
+    "sha256": "8c2b906a8b012d4f6c8b872ef39632c6120efb43e932d06a5a160800563d87ab",
+    "file": "/data/sp-dyn-cdrt-in.8c2b906a8b01.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每千人死亡数"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.DYN.CDRT.IN · Death rate, crude (per 1,000 people) · World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United Nations (UN), publisher: UN Statistical Division",
+    "page": "https://data.worldbank.org/indicator/SP.DYN.CDRT.IN"
+  },
+  "sp-dyn-imrt-in": {
+    "panel": "wdi-demographics",
+    "field": "infant_mortality",
+    "name": "婴儿死亡率",
+    "version": "cf6635651014",
+    "sha256": "cf6635651014e85c01e62c32702ea970ac525ab96c542f048abf2a991f6345dc",
+    "file": "/data/sp-dyn-imrt-in.cf6635651014.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每千名活产婴儿死亡数"
+    ],
+    "coverage": "196 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.DYN.IMRT.IN · Mortality rate, infant (per 1,000 live births) · UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher:",
+    "page": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+  },
+  "sh-med-beds-zs": {
+    "panel": "wdi-healthcare",
+    "field": "beds_per_1k",
+    "name": "医院床位密度",
+    "version": "60677e34d95d",
+    "sha256": "60677e34d95d7f0e488aa8558893ac5c92db9c384def933aa28c177123a054ca",
+    "file": "/data/sh-med-beds-zs.60677e34d95d.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每千人床位数"
+    ],
+    "coverage": "201 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SH.MED.BEDS.ZS · Hospital beds (per 1,000 people) · WHO data, supplemented by country data, World Health Organization (WHO)",
+    "page": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS"
+  },
+  "sh-med-phys-zs": {
+    "panel": "wdi-healthcare",
+    "field": "physicians_per_1k",
+    "name": "医师密度",
+    "version": "b86192b3c79f",
+    "sha256": "b86192b3c79f921a30ecb436698b59657d8fffea44e10991675ea9c5fb1fd265",
+    "file": "/data/sh-med-phys-zs.b86192b3c79f.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每千人医师数"
+    ],
+    "coverage": "208 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SH.MED.PHYS.ZS · Physicians (per 1,000 people) · Global Health Workforce Statistics, World Health Organization (WHO);\nOrganisation for Economic Co-operation and Development (OECD);\nCountry data",
+    "page": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS"
+  },
+  "sh-xpd-chex-gd-zs": {
+    "panel": "wdi-healthcare",
+    "field": "health_spend_gdp",
+    "name": "经常性医疗支出",
+    "version": "1f0c3fe00d3e",
+    "sha256": "1f0c3fe00d3ef48dcbdcdb6b224fed3e803dd61ec9f68e335cac40f3dc4af353",
+    "file": "/data/sh-xpd-chex-gd-zs.1f0c3fe00d3e.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "193 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SH.XPD.CHEX.GD.ZS · Current health expenditure (% of GDP) · Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+    "page": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+  },
+  "en-pop-dnst": {
+    "panel": "wdi-urbanization",
+    "field": "pop_density",
+    "name": "人口密度",
+    "version": "4c92d2367b89",
+    "sha256": "4c92d2367b89ca08fca1bc18dcd77d3d66f1c5e2402ea41edf0d26f945b66c0b",
+    "file": "/data/en-pop-dnst.4c92d2367b89.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每平方千米陆地面积的人口数"
+    ],
+    "coverage": "216 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EN.POP.DNST · Population density (people per sq. km of land area) · FAO population estimates, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO);\nWorld Bank population estimates, World Bank (WB), publisher: World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/EN.POP.DNST"
+  },
+  "sp-rur-totl": {
+    "panel": "wdi-urbanization",
+    "field": "rural_population",
+    "name": "农村人口",
+    "version": "c47b067e4b5d",
+    "sha256": "c47b067e4b5d07ff603d8f3c0b7e3dbb8841aec45a2d4240ba5b2b5d9e1dcee1",
+    "file": "/data/sp-rur-totl.c47b067e4b5d.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "人"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.RUR.TOTL · Rural population · World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: World Bank staff estimates based on the United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division;\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on the United Nations Population Division's World Urbanization Prospects, National definitions",
+    "page": "https://data.worldbank.org/indicator/SP.RUR.TOTL"
+  },
+  "sm-pop-netm": {
+    "panel": "wdi-urbanization",
+    "field": "net_migration",
+    "name": "净迁移人数",
+    "version": "b4dc3ee29244",
+    "sha256": "b4dc3ee2924458d296d4a0f8932653d981526abeff1a27c6e63ab2584ce0d1ea",
+    "file": "/data/sm-pop-netm.b4dc3ee29244.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "人"
+    ],
+    "coverage": "217 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SM.POP.NETM · Net migration · World Population Prospects, United Nations (UN), publisher: UN Population Division",
+    "page": "https://data.worldbank.org/indicator/SM.POP.NETM"
+  },
+  "sl-uem-totl-zs": {
+    "panel": "wdi-labor-society",
+    "field": "unemployment_pct",
+    "name": "失业率",
+    "version": "d5be7debb249",
+    "sha256": "d5be7debb24966bb8d4dfa2ed219f8bbb8176298e95946fb8be0b25854cde267",
+    "file": "/data/sl-uem-totl-zs.d5be7debb249.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占劳动力的百分比"
+    ],
+    "coverage": "187 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SL.UEM.TOTL.ZS · Unemployment, total (% of total labor force) (modeled ILO estimate) · ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "page": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+  },
+  "sl-tlf-cact-fe-zs": {
+    "panel": "wdi-labor-society",
+    "field": "female_labor_pct",
+    "name": "女性劳动参与率",
+    "version": "deb8874b0ea2",
+    "sha256": "deb8874b0ea2e99c3b727685c219f1fb77dcbb23eb745c4c55182f71196b3b57",
+    "file": "/data/sl-tlf-cact-fe-zs.deb8874b0ea2.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占15岁及以上女性的百分比"
+    ],
+    "coverage": "187 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SL.TLF.CACT.FE.ZS · Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate) · ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "page": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS"
+  },
+  "sl-srv-empl-zs": {
+    "panel": "wdi-labor-society",
+    "field": "service_emp_pct",
+    "name": "服务业就业占比",
+    "version": "9f5b0ce08c6c",
+    "sha256": "9f5b0ce08c6cd674c7053ffbd2341249ec155bd08c1bfdeec5e5730e05031d20",
+    "file": "/data/sl-srv-empl-zs.9f5b0ce08c6c.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总就业的百分比"
+    ],
+    "coverage": "187 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SL.SRV.EMPL.ZS · Employment in services (% of total employment) (modeled ILO estimate) · ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "page": "https://data.worldbank.org/indicator/SL.SRV.EMPL.ZS"
+  },
+  "si-pov-gini": {
+    "panel": "wdi-labor-society",
+    "field": "gini_index",
+    "name": "收入或消费分配基尼指数",
+    "version": "26b63b2113c6",
+    "sha256": "26b63b2113c63512caf464ccffb9f6a5c7673c88ab69994b3505429683a23144",
+    "file": "/data/si-pov-gini.26b63b2113c6.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "指数，0至100"
+    ],
+    "coverage": "171 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SI.POV.GINI · Gini index · World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, please see http://pip.worldbank.org., World Bank (WB), uri: http://pip.worldbank.org, note: Data are based on primary household survey data obtained from governme",
+    "page": "https://data.worldbank.org/indicator/SI.POV.GINI"
+  },
+  "sg-gen-parl-zs": {
+    "panel": "wdi-labor-society",
+    "field": "female_parliament_pct",
+    "name": "女性议员占比",
+    "version": "7e805334c533",
+    "sha256": "7e805334c533c1642e4399c6ebca5e644901786dd810768818cd0e668b369ec8",
+    "file": "/data/sg-gen-parl-zs.7e805334c533.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占国家议会席位的百分比"
+    ],
+    "coverage": "193 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SG.GEN.PARL.ZS · Proportion of seats held by women in national parliaments (%) · Monthly ranking of women in national parliaments, Inter-Parliamentary Union (IPU), uri: https://data.ipu.org/women-ranking/, note: For the year of 1998, the data is as of August 10, 1998., type: Excel, date accessed: 2026-03-29",
+    "page": "https://data.worldbank.org/indicator/SG.GEN.PARL.ZS"
+  },
+  "sh-h2o-basw-zs": {
+    "panel": "wdi-urbanization",
+    "field": "basic_water_pct",
+    "name": "基本饮水服务覆盖率",
+    "version": "2e4e13a21685",
+    "sha256": "2e4e13a216858383b47daa590bc003058aafdfa50e689abb7369cc3fca020d2a",
+    "file": "/data/sh-h2o-basw-zs.2e4e13a21685.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占人口的百分比"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SH.H2O.BASW.ZS · People using at least basic drinking water services (% of population) · WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+    "page": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+  },
+  "se-adt-litr-zs": {
+    "panel": "wdi-education",
+    "field": "adult_literacy",
+    "name": "成人识字率",
+    "version": "fcc85259a26d",
+    "sha256": "fcc85259a26d20551405c3fb0f23966ccc579073cb0142fb7109d99d81024ecc",
+    "file": "/data/se-adt-litr-zs.fcc85259a26d.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占15岁及以上人口的百分比"
+    ],
+    "coverage": "170 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.ADT.LITR.ZS · Literacy rate, adult total (% of people ages 15 and above) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Excel (bulk file), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS"
+  },
+  "se-prm-enrr": {
+    "panel": "wdi-education",
+    "field": "primary_enroll",
+    "name": "小学毛入学率",
+    "version": "84b339531ae6",
+    "sha256": "84b339531ae6a4d1ebfbe16d382ddca38a70e1055a0e1dc92e235312f60074d5",
+    "file": "/data/se-prm-enrr.84b339531ae6.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百分比"
+    ],
+    "coverage": "209 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.PRM.ENRR · School enrollment, primary (% gross) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.PRM.ENRR"
+  },
+  "se-sec-enrr": {
+    "panel": "wdi-education",
+    "field": "secondary_enroll",
+    "name": "中学毛入学率",
+    "version": "b47fb5dd8aa6",
+    "sha256": "b47fb5dd8aa68927b4a1e3292ad8b6d4d164d01026e399867f12a0aba810ece0",
+    "file": "/data/se-sec-enrr.b47fb5dd8aa6.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百分比"
+    ],
+    "coverage": "208 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.SEC.ENRR · School enrollment, secondary (% gross) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.SEC.ENRR"
+  },
+  "se-ter-enrr": {
+    "panel": "wdi-education",
+    "field": "tertiary_enroll",
+    "name": "高等教育毛入学率",
+    "version": "1d03b768bfc4",
+    "sha256": "1d03b768bfc40ac7a0686c0deb397e7a35e1c38f10c4a3ac3cd5735e7a4a4b7c",
+    "file": "/data/se-ter-enrr.1d03b768bfc4.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百分比"
+    ],
+    "coverage": "203 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.TER.ENRR · School enrollment, tertiary (% gross) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.TER.ENRR"
+  },
+  "se-prm-cmpt-zs": {
+    "panel": "wdi-education",
+    "field": "primary_completion",
+    "name": "小学完成率",
+    "version": "f84ec372a98b",
+    "sha256": "f84ec372a98b0338f4f24287905c92a6f6cda99872c72bf71547ad6a08a5ebf4",
+    "file": "/data/se-prm-cmpt-zs.f84ec372a98b.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占相应年龄组人口的百分比"
+    ],
+    "coverage": "198 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.PRM.CMPT.ZS · Primary completion rate, total (% of relevant age group) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.PRM.CMPT.ZS"
+  },
+  "se-prm-enrl-tc-zs": {
+    "panel": "wdi-education",
+    "field": "pupil_teacher_ratio",
+    "name": "小学师生比",
+    "version": "fde0cb50bb9b",
+    "sha256": "fde0cb50bb9b97ef5a531728c16ab610cb372e0779bfcc1201a59dfb0a7e920e",
+    "file": "/data/se-prm-enrl-tc-zs.fde0cb50bb9b.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每名教师对应的小学生人数"
+    ],
+    "coverage": "206 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.PRM.ENRL.TC.ZS · Pupil-teacher ratio, primary · Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+    "page": "https://data.worldbank.org/indicator/SE.PRM.ENRL.TC.ZS"
+  },
+  "se-xpd-totl-gd-zs": {
+    "panel": "wdi-education",
+    "field": "edu_spend_gdp",
+    "name": "公共教育支出",
+    "version": "e9ab250f0121",
+    "sha256": "e9ab250f0121b3859631ce69c151b6be4a39d04b2834e50ce56c71d1bfc49380",
+    "file": "/data/se-xpd-totl-gd-zs.e9ab250f0121.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "203 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.XPD.TOTL.GD.ZS · Government expenditure on education, total (% of GDP) · Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2026-03-19, date published: 2026-02",
+    "page": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "se-enr-prsc-fm-zs": {
+    "panel": "wdi-education",
+    "field": "gender_parity",
+    "name": "中小学入学性别平等指数",
+    "version": "2242eb2e9365",
+    "sha256": "2242eb2e93659719d73c113b56ea7542c1b15f982051fe6456397537231c84bb",
+    "file": "/data/se-enr-prsc-fm-zs.2242eb2e9365.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "女生与男生毛入学率之比"
+    ],
+    "coverage": "204 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SE.ENR.PRSC.FM.ZS · School enrollment, primary and secondary (gross), gender parity index (GPI) · Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+    "page": "https://data.worldbank.org/indicator/SE.ENR.PRSC.FM.ZS"
+  },
+  "st-int-arvl": {
+    "panel": "wdi-global-flows",
+    "field": "tourist_arrivals",
+    "name": "国际旅游入境",
+    "version": "2b48bc0cf1ee",
+    "sha256": "2b48bc0cf1ee45c5e3d0d85451ac68a991524b19ef1b3e129107fe740798fff0",
+    "file": "/data/st-int-arvl.2b48bc0cf1ee.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "人次"
+    ],
+    "coverage": "203 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ST.INT.ARVL · International tourism, number of arrivals · Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+    "page": "https://data.worldbank.org/indicator/ST.INT.ARVL"
+  },
+  "it-cel-sets-p2": {
+    "panel": "wdi-telecom",
+    "field": "mobile_100",
+    "name": "移动通信普及率",
+    "version": "84ce3a088f02",
+    "sha256": "84ce3a088f024fdaa1d90768fb9d8c8de45d0f29c5f7bb03fc7cc817dec1494b",
+    "file": "/data/it-cel-sets-p2.84ce3a088f02.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百人订阅数"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IT.CEL.SETS.P2 · Mobile cellular subscriptions (per 100 people) · World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+    "page": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "it-mlt-main-p2": {
+    "panel": "wdi-telecom",
+    "field": "fixed_phone_100",
+    "name": "固定电话普及率",
+    "version": "2f10870deb7e",
+    "sha256": "2f10870deb7ecb39c15e460b90dbc63a8074f7bc89299aad830fe9e5670b781a",
+    "file": "/data/it-mlt-main-p2.2f10870deb7e.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百人订阅数"
+    ],
+    "coverage": "213 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IT.MLT.MAIN.P2 · Fixed telephone subscriptions (per 100 people) · World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+    "page": "https://data.worldbank.org/indicator/IT.MLT.MAIN.P2"
+  },
+  "it-net-bbnd-p2": {
+    "panel": "wdi-telecom",
+    "field": "broadband_100",
+    "name": "固定宽带普及率",
+    "version": "ca66707b6066",
+    "sha256": "ca66707b6066acdedb78cfbc175421c9eccf13d0795907f3c14b3b6035e8f3f4",
+    "file": "/data/it-net-bbnd-p2.ca66707b6066.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百人订阅数"
+    ],
+    "coverage": "208 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IT.NET.BBND.P2 · Fixed broadband subscriptions (per 100 people) · World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+    "page": "https://data.worldbank.org/indicator/IT.NET.BBND.P2"
+  },
+  "it-net-secr-p6": {
+    "panel": "wdi-telecom",
+    "field": "secure_servers_1m",
+    "name": "安全互联网服务器密度",
+    "version": "53eff892ea68",
+    "sha256": "53eff892ea68f3f9bc002ef41d6a43a733b177f16f18fcbd08566041bc96beb1",
+    "file": "/data/it-net-secr-p6.53eff892ea68.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百万人服务器数"
+    ],
+    "coverage": "215 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IT.NET.SECR.P6 · Secure Internet servers (per 1 million people) · Secure Server Survey, Netcraft, uri: http://www.netcraft.com/;\nWorld Bank population estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/IT.NET.SECR.P6"
+  },
+  "ip-jrn-artc-sc": {
+    "panel": "wdi-innovation",
+    "field": "journal_articles",
+    "name": "科技期刊论文产量",
+    "version": "c468e47ab655",
+    "sha256": "c468e47ab655730961e23e0a44b91f4a529f1f03239716f79a6cf4a3495ca82f",
+    "file": "/data/ip-jrn-artc-sc.c468e47ab655.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "篇"
+    ],
+    "coverage": "197 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IP.JRN.ARTC.SC · Scientific and technical journal articles · Science and Engineering Indicators, National Science Foundation (NSF), uri: https://ncses.nsf.gov/indicators",
+    "page": "https://data.worldbank.org/indicator/IP.JRN.ARTC.SC"
+  },
+  "ip-pat-resd": {
+    "panel": "wdi-innovation",
+    "field": "resident_patents",
+    "name": "居民专利申请",
+    "version": "0956110f0002",
+    "sha256": "0956110f0002ea2a94ffa1fcf496a442e243a03703d7ec3b3ad25db296d7747d",
+    "file": "/data/ip-pat-resd.0956110f0002.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "件"
+    ],
+    "coverage": "160 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IP.PAT.RESD · Patent applications, residents · WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data.",
+    "page": "https://data.worldbank.org/indicator/IP.PAT.RESD"
+  },
+  "ip-pat-nres": {
+    "panel": "wdi-innovation",
+    "field": "nonresident_patents",
+    "name": "非居民专利申请",
+    "version": "51c343b813a8",
+    "sha256": "51c343b813a8f24008e4b35337adcce85184e58b05ee2dd54b1a57766f11ddb4",
+    "file": "/data/ip-pat-nres.51c343b813a8.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "件"
+    ],
+    "coverage": "170 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IP.PAT.NRES · Patent applications, nonresidents · WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data.",
+    "page": "https://data.worldbank.org/indicator/IP.PAT.NRES"
+  },
+  "gb-xpd-rsdv-gd-zs": {
+    "panel": "wdi-innovation",
+    "field": "rd_spend_gdp",
+    "name": "研发支出强度",
+    "version": "b8cc27164224",
+    "sha256": "b8cc27164224694739ac65a758c53d203f514b4ef0d51dc9ccb1e6fcb9e279dc",
+    "file": "/data/gb-xpd-rsdv-gd-zs.b8cc27164224.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "156 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · GB.XPD.RSDV.GD.ZS · Research and development expenditure (% of GDP) · Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
+    "page": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS"
+  },
+  "sp-pop-scie-rd-p6": {
+    "panel": "wdi-innovation",
+    "field": "researchers_1m",
+    "name": "研发人员密度",
+    "version": "7e1cf8aacc96",
+    "sha256": "7e1cf8aacc966ea3a43b49994bc43a82ea6788b2f1d79d9a3518f635f21100dc",
+    "file": "/data/sp-pop-scie-rd-p6.7e1cf8aacc96.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每百万人中的研发人员数"
+    ],
+    "coverage": "145 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SP.POP.SCIE.RD.P6 · Researchers in R&D (per million people) · Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
+    "page": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6"
+  },
+  "tx-val-tech-mf-zs": {
+    "panel": "wdi-innovation",
+    "field": "hightech_export_pct",
+    "name": "高技术产品出口",
+    "version": "956876a014a4",
+    "sha256": "956876a014a400c6393e3e8ea3f1daaef92f3fab3e194149c1efb32bf895d058",
+    "file": "/data/tx-val-tech-mf-zs.956876a014a4.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占制成品出口的百分比"
+    ],
+    "coverage": "186 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · TX.VAL.TECH.MF.ZS · High-technology exports (% of manufactured exports) · Comtrade database, United Nations (UN), uri: comtrade.un.org, publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS), World Bank (WB), uri: https://wits.worldbank.org/",
+    "page": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS"
+  },
+  "ny-gdp-pcap-kd": {
+    "panel": "wdi-macroeconomy",
+    "field": "gdp_per_capita_usd",
+    "name": "人均实际国内生产总值",
+    "version": "e29f0875343a",
+    "sha256": "e29f0875343a517c79440a94885ed699b7513a912d1622127291ee32d86e8247",
+    "file": "/data/ny-gdp-pcap-kd.e29f0875343a.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "2015年不变美元"
+    ],
+    "coverage": "213 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NY.GDP.PCAP.KD · GDP per capita (constant 2015 US$) · Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
+  },
+  "ny-gdp-mktp-kd-zg": {
+    "panel": "wdi-macroeconomy",
+    "field": "gdp_growth_pct",
+    "name": "实际经济增长率",
+    "version": "ff2ad3196add",
+    "sha256": "ff2ad3196addbfcdfec670505cc8289050ffde2e9507a464fd7e5fe8c8ce2650",
+    "file": "/data/ny-gdp-mktp-kd-zg.ff2ad3196add.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "年增长率百分比"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NY.GDP.MKTP.KD.ZG · GDP growth (annual %) · Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "fp-cpi-totl-zg": {
+    "panel": "wdi-macroeconomy",
+    "field": "inflation_cpi_pct",
+    "name": "消费价格通胀率",
+    "version": "dbe8292b99ab",
+    "sha256": "dbe8292b99ab0e3af74fc9a9e1dfed6520f4c338fd5b6d7f642a7be026ff0556",
+    "file": "/data/fp-cpi-totl-zg.dbe8292b99ab.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "年变化百分比"
+    ],
+    "coverage": "193 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · FP.CPI.TOTL.ZG · Inflation, consumer prices (annual %) · International Financial Statistics database, International Monetary Fund (IMF)",
+    "page": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+  },
+  "ne-trd-gnfs-zs": {
+    "panel": "wdi-global-flows",
+    "field": "trade_gdp_pct",
+    "name": "对外贸易依存度",
+    "version": "bd8670218fff",
+    "sha256": "bd8670218fff6ee6ff8de9d09cd3800ace357d1dc1ea1c7f28ff19f6a5f86962",
+    "file": "/data/ne-trd-gnfs-zs.bd8670218fff.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "进出口总额占GDP的百分比"
+    ],
+    "coverage": "194 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NE.TRD.GNFS.ZS · Trade (% of GDP) · Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS"
+  },
+  "ne-exp-gnfs-zs": {
+    "panel": "wdi-global-flows",
+    "field": "exports_gdp_pct",
+    "name": "货物与服务出口",
+    "version": "6c7fa80aa9a2",
+    "sha256": "6c7fa80aa9a28ea0d5b724269553b572f0c82245049f0767fb51fce0985f854b",
+    "file": "/data/ne-exp-gnfs-zs.6c7fa80aa9a2.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "194 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NE.EXP.GNFS.ZS · Exports of goods and services (% of GDP) · Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS"
+  },
+  "bx-klt-dinv-wd-gd-zs": {
+    "panel": "wdi-global-flows",
+    "field": "fdi_inflow_gdp_pct",
+    "name": "外商直接投资净流入",
+    "version": "1dd947ad4d6f",
+    "sha256": "1dd947ad4d6f6d69006f673ac0272ac8eafc4de4d64dc7a6da7e3676d40e23fb",
+    "file": "/data/bx-klt-dinv-wd-gd-zs.1dd947ad4d6f.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "203 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · BX.KLT.DINV.WD.GD.ZS · Foreign direct investment, net inflows (% of GDP) · International Financial Statistics and Balance of Payments databases, International Monetary Fund (IMF);\nInternational Debt Statistics, World Bank (WB);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+    "page": "https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS"
+  },
+  "bx-trf-pwkr-dt-gd-zs": {
+    "panel": "wdi-global-flows",
+    "field": "remittances_gdp_pct",
+    "name": "个人汇款流入",
+    "version": "8fc0cff96710",
+    "sha256": "8fc0cff96710f172fb0b07c01c1b2d07f73d60c91ca312c745f8af702dbe6bc3",
+    "file": "/data/bx-trf-pwkr-dt-gd-zs.8fc0cff96710.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "198 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · BX.TRF.PWKR.DT.GD.ZS · Personal remittances, received (% of GDP) · Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+    "page": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "nv-ind-manf-zs": {
+    "panel": "wdi-macroeconomy",
+    "field": "manufacturing_gdp_pct",
+    "name": "制造业增加值",
+    "version": "e3d24027b36e",
+    "sha256": "e3d24027b36e04c6def2bd37a00951c19ae27d776e6a88cf7a34af6bb194d066",
+    "file": "/data/nv-ind-manf-zs.e3d24027b36e.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "204 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NV.IND.MANF.ZS · Manufacturing, value added (% of GDP) · Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS"
+  },
+  "ny-gns-ictr-zs": {
+    "panel": "wdi-macroeconomy",
+    "field": "gross_savings_gdp_pct",
+    "name": "国民总储蓄",
+    "version": "d9119d8500cb",
+    "sha256": "d9119d8500cbee1fc96d63ac923958d3ad151b8a3c02999e9ce4c813bb8f685f",
+    "file": "/data/ny-gns-ictr-zs.d9119d8500cb.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "180 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NY.GNS.ICTR.ZS · Gross savings (% of GDP) · Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+    "page": "https://data.worldbank.org/indicator/NY.GNS.ICTR.ZS"
+  },
+  "pa-nus-fcrf": {
+    "panel": "wdi-macroeconomy",
+    "field": "official_fx_rate",
+    "name": "官方汇率",
+    "version": "beaa2c659127",
+    "sha256": "beaa2c659127d08400346f03933fb0655459ddd9227e4f716a9f07f0a1b068c8",
+    "file": "/data/pa-nus-fcrf.beaa2c659127.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "本币单位每美元，年平均"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · PA.NUS.FCRF · Official exchange rate (LCU per US$, period average) · International Financial Statistics database, International Monetary Fund (IMF)",
+    "page": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+  },
+  "is-rrs-good-mt-k6": {
+    "panel": "wdi-transport",
+    "field": "rail_freight_mtkm",
+    "name": "铁路货运周转量",
+    "version": "bd22abc4de15",
+    "sha256": "bd22abc4de150d01d295415a827a6f2a9128028398771d77cef6560e32c325cf",
+    "file": "/data/is-rrs-good-mt-k6.bd22abc4de15.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百万吨千米"
+    ],
+    "coverage": "113 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.RRS.GOOD.MT.K6 · Railways, goods transported (million ton-km) · Railisa Database (UIC), International Union of Railways (UIC), uri: https://uic-stats.uic.org/select/;\nOECD Statistics, Organisation for Economic Co-operation and Development (OECD)",
+    "page": "https://data.worldbank.org/indicator/IS.RRS.GOOD.MT.K6"
+  },
+  "is-rrs-totl-km": {
+    "panel": "wdi-transport",
+    "field": "rail_lines_km",
+    "name": "铁路运营里程",
+    "version": "02274d2a1b76",
+    "sha256": "02274d2a1b7640f2189631c0f49d6e1f6a761a8afdba32bb92f9ddc32e794d11",
+    "file": "/data/is-rrs-totl-km.02274d2a1b76.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "线路千米"
+    ],
+    "coverage": "116 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.RRS.TOTL.KM · Rail lines (total route-km) · Railisa Database, International Union of Railways (UIC), uri: https://uic-stats.uic.org/",
+    "page": "https://data.worldbank.org/indicator/IS.RRS.TOTL.KM"
+  },
+  "is-air-psgr": {
+    "panel": "wdi-transport",
+    "field": "air_passengers",
+    "name": "民航客运量",
+    "version": "4b7222d7e6cb",
+    "sha256": "4b7222d7e6cbec7bca94436e9397eb99d160311c634123e377d975b8d8c05439",
+    "file": "/data/is-air-psgr.4b7222d7e6cb.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "人次"
+    ],
+    "coverage": "185 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.AIR.PSGR · Air transport, passengers carried · Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+    "page": "https://data.worldbank.org/indicator/IS.AIR.PSGR"
+  },
+  "is-air-good-mt-k1": {
+    "panel": "wdi-transport",
+    "field": "air_freight_mtkm",
+    "name": "航空货运周转量",
+    "version": "b1a31e2a4b89",
+    "sha256": "b1a31e2a4b898e44b54e96ba3859dd22c4027d983b11c001ea1b10b1c42101c9",
+    "file": "/data/is-air-good-mt-k1.b1a31e2a4b89.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "百万吨千米"
+    ],
+    "coverage": "184 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.AIR.GOOD.MT.K1 · Air transport, freight (million ton-km) · Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+    "page": "https://data.worldbank.org/indicator/IS.AIR.GOOD.MT.K1"
+  },
+  "is-shp-good-tu": {
+    "panel": "wdi-transport",
+    "field": "port_teu",
+    "name": "集装箱港口吞吐量",
+    "version": "95e85275eb31",
+    "sha256": "95e85275eb319ebb46856d01922417662c584ed0f5d3e357cab7cc377a4b0531",
+    "file": "/data/is-shp-good-tu.95e85275eb31.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "标准箱，TEU"
+    ],
+    "coverage": "168 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · IS.SHP.GOOD.TU · Container port traffic (TEU: 20 foot equivalent units) · UN Conference on Trade and Development (UNCTAD), uri: http://unctad.org/en/Pages/statistics.aspx",
+    "page": "https://data.worldbank.org/indicator/IS.SHP.GOOD.TU"
+  },
+  "eg-elc-accs-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "elec_access_pct",
+    "name": "通电人口比例",
+    "version": "efd5b8dadf9b",
+    "sha256": "efd5b8dadf9b98dd1bfa20d6ce508b7175e5b8641677cc1b1c60f3d65770bfe5",
+    "file": "/data/eg-elc-accs-zs.efd5b8dadf9b.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占人口的百分比"
+    ],
+    "coverage": "216 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.ELC.ACCS.ZS · Access to electricity (% of population) · SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+    "page": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+  },
+  "eg-use-elec-kh-pc": {
+    "panel": "wdi-energy-transition",
+    "field": "elec_kwh_pc",
+    "name": "人均用电量",
+    "version": "f4430489ffc2",
+    "sha256": "f4430489ffc247a6e22d73116f49f82fd825d00b1ceab3a21ede0e8f59cd4ac1",
+    "file": "/data/eg-use-elec-kh-pc.f4430489ffc2.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每人每年千瓦时"
+    ],
+    "coverage": "150 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.USE.ELEC.KH.PC · Electric power consumption (kWh per capita) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC"
+  },
+  "eg-fec-rnew-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "renew_final_pct",
+    "name": "可再生能源消费",
+    "version": "bd6af5e5ff90",
+    "sha256": "bd6af5e5ff90c4614d3b5d2f8ca32928f2378d79280791a68f3bf2edfe009bcf",
+    "file": "/data/eg-fec-rnew-zs.bd6af5e5ff90.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占最终能源消费的百分比"
+    ],
+    "coverage": "212 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.FEC.RNEW.ZS · Renewable energy consumption (% of total final energy consumption) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+  },
+  "eg-elc-rnew-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "renew_elec_pct",
+    "name": "可再生能源发电",
+    "version": "7db31ed59026",
+    "sha256": "7db31ed5902642c1943bd48d8078a0cf1f8ea2cc333183abff8cce81a48bf499",
+    "file": "/data/eg-elc-rnew-zs.7db31ed59026.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总发电量的百分比"
+    ],
+    "coverage": "209 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.ELC.RNEW.ZS · Renewable electricity output (% of total electricity output) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.ELC.RNEW.ZS"
+  },
+  "eg-elc-nucl-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "nuclear_elec_pct",
+    "name": "核能发电",
+    "version": "f84ce1d1cb0d",
+    "sha256": "f84ce1d1cb0dfd3a7bb1e0922aaf2b821da403cde697ba5edb5bb7ee59627e02",
+    "file": "/data/eg-elc-nucl-zs.f84ce1d1cb0d.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总发电量的百分比"
+    ],
+    "coverage": "209 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.ELC.NUCL.ZS · Electricity production from nuclear sources (% of total) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.ELC.NUCL.ZS"
+  },
+  "eg-elc-hyro-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "hydro_elec_pct",
+    "name": "水力发电",
+    "version": "6ffadad27e31",
+    "sha256": "6ffadad27e31c42fe998fcb3bfb4fe914b646087c660075d43077aa253b39d36",
+    "file": "/data/eg-elc-hyro-zs.6ffadad27e31.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总发电量的百分比"
+    ],
+    "coverage": "209 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.ELC.HYRO.ZS · Electricity production from hydroelectric sources (% of total) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.ELC.HYRO.ZS"
+  },
+  "eg-imp-cons-zs": {
+    "panel": "wdi-energy-transition",
+    "field": "energy_net_import_pct",
+    "name": "能源净进口",
+    "version": "9e9b7ee3900a",
+    "sha256": "9e9b7ee3900a365f1c06340d2429221cf03236e326d91a0f6a9e4285ebe6f059",
+    "file": "/data/eg-imp-cons-zs.9e9b7ee3900a.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占能源使用量的百分比"
+    ],
+    "coverage": "145 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EG.IMP.CONS.ZS · Energy imports, net (% of energy use) · IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+    "page": "https://data.worldbank.org/indicator/EG.IMP.CONS.ZS"
+  },
+  "ag-prd-crel-mt": {
+    "panel": "wdi-agriculture",
+    "field": "cereal_prod_mt",
+    "name": "谷物总产量",
+    "version": "02b271f2a3ac",
+    "sha256": "02b271f2a3ac98ef7a0423a9e2e771eb026f9d025d5294abe5c3e0c736546bef",
+    "file": "/data/ag-prd-crel-mt.02b271f2a3ac.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "公吨"
+    ],
+    "coverage": "182 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.PRD.CREL.MT · Cereal production (metric tons) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.PRD.CREL.MT"
+  },
+  "ag-lnd-crel-ha": {
+    "panel": "wdi-agriculture",
+    "field": "cereal_area_ha",
+    "name": "谷物种植面积",
+    "version": "0db8d42c2f54",
+    "sha256": "0db8d42c2f54ffb97f016c996386c7dbb06677b80c232ee0da95200d0d84d710",
+    "file": "/data/ag-lnd-crel-ha.0db8d42c2f54.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "公顷"
+    ],
+    "coverage": "182 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.LND.CREL.HA · Land under cereal production (hectares) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, note: Item code F1717, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.LND.CREL.HA"
+  },
+  "ag-lnd-arbl-ha-pc": {
+    "panel": "wdi-agriculture",
+    "field": "arable_ha_pc",
+    "name": "人均耕地面积",
+    "version": "111bc0ba65b2",
+    "sha256": "111bc0ba65b2089fb40bf9199da9cfccc17e279fb07d488970b34eab6afd1812",
+    "file": "/data/ag-lnd-arbl-ha-pc.111bc0ba65b2.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每人公顷"
+    ],
+    "coverage": "206 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.LND.ARBL.HA.PC · Arable land (hectares per person) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA.PC"
+  },
+  "ag-lnd-agri-zs": {
+    "panel": "wdi-agriculture",
+    "field": "agri_land_pct",
+    "name": "农用地比例",
+    "version": "c3a59b248f1b",
+    "sha256": "c3a59b248f1bf5ea773766f56dc703c8671fde8290ea0cc817d9275bd7d6c86a",
+    "file": "/data/ag-lnd-agri-zs.c3a59b248f1b.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占土地面积的百分比"
+    ],
+    "coverage": "210 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.LND.AGRI.ZS · Agricultural land (% of land area) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
+  },
+  "ag-con-fert-zs": {
+    "panel": "wdi-agriculture",
+    "field": "fertilizer_kgha",
+    "name": "单位耕地化肥用量",
+    "version": "5d6217303160",
+    "sha256": "5d6217303160a17dfc9bab4ed444511a3d5b1aa8c4c1bb14c402b3ad0138a19a",
+    "file": "/data/ag-con-fert-zs.5d6217303160.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每公顷耕地千克"
+    ],
+    "coverage": "200 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.CON.FERT.ZS · Fertilizer consumption (kilograms per hectare of arable land) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.CON.FERT.ZS"
+  },
+  "ag-prd-food-xd": {
+    "panel": "wdi-agriculture",
+    "field": "food_prod_idx",
+    "name": "食品生产指数",
+    "version": "b8498aecbf74",
+    "sha256": "b8498aecbf74ac52cff3cfe338473e8bfe0483ac514a71bfe81ea0fba62c5816",
+    "file": "/data/ag-prd-food-xd.b8498aecbf74.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "2014至2016年平均值为100"
+    ],
+    "coverage": "195 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.PRD.FOOD.XD · Food production index (2014-2016 = 100) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.PRD.FOOD.XD"
+  },
+  "ag-prd-lvsk-xd": {
+    "panel": "wdi-agriculture",
+    "field": "livestock_prod_idx",
+    "name": "畜牧业生产指数",
+    "version": "8561d0808c2f",
+    "sha256": "8561d0808c2f054885975d39155505e6fe45a5298741a115346d4c13873a9523",
+    "file": "/data/ag-prd-lvsk-xd.8561d0808c2f.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "2014至2016年平均值为100"
+    ],
+    "coverage": "194 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.PRD.LVSK.XD · Livestock production index (2014-2016 = 100) · FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.PRD.LVSK.XD"
+  },
+  "sl-agr-empl-zs": {
+    "panel": "wdi-agriculture",
+    "field": "agri_emp_pct",
+    "name": "农业就业占比",
+    "version": "69b03274d31f",
+    "sha256": "69b03274d31fe5f5e8a5f6b57a52cf313bc4709b2381745801c98e249ebde38a",
+    "file": "/data/sl-agr-empl-zs.69b03274d31f.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占总就业的百分比"
+    ],
+    "coverage": "187 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · SL.AGR.EMPL.ZS · Employment in agriculture (% of total employment) (modeled ILO estimate) · ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "page": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS"
+  },
+  "er-fsh-aqua-mt": {
+    "panel": "wdi-fisheries",
+    "field": "aquaculture_tonnes",
+    "name": "水产养殖产量",
+    "version": "8b7253a7c495",
+    "sha256": "8b7253a7c49591c752527d223677f547a8e9bc8594e7cddeea6bfcdffed9dbce",
+    "file": "/data/er-fsh-aqua-mt.8b7253a7c495.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "公吨"
+    ],
+    "coverage": "216 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.FSH.AQUA.MT · Aquaculture production (metric tons) · Food and Agriculture Organization., Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/ER.FSH.AQUA.MT"
+  },
+  "er-fsh-capt-mt": {
+    "panel": "wdi-fisheries",
+    "field": "capture_tonnes",
+    "name": "捕捞渔业产量",
+    "version": "902ed0a67748",
+    "sha256": "902ed0a677481f032772c8ba94f19c281c53d2201acb849a4ec540b75b9c8196",
+    "file": "/data/er-fsh-capt-mt.902ed0a67748.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "公吨"
+    ],
+    "coverage": "216 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.FSH.CAPT.MT · Capture fisheries production (metric tons) · Food and Agriculture Organization., Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT"
+  },
+  "ag-lnd-frst-zs": {
+    "panel": "wdi-environment",
+    "field": "forest_pct",
+    "name": "森林覆盖率",
+    "version": "31687c0bc2ab",
+    "sha256": "31687c0bc2abe4c0ac92b30faf0b395ee6a97be3cf5b963e7595620f0c1bd53b",
+    "file": "/data/ag-lnd-frst-zs.31687c0bc2ab.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占土地面积的百分比"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · AG.LND.FRST.ZS · Forest area (% of land area) · FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "page": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS"
+  },
+  "er-lnd-ptld-zs": {
+    "panel": "wdi-environment",
+    "field": "protected_land_pct",
+    "name": "陆地保护区占比",
+    "version": "00b9c72fa5fe",
+    "sha256": "00b9c72fa5fef01da683b29d838974a501740620bef3c87774a8c5ffea0043b9",
+    "file": "/data/er-lnd-ptld-zs.00b9c72fa5fe.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占陆地面积的百分比"
+    ],
+    "coverage": "213 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.LND.PTLD.ZS · Terrestrial protected areas (% of total land area) · Protected Planet: The World Database on Protected Areas (WDPA) and World Database on Other Effective Area-based Conservation Measures (WD-OECM), UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.protectedplanet.net/en, publisher: Protected Planet, date accessed: 20240516, date published: 202405;\nInternational Union for Conservation of Nature (IUCN), uri: https://www.protectedplanet.net/en, publisher: Protected Plan",
+    "page": "https://data.worldbank.org/indicator/ER.LND.PTLD.ZS"
+  },
+  "en-atm-pm25-mc-m3": {
+    "panel": "wdi-environment",
+    "field": "pm25_ugm3",
+    "name": "细颗粒物年均暴露",
+    "version": "641814e79218",
+    "sha256": "641814e79218d2866ac74bc08e145ea34e009276a9737129cc5b68a47caa9cf3",
+    "file": "/data/en-atm-pm25-mc-m3.641814e79218.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每立方米微克"
+    ],
+    "coverage": "200 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · EN.ATM.PM25.MC.M3 · PM2.5 air pollution, mean annual exposure (micrograms per cubic meter) · Global Burden of Disease Study 2023 (GBD 2023) Air Pollution Exposure Estimates and Risk Curves 1990-2023, GBD Collaborator Network, uri: https://ghdx.healthdata.org/record/ihme-data/gbd-2023-air-pollution-exposure-estimates-1990-2023, note: Need to create account to retrieve data., publisher: Institute for Health Metrics and Evaluation (IHME), date accessed: 2026-04-03, date published: 2026-01-23",
+    "page": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3"
+  },
+  "er-h2o-fwst-zs": {
+    "panel": "wdi-environment",
+    "field": "water_stress_pct",
+    "name": "淡水资源压力",
+    "version": "4e33d86f2c95",
+    "sha256": "4e33d86f2c95951aaabafdd9e3570295945b55aedb0766ecc9b9ff435dabfa71",
+    "file": "/data/er-h2o-fwst-zs.4e33d86f2c95.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "取水量占可用淡水资源的百分比"
+    ],
+    "coverage": "178 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.H2O.FWST.ZS · Level of water stress: freshwater withdrawal as a proportion of available freshwater resources · AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+    "page": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS"
+  },
+  "er-h2o-intr-pc": {
+    "panel": "wdi-environment",
+    "field": "freshwater_pc_m3",
+    "name": "人均可再生内陆淡水资源",
+    "version": "da18b01ebce8",
+    "sha256": "da18b01ebce8b859c11e347305fe98c3e5cdf3592da484edbf34a22c1051b25e",
+    "file": "/data/er-h2o-intr-pc.da18b01ebce8.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "每人立方米"
+    ],
+    "coverage": "183 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.H2O.INTR.PC · Renewable internal freshwater resources per capita (cubic meters) · AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+    "page": "https://data.worldbank.org/indicator/ER.H2O.INTR.PC"
+  },
+  "er-h2o-fwtl-k3": {
+    "panel": "wdi-environment",
+    "field": "water_withdrawal_bcm",
+    "name": "淡水取用总量",
+    "version": "4fefa6e7160b",
+    "sha256": "4fefa6e7160b030f4f93af25d089fa9fdac5206c6e91d05efbd8f71d7de07523",
+    "file": "/data/er-h2o-fwtl-k3.4fefa6e7160b.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "十亿立方米"
+    ],
+    "coverage": "181 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.H2O.FWTL.K3 · Annual freshwater withdrawals, total (billion cubic meters) · AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+    "page": "https://data.worldbank.org/indicator/ER.H2O.FWTL.K3"
+  },
+  "er-h2o-fwag-zs": {
+    "panel": "wdi-environment",
+    "field": "agri_water_pct",
+    "name": "农业用水占比",
+    "version": "bc1efeb54913",
+    "sha256": "bc1efeb549136ef493442faf902b1b55197af8b7203cd6e4ba25b505e0c94afc",
+    "file": "/data/er-h2o-fwag-zs.bc1efeb54913.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占淡水取用量的百分比"
+    ],
+    "coverage": "180 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.H2O.FWAG.ZS · Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal) · AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+    "page": "https://data.worldbank.org/indicator/ER.H2O.FWAG.ZS"
+  },
+  "ny-gdp-totl-rt-zs": {
+    "panel": "wdi-environment",
+    "field": "resource_rent_gdp_pct",
+    "name": "自然资源租金",
+    "version": "5f1854410914",
+    "sha256": "5f1854410914541cd287994b7de18a59825e0f112464bf159be62262bd68c995",
+    "file": "/data/ny-gdp-totl-rt-zs.5f1854410914.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占GDP的百分比"
+    ],
+    "coverage": "214 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · NY.GDP.TOTL.RT.ZS · Total natural resources rents (% of GDP) · The Changing Wealth of Nations, World Bank (WB), uri: https://www.worldbank.org/en/publication/changing-wealth-of-nations/data, note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations., publisher: World Bank (WB);\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations.",
+    "page": "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS"
+  },
+  "en-bir-thrd-no": {
+    "panel": "wdi-threatened-species",
+    "field": "birds",
+    "name": "受威胁鸟类",
+    "version": "05af84d93695",
+    "sha256": "05af84d93695865dda65ff56d07115904d2db19923ab4a061716ba664e7fbb44",
+    "file": "/data/en-bir-thrd-no.05af84d93695.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "物种数"
+    ],
+    "coverage": "215 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。物种可能跨境分布，各地数量不可累加为独立物种总数。",
+    "credit": "World Bank · World Development Indicators · EN.BIR.THRD.NO · Bird species, threatened · The IUCN Red List of Threatened Species, UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.iucnredlist.org/;\nInternational Union for Conservation of Nature (IUCN), uri: https://www.iucnredlist.org/",
+    "page": "https://data.worldbank.org/indicator/EN.BIR.THRD.NO"
+  },
+  "en-mam-thrd-no": {
+    "panel": "wdi-threatened-species",
+    "field": "mammals",
+    "name": "受威胁哺乳动物",
+    "version": "c09cf61b00c7",
+    "sha256": "c09cf61b00c763a7d63e973bdbe127a5e685717d98fb7c7d3e53f7a4c5c1c4fa",
+    "file": "/data/en-mam-thrd-no.c09cf61b00c7.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "物种数"
+    ],
+    "coverage": "215 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。物种可能跨境分布，各地数量不可累加为独立物种总数。",
+    "credit": "World Bank · World Development Indicators · EN.MAM.THRD.NO · Mammal species, threatened · The IUCN Red List of Threatened Species, UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.iucnredlist.org/;\nInternational Union for Conservation of Nature (IUCN), uri: https://www.iucnredlist.org/",
+    "page": "https://data.worldbank.org/indicator/EN.MAM.THRD.NO"
+  },
+  "en-fsh-thrd-no": {
+    "panel": "wdi-threatened-species",
+    "field": "fishes",
+    "name": "受威胁鱼类",
+    "version": "7b663fab6cd1",
+    "sha256": "7b663fab6cd18ddb4fb783f34b9cc3e478e4c1046c208c070cd618f43dbee4b3",
+    "file": "/data/en-fsh-thrd-no.7b663fab6cd1.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "物种数"
+    ],
+    "coverage": "215 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。物种可能跨境分布，各地数量不可累加为独立物种总数。",
+    "credit": "World Bank · World Development Indicators · EN.FSH.THRD.NO · Fish species, threatened · FishBase database, FishBase, uri: https://www.fishbase.org/, date published: 2008",
+    "page": "https://data.worldbank.org/indicator/EN.FSH.THRD.NO"
+  },
+  "en-hpt-thrd-no": {
+    "panel": "wdi-threatened-species",
+    "field": "plants",
+    "name": "受威胁高等植物",
+    "version": "97b22d7118f3",
+    "sha256": "97b22d7118f3140207ad2e6ff37abbce9f6e13073189e33535f6286f30a55bce",
+    "file": "/data/en-hpt-thrd-no.97b22d7118f3.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "物种数"
+    ],
+    "coverage": "215 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。物种可能跨境分布，各地数量不可累加为独立物种总数。",
+    "credit": "World Bank · World Development Indicators · EN.HPT.THRD.NO · Plant species (higher), threatened · The IUCN Red List of Threatened Species, UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.iucnredlist.org/;\nInternational Union for Conservation of Nature (IUCN), uri: https://www.iucnredlist.org/",
+    "page": "https://data.worldbank.org/indicator/EN.HPT.THRD.NO"
+  },
+  "er-mrn-ptmr-zs": {
+    "panel": "wdi-environment",
+    "field": "protected_marine_pct",
+    "name": "海洋保护区占比",
+    "version": "5d5730e3b2bd",
+    "sha256": "5d5730e3b2bd3b22de1e157f95f702a0698847ea6212702c0c180925d45dcf78",
+    "file": "/data/er-mrn-ptmr-zs.5d5730e3b2bd.csv",
+    "fields": [
+      "economy",
+      "year",
+      "value"
+    ],
+    "units": [
+      "来源表三位经济体代码",
+      "年份",
+      "占领海面积的百分比"
+    ],
+    "coverage": "174 个经济体",
+    "rowUnit": "一个经济体某一年的指标值",
+    "caution": "样本按数据覆盖选择，不能外推为全球估计。缺测不等于零。",
+    "credit": "World Bank · World Development Indicators · ER.MRN.PTMR.ZS · Marine protected areas (% of territorial waters) · Protected Planet: The World Database on Protected Areas (WDPA) and World Database on Other Effective Area-based Conservation Measures (WD-OECM), UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.protectedplanet.net/en, note: Only the latest data can be retrieved from the Protected Planet website. The time series are provided directly to WDI by Protected Planet., publisher: Protected Planet, date accessed: 20240516,",
+    "page": "https://data.worldbank.org/indicator/ER.MRN.PTMR.ZS"
+  },
+  "glass": {
+    "panel": "social-mobility",
+    "field": "",
+    "name": "英国代际职业流动",
+    "version": "50746f093e15",
+    "sha256": "50746f093e15b5572e136ce25a7c955b55182e0bd754716b6424d0ca1f7b8a88",
+    "file": "/data/glass.50746f093e15.csv",
+    "fields": [
+      "father",
+      "son",
+      "count"
+    ],
+    "units": [
+      "父辈职业组",
+      "子辈职业组",
+      "频数"
+    ],
+    "coverage": "3,500 对父子",
+    "rowUnit": "一组父子职业配对的汇总",
+    "caution": "样本限父子配对，职业分类有历史局限。",
+    "credit": "vcdExtra · Glass · Rdatasets, Vincent Arel-Bundock",
+    "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcdExtra/Glass.html"
+  },
+  "hauser": {
+    "panel": "social-mobility",
+    "field": "",
+    "name": "美国代际职业流动",
+    "version": "e349c37a23ce",
+    "sha256": "e349c37a23ceed168b0387f975a8c3f1417ec75ac7d69de580c61e8972bc52ac",
+    "file": "/data/hauser.e349c37a23ce.csv",
+    "fields": [
+      "father",
+      "son",
+      "count"
+    ],
+    "units": [
+      "父辈职业组",
+      "子辈职业组",
+      "频数"
+    ],
+    "coverage": "25 种组合",
+    "rowUnit": "一组父子职业配对的汇总",
+    "caution": "样本限父子配对，职业分类有历史局限。",
+    "credit": "vcdExtra · Hauser79 · Rdatasets, Vincent Arel-Bundock",
+    "page": "https://vincentarelbundock.github.io/Rdatasets/doc/vcdExtra/Hauser79.html"
+  }
+}

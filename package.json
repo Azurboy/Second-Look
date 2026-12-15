@@ -11,7 +11,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/verify-archive.cjs",
+    "test": "node scripts/verify-archive.cjs && node scripts/verify-research.cjs",
+    "check:live": "node scripts/check-live.cjs",
     "catalog": "python3 scripts/archive/rebuild.py && python3 scripts/community.py",
     "pages": "vite build --base=/Second-Look/ --outDir dist-pages && node scripts/build-pages.cjs"
   },

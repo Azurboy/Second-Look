@@ -34,6 +34,8 @@ export function allowedPublicOrigins(): string[] {
 
 export const isPages =
   typeof document !== "undefined" && !!document.querySelector('meta[name="second-look-pages"]');
+export const fullTable = (path: string, origin = service) =>
+  isPages ? new URL("." + path, document.baseURI).href : origin.replace(/\/$/, "") + path;
 export const asset = (path: string) => (isPages ? "." + path : path);
 export const hosted = (path: string) => (isPages ? service + path : path);
 export const publicAPI = (path: string) => {

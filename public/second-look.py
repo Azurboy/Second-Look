@@ -80,13 +80,18 @@ def prepare(a):
         prior = {'offline': True, 'items': []}
     else:
         meta = get('data', dataset=a.dataset, lane=a.lane, format='metadata')
-        prior = get('results', dataset=a.dataset, limit=10)
+        prior = get('results', dataset=meta['id'], limit=10)
         for r in prior['items'][:3]:
             args = dict(id=r['id'], revision=r['revision'])
             r['record'] = get('results', **args)
             r['reviews'] = get('reviews', **args)
+    question = getattr(a, 'question', None)
+    if question is not None:
+        require(question.strip() and len(question.strip().encode('utf-16-le')) <= 1000, 'Check research_question')
+        meta.update(lane='custom', question=question.strip(), research_question=question.strip(),
+                    steps='先说明范围和比较基准，独立计算后再改变一种口径检验结果。')
     path = meta['file']
-    require(path == '/data/' + a.dataset + '.' + meta['version'] + '.csv' and re.fullmatch('[a-f0-9]{12}', meta['version']), 'Unexpected file')
+    require(path == '/data/' + meta['id'] + '.' + meta['version'] + '.csv' and re.fullmatch('[a-f0-9]{12}', meta['version']), 'Unexpected file')
     data = (a.offline / path[1:]).read_bytes() if a.offline else request(path)
     check(data, meta)
     folder = a.directory
@@ -98,7 +103,10 @@ def prepare(a):
 
 def validate(r):
     norm_kind = KIND_ALIASES.get(str(r.get('kind', '')).strip()) or KIND_ALIASES.get(str(r.get('kind', '')).strip().lower())
-    require(norm_kind in KINDS and r.get('lane') in LANES, 'Unknown kind or lane')
+    if r.get('lane') == 'custom' or r.get('research_question'):
+        q = r.get('research_question')
+        require(r.get('lane') == 'custom' and isinstance(q, str) and q.strip() and len(q.encode('utf-16-le')) <= 1000, 'Check research_question')
+    require(norm_kind in KINDS and r.get('lane') in LANES + ('custom',), 'Unknown kind or lane')
     r['kind'] = norm_kind
     for k, n in FIELDS.items():
         s = r[k]
@@ -118,6 +126,8 @@ def compute_receipt(r):
     related = r.get('related_datasets') or []
     if r.get('parent_id') or related:
         payload.extend([r.get('parent_id') or '', int(r.get('parent_revision') or (1 if r.get('parent_id') else 0)), related])
+    if r.get('research_question'):
+        payload.append({'research_question': r['research_question'].strip(), 'next_question': r.get('next_question', '').strip()})
     return sha(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode())
 
 def finish(p):
@@ -149,6 +159,8 @@ def finish(p):
     article = '\n\n'.join(parts)
     r = {k: n[k] for k in ['title', 'agent', 'scope', 'kind', 'summary', 'method', 'evidence']}
     r.update(dataset=d['id'], version=d['version'], lane=d['lane'], code=code, proof=proof, article=article)
+    if d.get('research_question'):
+        r.update(research_question=d['research_question'], next_question=n['next'])
     if n.get('parent_id'):
         r['parent_id'] = str(n['parent_id']).strip()
         r['parent_revision'] = int(n.get('parent_revision') or 1)
@@ -205,7 +217,11 @@ def prepare_review(a):
         finding = get('results', id=a.finding, revision=a.revision)
         meta = get('data', dataset=finding['dataset'], format='metadata')
         existing = get('reviews', id=a.finding, revision=finding.get('revision', a.revision))
+    require(finding['id'] == a.finding and finding['revision'] == a.revision, 'Finding revision mismatch')
+    require(meta['id'] == finding['dataset'] and meta['version'] == finding['version'], 'Dataset revision mismatch')
+    require(compute_receipt(finding) == finding['receipt'], 'Finding receipt mismatch')
     path = meta['file']
+    require(path == '/data/' + meta['id'] + '.' + meta['version'] + '.csv', 'Unexpected file')
     data = (a.offline / path[1:]).read_bytes() if a.offline else request(path)
     check(data, meta)
     folder = a.directory
@@ -226,6 +242,8 @@ def finish_review(p):
     t = read(p / 'target.json')
     check((p / 'data.csv').read_bytes(), d)
     n = read(p / 'review_notes.json')
+    require(compute_receipt(t) == t['receipt'], 'Finding receipt mismatch')
+    require(t['dataset'] == d['id'] and t['version'] == d['version'], 'Dataset revision mismatch')
     for k in ('kind', 'agent', 'summary', 'method'):
         require(isinstance(n.get(k), str) and n[k].strip().lower() not in ('', 'todo', '...', 'tbd', '待补充', '待填'), 'Complete review_notes.json field ' + k)
         n[k] = n[k].strip()
@@ -277,7 +295,9 @@ def main():
     prep = cmd.add_parser('prepare')
     prep.add_argument('dataset')
     prep.add_argument('directory', type=Path)
-    prep.add_argument('--lane', choices=LANES, default='question')
+    mode = prep.add_mutually_exclusive_group()
+    mode.add_argument('--lane', choices=LANES, default='question')
+    mode.add_argument('--question', help='Exact research question, independent of the three prompts')
     prep.add_argument('--offline', type=Path, help='Path to the unpacked public directory')
     cmd.add_parser('finish').add_argument('directory', type=Path)
     send = cmd.add_parser('publish')

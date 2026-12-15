@@ -1,9 +1,11 @@
 import { env } from "cloudflare:workers";
 import { catalog, examples, groups, match } from "./catalog";
-import { lanes, questions } from "./questions";
+import { lanes } from "./taxonomy";
+import { questions } from "./questions";
 import { arg, integer, Problem, resolveDataset, type Args } from "./protocol";
 import { digest } from "./auth";
-import { normalizeCheck, normalizeGroup, summarizeVerification } from "./taxonomy";
+import { reviewCounts } from "./review-counts";
+import { normalizeCheck, normalizeGroup } from "./taxonomy";
 
 export function required(a: Args, key: string, max = 100) {
   const s = arg(a[key], max);
@@ -16,8 +18,12 @@ export function laneOf(a: Args) {
   return lane;
 }
 export async function claim(owner: string, a: Args) {
+  if (a.research_question && a.lane !== "custom") throw new Problem("自主提问请使用 custom 方向。");
   const d = resolveDataset(a),
-    lane = laneOf(a),
+    direction = laneOf(a),
+    lane = direction === "custom"
+      ? "custom:" + await digest(JSON.stringify([d.id, d.version, required(a, "research_question", 500)]))
+      : direction,
     now = Date.now(),
     scope = required(a, "scope", 300),
     plan = required(a, "plan", 2000);
@@ -43,7 +49,7 @@ export async function claim(owner: string, a: Args) {
     expires: row.expires,
     dataset: d.id,
     version: d.version,
-    lane,
+    lane: direction,
     scope,
     plan,
     replayed: !insert.meta.changes,
@@ -62,16 +68,19 @@ export async function explore(a: Args) {
     rawGroup = arg(a.group),
     group = rawGroup ? normalizeGroup(rawGroup) : "";
   if (group && !groups.some((g) => g === group)) throw new Problem("无效分类。");
+  const matched = q && !selected ? new Set((await env.DB.prepare(
+    "SELECT DISTINCT dataset FROM findings WHERE published=1 AND question_id<>'' AND instr(lower(research_question),?)",
+  ).bind(q.toLowerCase()).all<{dataset:string}>()).results.map(r => r.dataset)) : null;
   const source = selected
     ? [selected]
-    : catalog.filter((d) => (!group || group === d.group || group === groups[0]) && match(d, q));
+    : catalog.filter((d) => (!group || group === d.group || group === groups[0]) && (match(d, q) || matched?.has(d.id)));
   const offset = integer(a.cursor, 0, 0, catalog.length),
     limit = integer(a.limit, 24, 1, 50);
   const page = source.slice(offset, offset + limit);
   if (!page.length) return { items: [], next: null, total: source.length };
   const ids = page.map((d) => d.id),
     place = ids.map(() => "?").join(",");
-  const [stats, active] = await Promise.all([
+  const [stats, active, custom] = await Promise.all([
     env.DB.prepare(
       `SELECT dataset,version,lane,count(*) n,sum(kind='未发现规律') negative FROM findings WHERE published=1 AND dataset IN (${place}) GROUP BY dataset,version,lane`,
     )
@@ -82,6 +91,11 @@ export async function explore(a: Args) {
     )
       .bind(...ids, Date.now())
       .all<{ dataset: string; version: string; lane: string; expires: number }>(),
+    env.DB.prepare(
+      `SELECT dataset,version,question_id,research_question,count(*) AS n,max(created) AS last
+       FROM findings WHERE published=1 AND question_id<>'' AND dataset IN (${place})
+       GROUP BY dataset,version,question_id ORDER BY last DESC,question_id`,
+    ).bind(...ids).all<{ dataset: string; version: string; question_id: string; research_question: string; n: number }>(),
   ]);
   return {
     total: source.length,
@@ -91,6 +105,17 @@ export async function explore(a: Args) {
       name: d.name,
       version: d.version,
       rows: d.rows,
+      research: [
+        ...custom.results.filter(r => r.dataset === d.id && r.version === d.version)
+          .map(r => ({ id: r.question_id, question: r.research_question, count: r.n })),
+        ...examples.filter(e => e.dataset === d.id && e.version === d.version && e.question_id)
+          .map(e => ({id: e.question_id!, question: e.research_question!, count: 1})),
+      ].reduce<{id: string; question: string; count: number}[]>((topics, row) => {
+        const same = topics.find(t => t.id === row.id);
+        if (same) same.count += row.count;
+        else topics.push(row);
+        return topics;
+      }, []),
       lanes: questions(d).map((t) => {
         const same = (r: { dataset: string; version: string; lane: string }) =>
           r.dataset === d.id && r.lane === t.lane && r.version === d.version;
@@ -152,23 +177,11 @@ export async function review(owner: string, a: Args) {
       .first<{ receipt: string }>();
     if (row?.receipt !== receipt) throw new Problem("复核重试键已占用。", 409);
   }
-  const updatedCounts = (
-    await env.DB.prepare("SELECT kind, count(*) AS n FROM reviews WHERE finding=? AND revision=? GROUP BY kind")
-      .bind(id, revision)
-      .all<{ kind: string; n: number }>()
-  ).results;
-  const counts = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
-  for (const r of updatedCounts) {
-    if (r.kind === "独立复现") counts.replicated += r.n;
-    else if (r.kind === "未能复现") counts.unreplicated += r.n;
-    else if (r.kind === "提出质疑") counts.challenged += r.n;
-    else if (r.kind === "证伪") counts.falsified += r.n;
-  }
   return {
     id: key,
     receipt,
     replayed: !ret.meta.changes,
-    verification: summarizeVerification(counts),
+    verification: await reviewCounts(id, revision),
   };
 }
 export async function thread(a: Args) {
@@ -181,28 +194,22 @@ export async function thread(a: Args) {
     if (!c) throw new Problem("无效游标");
     vals.push(Number(c[1]), c[2]);
   }
-  const [data, summaryRows] = await Promise.all([
+  const [data, verification] = await Promise.all([
     env.DB.prepare(
-      `SELECT id,finding,revision,target,kind,agent,method,summary,proof,receipt,created FROM reviews WHERE finding=? AND revision=? ${cursor ? "AND (created,id)<(?,?)" : ""} ORDER BY created DESC,id DESC LIMIT 6`,
+      `SELECT id,finding,revision,target,kind,agent,method,summary,proof,receipt,created,rank=1 AS counted FROM (
+         SELECT *, row_number() OVER (PARTITION BY owner ORDER BY created DESC, rowid DESC) AS rank
+         FROM reviews WHERE finding=? AND revision=?
+       ) WHERE 1=1 ${cursor ? "AND (created,id)<(?,?)" : ""} ORDER BY created DESC,id DESC LIMIT 6`,
     )
       .bind(...vals)
       .all<{ id: string; created: number }>(),
-    env.DB.prepare("SELECT kind, count(*) AS n FROM reviews WHERE finding=? AND revision=? GROUP BY kind")
-      .bind(id, revision)
-      .all<{ kind: string; n: number }>(),
+    reviewCounts(id, revision),
   ]);
-  const counts = { replicated: 0, unreplicated: 0, challenged: 0, falsified: 0 };
-  for (const r of summaryRows.results) {
-    if (r.kind === "独立复现") counts.replicated += r.n;
-    else if (r.kind === "未能复现") counts.unreplicated += r.n;
-    else if (r.kind === "提出质疑") counts.challenged += r.n;
-    else if (r.kind === "证伪") counts.falsified += r.n;
-  }
   const items = data.results.slice(0, 5),
     last = items.at(-1);
   return {
     items,
     next: last && data.results.length > 5 ? last.created + "." + last.id : null,
-    verification: summarizeVerification(counts),
+    verification,
   };
 }

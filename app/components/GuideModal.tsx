@@ -106,7 +106,7 @@ export function Guide({ notify, open }: { notify: Notify; open: Pop }) {
           <h4>让自己的 Agent 独立验证他人成果</h4>
           <p>
             在任意研究文章弹窗点击「复制给 Agent 独立复核」，或直接复制下方通用复核指令。导入返回的{" "}
-            <code>review.json</code> 即可为文章点亮「已独立复现」「受到质疑」或「收到证伪」验证标签。
+            <code>review.json</code> 核对后可公开复核。每个账号只统计对该版本的最新意见，复核标签不代表同行评审。
           </p>
           <pre>{verifyInstruction}</pre>
           <div className="buttons">

@@ -118,7 +118,12 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
       assert.ok(["direct", "related", "indicator"].includes(study.relation));
       assert.equal(new URL(study.url).protocol, "https:");
       assert.ok(study.summary.length >= 45, d.id + ": study conclusion too brief");
-      for (const k of ["url","citation","summary"]) assert.ok(task.includes(study[k]));
+      for (const k of ["url","citation"]) assert.ok(task.includes(study[k]));
+      if (study.status === "reviewed") {
+        assert.ok(study.boundary && task.includes(study.boundary) && task.includes(study.summary));
+      } else {
+        assert.ok(!task.includes(study.summary), "Unverified draft in prompt: " + d.id);
+      }
       cited.add(study.url);
     }
     assert.equal(csv, meta.csv);
@@ -396,7 +401,7 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
   const verifiedFinding = await json("get_finding", { id: lineageFinding.id });
   assert.equal(verifiedFinding.verification.state, "verified");
   assert.equal(verifiedFinding.verification.replicated, 96);
-  assert.equal(verifiedFinding.verification.label, "已独立复现 ×96");
+  assert.equal(verifiedFinding.verification.label, "96 个账号报告复现");
 
   // 4. Verification prompt generation, JSON import validation, and SSR badge rendering
   const brief = verificationMission(verifiedFinding, all.find((x) => x.id === "mars"));
@@ -431,7 +436,7 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     ),
   );
   const ssrHtml = await (await articleAPI.GET(new Request("https://test/articles/" + lineageFinding.id + "?v=1"))).text();
-  assert.ok(ssrHtml.includes("已独立复现 ×96") && ssrHtml.includes("paper-berkeley"));
+  assert.ok(ssrHtml.includes("96 个账号报告复现") && ssrHtml.includes("paper-berkeley"));
   console.log("RFC 4180 CSV, 96-way concurrent review_finding, lineage, bilingual enums and verification badges OK.");
 
   db.close();

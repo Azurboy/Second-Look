@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { hosted } from "../../lib/links";
-import { lookup, type Dataset } from "../../lib/catalog";
+import { currentDataset, lookup, type Dataset } from "../../lib/catalog";
 import { labels } from "../../lib/questions";
 import { useDetail, type Coverage, type Lane, type Pop } from "../client";
 import { Plate } from "./Primitives";
@@ -31,12 +31,24 @@ export function Atlas({ open, group, q }: { open: Pop; group: string; q: string 
       </div>
       {status}
       {data?.items.map((item) => {
-        const d = lookup(item.dataset)!;
+        const d = lookup(item.dataset);
+        if (!d || d.version !== item.version) {
+          const next = currentDataset(item.dataset);
+          return (
+            <div className="mapline" key={item.dataset}>
+              {next ? <button className="mapname" onClick={() => open({ type: "data", d: next })}>
+                {item.name} · 查看当前档案
+              </button> : <span>{item.name}</span>}
+              <span className="hint">版本已更新，旧记录单独保留</span>
+            </div>
+          );
+        }
         return (
           <div className="mapline" key={d.id}>
             <button className="mapname" onClick={() => open({ type: "data", d, index: 0, atlas: true })}>
               <Plate d={d} />
               {item.name}
+              {!!item.research?.length && <small>自主提问 {item.research.length}</small>}
             </button>
             {item.lanes.map((v, index) => (
               <button
@@ -86,20 +98,37 @@ export function LocalMap({
   d,
   choice,
   choose,
+  ask,
   start,
   open,
 }: {
   d: Dataset;
   choice: number;
+  ask: (question: string) => void;
   choose: (i: number) => void;
   start: () => void;
   open: Pop;
 }) {
   const { data, status } = useDetail<Coverage>("/api/map?dataset=" + d.id);
-  const v = data?.items[0]?.lanes;
+  const row = data?.items[0];
+  const v = row?.version === d.version ? row.lanes : undefined;
   return (
     <>
       {status}
+      {data && !v && <p className="hint">地图版本与当前档案不同，暂不合并统计。</p>}
+      {v && row && !!row.research?.length && (
+        <section className="questionShelf">
+          <h4>大家在研究什么</h4>
+          {row.research.map(topic => (
+            <details key={topic.id}>
+              <summary>{topic.question} · {topic.count} 篇</summary>
+              <button className="textlink" onClick={() => ask(topic.question)}>用这个问题重新分析</button>
+              <Results open={open} dataset={d.id} questionId={topic.id} />
+            </details>
+          ))}
+          <h4>其他参考方向</h4>
+        </section>
+      )}
       {v?.map((t, i) => (
         <button className="topic" aria-pressed={choice === i} key={i} onClick={() => choose(i)}>
           <span>{t.label}</span>

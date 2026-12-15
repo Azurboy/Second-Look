@@ -1,4 +1,4 @@
-import { catalog, groups, groupCounts, lookup, match } from "./catalog";
+import { currentDataset, historical, catalog, groups, groupCounts, match } from "./catalog";
 import { normalizeGroup } from "./taxonomy";
 
 export class Problem extends Error {
@@ -23,7 +23,11 @@ export function integer(v: unknown, def: number, min: number, max: number) {
   return v;
 }
 export function resolveDataset(a: Args) {
-  const d = lookup(arg(a.dataset));
+  const id = arg(a.dataset);
+  const old = historical(id);
+  if (old && a.version !== undefined)
+    throw new Problem(`旧档案 ${id} 已合并至 ${old.panel}。旧版 ${old.version} 全表 ${old.file}，请保留原版本复核。新研究请重新获取面板。`, 409);
+  const d = currentDataset(id);
   if (!d) throw new Problem("找不到该档案。", 404);
   if (a.version !== undefined && a.version !== d.version)
     throw new Problem("档案版本已变化，请重新取任务。", 409);

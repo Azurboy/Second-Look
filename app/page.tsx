@@ -31,8 +31,9 @@ import {
   X,
 } from "lucide-react";
 import { asset, hosted, isPages, repository } from "../lib/links";
-import { catalog, groupCounts, groups, lookup, match, type Dataset } from "../lib/catalog";
+import { catalog, currentDataset, groupCounts, groups, historical, lookup, match, type Dataset } from "../lib/catalog";
 import { changeURL, dateKey, num, type Notify, type Panel, type Sort } from "./client";
+import { studyRelation } from "../lib/profiles";
 import { Atlas } from "./components/AtlasView";
 import { DataPanel } from "./components/DataModal";
 import { EntryPanel } from "./components/EntryModal";
@@ -85,16 +86,27 @@ export default function Page() {
   useEffect(() => {
     try {
       const old = JSON.parse(localStorage.getItem("sl-collection") || "[]");
-      if (Array.isArray(old)) keep(old.filter((k) => lookup(k)));
+      if (Array.isArray(old)) keep([...new Set(old.flatMap((k) => currentDataset(k)?.id || []))]);
       display(localStorage.getItem("sl-view") === "grid");
     } catch {}
     function read() {
-      const [path, id, part] = location.hash.slice(1).split("/");
-      const d = lookup(id);
+      const [route, query] = location.hash.slice(1).split("?");
+      const [path, id, part] = route.split("/");
+      const params = new URLSearchParams(query);
+      const parentId = params.get("parent");
+      const question = params.get("question")?.slice(0, 500);
+      const d = currentDataset(id);
+      if (path === "data" && d && historical(id)) {
+        notify("这份档案已合并到「" + d.name + "」");
+        changeURL("data/" + d.id);
+      }
       show(path === "result" || path === "results" ? 1 : path === "saved" ? 2 : path === "map" ? 3 : 0);
       setPopup(
         path === "publish" && !isPages
-          ? { type: "new", d, index: part === "1" ? 1 : part === "2" ? 2 : 0 }
+          ? { type: "new", d, question,
+              parent: parentId && /^[a-zA-Z0-9_-]{1,100}$/.test(parentId)
+                ? { id: parentId, revision: Number(params.get("revision")) || 1, question } : undefined,
+              index: part === "1" ? 1 : part === "2" ? 2 : 0 }
           : path === "data" && d
             ? { type: "data", d, index: part === "1" ? 1 : part === "2" ? 2 : 0 }
             : path === "result" && id
@@ -127,7 +139,14 @@ export default function Page() {
 
   function open(p: Panel | null) {
     if (isPages && p?.type === "new") {
-      location.assign(hosted("/#publish/" + (p.d?.id || "") + "/" + (p.index || 0)));
+      const params = new URLSearchParams();
+      const question = p.question || p.parent?.question;
+      if (question) params.set("question", question);
+      if (p.parent) {
+        params.set("parent", p.parent.id);
+        params.set("revision", String(p.parent.revision));
+      }
+      location.assign(hosted("/#publish/" + (p.d?.id || "") + "/" + (p.index || 0) + (params.size ? "?" + params : "")));
       return;
     }
     setPopup(p);
@@ -426,7 +445,7 @@ export default function Page() {
                   const maxChips = grid ? 5 : 7;
                   const shownFields = d.fields.slice(0, maxChips);
                   const extraCols = d.fields.length - shownFields.length;
-                  const leadStudy = d.studies[0];
+                  const leadStudy = d.studies.find(s => s.status === "reviewed") || d.studies[0];
                   return (
                     <article key={d.id} className="dataCard">
                       <div className="cardTop">
@@ -469,11 +488,12 @@ export default function Page() {
                         {leadStudy && (
                           <div className="cardStudy">
                             <span className="studyBadge">
-                              论文结论{d.studies.length > 1 ? " · " + d.studies.length + " 篇" : ""}
+                              {studyRelation(leadStudy.relation)}{d.studies.length > 1 ? " · " + d.studies.length + " 篇" : ""}
                             </span>
                             <p className="studyLine">
-                              <strong>{leadStudy.citation}：</strong>
-                              {leadStudy.summary}
+                              <strong>{leadStudy.citation} </strong>
+                              {leadStudy.status === "reviewed" ? leadStudy.summary :
+                                <><span className="pendingStudy">结论待核对</span> {leadStudy.title || "打开档案查看文献线索"}</>}
                             </p>
                           </div>
                         )}
@@ -553,7 +573,7 @@ export default function Page() {
           ) : popup.type === "guide" ? (
             <Guide notify={notify} open={open} />
           ) : popup.type === "new" ? (
-            <EntryPanel index={popup.index} d={popup.d} r={popup.r} parent={popup.parent} finish={finish} />
+            <EntryPanel question={popup.question} index={popup.index} d={popup.d} r={popup.r} parent={popup.parent} finish={finish} />
           ) : (
             <FindingDetail
               revision={popup.revision}

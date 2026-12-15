@@ -269,3 +269,21 @@
 }
 
 
+
+.profile .studyTitle, .profile .studyScope, .questionText {
+  overflow-wrap: anywhere;
+  color: #46554d;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.profile .studyTitle { margin: 8px 0; font-style: italic; }
+.profile .studyScope { border-top: 1px solid #d5e1d7; padding-top: 8px; margin: 8px 0 2px; }
+.studyScope strong { color: var(--ink); display: block; }
+.profile .study p.studyFinding, .profileTask .customQuestionInput { font-size: 16px; }
+.pendingStudy { font-size: 14px; color: #785423; overflow-wrap: anywhere; }
+.cardStudy .studyLine { overflow-wrap: anywhere; font-size: 14px; }
+.cardStudy .studyBadge { font-size: 14px; }
+.questionShelf { border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.questionShelf summary, .questionText { color: var(--green); overflow-wrap: anywhere; }
+.questionShelf summary { font-weight: 600; padding: 10px 0; }
+.mapline .mapname small { color: var(--ink); font-size: 14px; }

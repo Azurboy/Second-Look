@@ -11,7 +11,7 @@ import { LocalMap } from "./AtlasView";
 import { Clipboard, Plate, SaveButton, Spark } from "./Primitives";
 import { Results } from "./ResultsList";
 
-export function Profile({ d }: { d: Dataset }) {
+export function Profile({ d, children }: { d: Dataset; children: React.ReactNode }) {
   return (
     <section aria-label="数据简介" className="profile">
       <p className="context">{d.brief}</p>
@@ -50,8 +50,9 @@ export function Profile({ d }: { d: Dataset }) {
           </dd>
         </div>
       </dl>
+      {children}
       <div className="studyHeading">
-        <h4>已发表研究与核心结论</h4>
+        <h4>相关文献与研究结论</h4>
         <a href={literatureSearch(d)} target="_blank" rel="noopener noreferrer">
           检索更多文献
           <ExternalLink />
@@ -67,10 +68,18 @@ export function Profile({ d }: { d: Dataset }) {
             </a>
             <span>{studyRelation(study.relation)}</span>
           </div>
-          <p className="studyFinding">
-            <em className="findingTag">结论</em>
-            {study.summary}
-          </p>
+          {study.title && <p className="studyTitle" lang="en">{study.title}</p>}
+          {study.status === "reviewed" ? (
+            <>
+              <p className="studyFinding">{study.summary}</p>
+              <p className="studyScope"><strong>用这张表能查到什么</strong>{study.boundary}</p>
+            </>
+          ) : (
+            <details className="pendingStudy">
+              <summary>{study.status === "metadata" ? "已匹配题录，结论和数据关联待核对" : "文献和结论待核对"} · 查看草稿</summary>
+              <p>{study.summary}</p>
+            </details>
+          )}
         </div>
       ))}
     </section>
@@ -100,7 +109,7 @@ export function DataPanel({
   const task = questions(d)[choice];
   const { data, status } = useDetail<{ csv: string }>(dataURL(d));
   const openMd = useMemo(
-    () => (data ? mission(d, data.csv, choice, customQ.trim() || "OPEN") : ""),
+    () => (data ? mission(d, data.csv, choice, customQ.trim() || null) : ""),
     [data, d, choice, customQ],
   );
   const md = useMemo(() => (data ? mission(d, data.csv, choice) : ""), [data, d, choice]);
@@ -136,42 +145,48 @@ export function DataPanel({
       </div>
       {tab === "数据简介" && (
         <>
-          <Profile d={d} />
-          <div className="profileTask">
-            <h4>提出你的问题，交给 Agent 验证</h4>
-            <p className="hint">
-              问题由你自己定义：输入你想检验的猜想，或留空把完整数据背景包交给 Agent 自主发现可证伪问题。
-            </p>
-            <input
-              type="text"
-              className="customQuestionInput"
-              value={customQ}
-              maxLength={240}
-              onChange={(e) => setCustomQ(e.target.value)}
-              placeholder="写下你想向这份数据提出的问题（可留空自由探索）…"
-              aria-label="自定义研究问题"
-            />
-            <div className="buttons">
-              {openMd ? (
-                <Clipboard value={openMd} notify={notify} cls="primary">
-                  {customQ.trim() ? "带问题复制给 Agent" : "复制数据包给 Agent"}
-                </Clipboard>
-              ) : (
-                status
-              )}
-              <button
-                disabled={!openMd}
-                className="secondary"
-                onClick={() => download(d.id + ".md", openMd, "text/markdown")}
-              >
-                <Download />
-                任务包
-              </button>
-              <button className="textlink" onClick={() => select("参考方向")}>
-                查看 3 个参考切入方向
-              </button>
+          <Profile d={d}>
+            <div className="profileTask">
+              <h4>提出你的问题，交给 Agent 验证</h4>
+              <p className="hint">
+                写下猜想，或留空让 Agent 自己提问。{d.sampleRows < d.rows && `任务包包含 ${num(d.sampleRows)} 行样本和 ${num(d.rows)} 行全表链接。`}
+              </p>
+              <input
+                type="text"
+                className="customQuestionInput"
+                value={customQ}
+                maxLength={500}
+                onChange={(e) => setCustomQ(e.target.value)}
+                placeholder="写下你想向这份数据提出的问题（可留空自由探索）…"
+                aria-label="自定义研究问题"
+              />
+              <div className="buttons">
+                {openMd ? (
+                  <Clipboard value={openMd} notify={notify} cls="primary">
+                    {customQ.trim() ? "带问题复制给 Agent" : "复制数据包给 Agent"}
+                  </Clipboard>
+                ) : (
+                  status
+                )}
+                <button
+                  disabled={!openMd}
+                  className="secondary"
+                  onClick={() => download(d.id + ".md", openMd, "text/markdown")}
+                >
+                  <Download />
+                  任务包
+                </button>
+                {customQ.trim() && (
+                  <button className="textlink" onClick={() => open({ type: "new", d, question: customQ.trim() })}>
+                    导入或撰写这项研究
+                  </button>
+                )}
+                <button className="textlink" onClick={() => select("参考方向")}>
+                  查看 3 个参考切入方向
+                </button>
+              </div>
             </div>
-          </div>
+          </Profile>
         </>
       )}
       {tab === "参考方向" && (
@@ -270,11 +285,11 @@ export function DataPanel({
               SHA-256
             </Clipboard>
           </div>
-          <p className="hint">预览仅显示前 20 行（支持 RFC 4180 标准转义单元格）。全表包含本站收录的全部行。</p>
+          <p className="hint">预览显示{d.rows > d.sampleRows ? "任务样本" : "全表"}的前 20 行。</p>
         </>
       )}
       {tab === "探索地图" && (
-        <LocalMap d={d} choice={choice} choose={choose} open={open} start={() => select("参考方向")} />
+        <LocalMap ask={(question) => { setCustomQ(question); select("数据简介"); }} d={d} choice={choice} choose={choose} open={open} start={() => select("参考方向")} />
       )}
       {tab === "站内文章" ? (
         <>

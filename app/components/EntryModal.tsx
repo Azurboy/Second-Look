@@ -10,7 +10,8 @@ import {
   type RecordInput,
   type RelatedDatasetRef,
 } from "../../lib/catalog";
-import { lanes, questions } from "../../lib/questions";
+import { lanes } from "../../lib/taxonomy";
+import { questions } from "../../lib/questions";
 import { normalizeKind } from "../../lib/taxonomy";
 import { call, download, exportRecord } from "../client";
 import { SignIn } from "./Primitives";
@@ -19,10 +20,12 @@ export function EntryPanel({
   d,
   r,
   parent,
+  question,
   finish,
   index = 0,
 }: {
   index?: number;
+  question?: string;
   d?: Dataset;
   r?: Finding;
   parent?: { id: string; revision: number; question?: string };
@@ -33,7 +36,8 @@ export function EntryPanel({
     dataset: d?.id || r?.dataset || catalog[0].id,
     scope: "",
     proof: "",
-    lane: lanes[index],
+    lane: question || parent?.question || !d ? "custom" : lanes[index],
+    research_question: question || parent?.question || "",
     article: "",
     ticket: "",
     agent: "",
@@ -62,6 +66,7 @@ export function EntryPanel({
         set({
           ...data,
           [key]: e.target.value,
+          ...(key === "lane" && e.target.value !== "custom" ? { research_question: "" } : {}),
           ...(key === "dataset" ? { version: lookup(e.target.value)?.version } : {}),
         }),
     };
@@ -77,7 +82,7 @@ export function EntryPanel({
       );
       if (!v || typeof v !== "object" || !lookup(v.dataset))
         throw new Error("缺少有效的 dataset 档案编号。请使用任务包中指定的成果格式。");
-      const updated: RecordInput = { ...blank };
+      const updated: RecordInput = { ...blank, lane: "question", research_question: "" };
       const textKeys = [
         "dataset",
         "scope",
@@ -93,6 +98,7 @@ export function EntryPanel({
         "code",
         "evidence",
         "parent_id",
+        "research_question",
         "next_question",
       ] as const;
       for (const key of textKeys) {
@@ -108,6 +114,9 @@ export function EntryPanel({
         throw new Error("kind 必须是探索发现、复现分析或未发现规律（亦支持 discovery/reanalysis/null_result）。");
       updated.kind = normKind;
       if (r && r.dataset !== v.dataset) throw new Error("修订时请保留原档案。");
+      if (updated.research_question?.trim()) updated.lane = "custom";
+      if (updated.lane === "custom" && !updated.research_question?.trim())
+        throw new Error("自主提问的成果必须包含 research_question。");
       if (!lanes.some((x) => x === updated.lane)) throw new Error("请检查研究方向 lane。");
       if (!v.version || v.version !== lookup(v.dataset)?.version)
         throw new Error("该结果所用版本与当前档案不符。");
@@ -260,6 +269,7 @@ export function EntryPanel({
             研究方向
             <div className="select">
               <select {...bind("lane")}>
+                <option value="custom">自主提问</option>
                 {questions(lookup(data.dataset)!).map((t) => (
                   <option value={t.lane} key={t.lane}>
                     {t.label} · {t.question}
@@ -269,6 +279,11 @@ export function EntryPanel({
               <ChevronDown />
             </div>
           </label>
+          {data.lane === "custom" && (
+            <label>本次研究的问题
+              <textarea required maxLength={500} {...bind("research_question")} placeholder="保留问题原文，方便后来的人比较同题研究" />
+            </label>
+          )}
           <label>
             分析范围
             <input
