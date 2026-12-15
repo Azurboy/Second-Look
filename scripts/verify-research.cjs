@@ -10,6 +10,30 @@ const { parseReviewImport, verificationMission } = load("lib/verification");
 const retired = require("../catalog/retired.json");
 
 async function run() {
+  const { anchors, sky, regionOf, pointFor } = load("lib/geography");
+  const { project, cluster } = load("lib/globe");
+  const assigned = [...anchors, ...sky].flatMap(a => a.ids);
+  assert.equal(new Set(assigned).size, assigned.length, "Each local or sky dataset has one anchor");
+  for (const id of assigned) assert.ok(lookup(id), "Unknown map id " + id);
+  assert.equal(regionOf("saturn"), "sky");
+  assert.equal(regionOf("wdi-demographics"), "world");
+  assert.equal(regionOf("alice"), "other");
+  assert.equal(pointFor("cherry").name, "京都");
+  for (const a of anchors) {
+    const cam = { lat: a.lat, lon: a.lon, zoom: 1 };
+    assert.ok(Math.abs(cam.lat)<=90 && Math.abs(cam.lon)<=180);
+    const p = project(a, cam);
+    assert.ok(Math.abs(p.x)+Math.abs(p.y)<1e-6 && p.z>.999);
+    assert.ok(project({lat: -a.lat, lon: a.lon+180},cam).z<0);
+    for (const width of [260, 620]) {
+      const nodes = cluster(anchors, cam, width, a.ids[0]);
+      assert.deepEqual(nodes.flatMap(n=>n.ids).sort(),
+        anchors.filter(n=>project(n,cam).z>.03).flatMap(n=>n.ids).sort());
+      assert.ok(nodes[0].ids.includes(a.ids[0]));
+    }
+  }
+  assert.equal(project({lat:0,lon:-179},{lat:0,lon:179,zoom:1}).z > .99,true);
+  console.log(anchors.length,"map anchors, sky topics, projection, horizon and clustering OK");
   require("./retired.cjs")();
   for (const [id, old] of Object.entries(retired)) {
     assert.ok(currentDataset(id) && !lookup(id));

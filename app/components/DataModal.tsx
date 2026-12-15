@@ -103,7 +103,7 @@ export function DataPanel({
   notify: Notify;
   open: Pop;
 }) {
-  const [tab, select] = useState(atlas ? "探索地图" : index ? "参考方向" : "数据简介"),
+  const [tab, select] = useState(atlas ? "研究进度" : index ? "参考方向" : "数据简介"),
     [choice, choose] = useState(index),
     [customQ, setCustomQ] = useState("");
   const task = questions(d)[choice];
@@ -128,7 +128,7 @@ export function DataPanel({
         <SaveButton d={d} active={active} toggle={toggle} />
       </div>
       <div className="tabs dataTabs" role="group" aria-label="档案内容">
-        {["数据简介", "参考方向", "数据预览", "探索地图", "站内文章"].map((name) => (
+        {["数据简介", "参考方向", "数据预览", "研究进度", "站内文章"].map((name) => (
           <button
             key={name}
             className={tab === name ? "on" : ""}
@@ -192,7 +192,7 @@ export function DataPanel({
       {tab === "参考方向" && (
         <>
           <h3>{task.question}</h3>
-          <button className="textlink" onClick={() => select("探索地图")}>
+          <button className="textlink" onClick={() => select("研究进度")}>
             {task.label} · 查看其他问题 <ChevronRight />
           </button>
           <p>{d.collection}</p>
@@ -288,7 +288,7 @@ export function DataPanel({
           <p className="hint">预览显示{d.rows > d.sampleRows ? "任务样本" : "全表"}的前 20 行。</p>
         </>
       )}
-      {tab === "探索地图" && (
+      {tab === "研究进度" && (
         <LocalMap ask={(question) => { setCustomQ(question); select("数据简介"); }} d={d} choice={choice} choose={choose} open={open} start={() => select("参考方向")} />
       )}
       {tab === "站内文章" ? (

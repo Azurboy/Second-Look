@@ -1,75 +1,31 @@
 "use client";
 import { useState, useEffect, useRef, useMemo } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
-  BookOpen,
-  ChartNoAxesCombined,
-  ChevronDown,
-  CloudSun,
-  Cpu,
-  Download,
-  Earth,
-  Landmark,
-  Layers3,
-  LayoutGrid,
-  Leaf,
-  List,
-  Palette,
-  Plus,
-  ScrollText,
-  Search,
-  Shuffle,
-  SquareTerminal,
-  Telescope,
-  TrainFront,
-  Trophy,
-  Users,
-  Waves,
-  Wheat,
-  X,
-} from "lucide-react";
+import { ChevronDown, Download, Plus, Search, SquareTerminal, X, SlidersHorizontal } from "lucide-react";
+import { regionOf, placeOf, type Region } from "../lib/geography";
+import { Observatory, IndexList, RegionFilter } from "./components/Observatory";
 import { asset, hosted, isPages, repository } from "../lib/links";
-import { catalog, currentDataset, groupCounts, groups, historical, lookup, match, type Dataset } from "../lib/catalog";
-import { changeURL, dateKey, num, type Notify, type Panel, type Sort } from "./client";
-import { studyRelation } from "../lib/profiles";
+import { catalog, currentDataset, groups, historical, match, type Dataset } from "../lib/catalog";
+import { changeURL, dateKey, type Notify, type Panel, type Sort } from "./client";
 import { Atlas } from "./components/AtlasView";
 import { DataPanel } from "./components/DataModal";
 import { EntryPanel } from "./components/EntryModal";
 import { FindingDetail } from "./components/FindingModal";
 import { Guide } from "./components/GuideModal";
-import { Brand, Dialog, Plate, SaveButton, Spark } from "./components/Primitives";
+import { Brand, Dialog } from "./components/Primitives";
 import { Results } from "./components/ResultsList";
 
-const views = ["数据目录", "研究文章", "我的收藏", "探索地图"];
-const icons = [
-  Layers3,
-  Leaf,
-  Telescope,
-  Earth,
-  Waves,
-  CloudSun,
-  Wheat,
-  Users,
-  Landmark,
-  BookOpen,
-  Cpu,
-  TrainFront,
-  ChartNoAxesCombined,
-  Palette,
-  ScrollText,
-  Trophy,
-];
+const views = ["探索地图", "研究文章", "我的收藏", "研究进度", "数据列表"];
+const routes = ["map", "results", "saved", "progress", "list"];
 
 export default function Page() {
+  const [initialized, markReady] = useState(false);
   const [view, show] = useState(0),
     [popup, setPopup] = useState<Panel | null>(null),
     [filter, select] = useState(0),
     [saved, keep] = useState<string[]>([]),
     [q, search] = useState(""),
-    [grid, display] = useState(false),
-    [limit, extend] = useState(30),
+    [region, scope] = useState<Region>("all"),
+    [focus, highlight] = useState("cherry"),
     [sort, order] = useState<Sort>("default"),
     [desc, down] = useState(false),
     [note, announce] = useState(""),
@@ -87,7 +43,6 @@ export default function Page() {
     try {
       const old = JSON.parse(localStorage.getItem("sl-collection") || "[]");
       if (Array.isArray(old)) keep([...new Set(old.flatMap((k) => currentDataset(k)?.id || []))]);
-      display(localStorage.getItem("sl-view") === "grid");
     } catch {}
     function read() {
       const [route, query] = location.hash.slice(1).split("?");
@@ -100,13 +55,25 @@ export default function Page() {
         notify("这份档案已合并到「" + d.name + "」");
         changeURL("data/" + d.id);
       }
-      show(path === "result" || path === "results" ? 1 : path === "saved" ? 2 : path === "map" ? 3 : 0);
+      show(path === "result" ? 1 : Math.max(0, routes.indexOf(path)));
+      if (d && (path === "map" || path === "data")) {
+        highlight(d.id);
+        scope("all");
+        search("");
+        select(0);
+      }
       setPopup(
         path === "publish" && !isPages
-          ? { type: "new", d, question,
-              parent: parentId && /^[a-zA-Z0-9_-]{1,100}$/.test(parentId)
-                ? { id: parentId, revision: Number(params.get("revision")) || 1, question } : undefined,
-              index: part === "1" ? 1 : part === "2" ? 2 : 0 }
+          ? {
+              type: "new",
+              d,
+              question,
+              parent:
+                parentId && /^[a-zA-Z0-9_-]{1,100}$/.test(parentId)
+                  ? { id: parentId, revision: Number(params.get("revision")) || 1, question }
+                  : undefined,
+              index: part === "1" ? 1 : part === "2" ? 2 : 0,
+            }
           : path === "data" && d
             ? { type: "data", d, index: part === "1" ? 1 : part === "2" ? 2 : 0 }
             : path === "result" && id
@@ -129,6 +96,7 @@ export default function Page() {
       }
     }
     read();
+    markReady(true);
     window.addEventListener("hashchange", read);
     window.addEventListener("keydown", keys);
     return () => {
@@ -146,7 +114,9 @@ export default function Page() {
         params.set("parent", p.parent.id);
         params.set("revision", String(p.parent.revision));
       }
-      location.assign(hosted("/#publish/" + (p.d?.id || "") + "/" + (p.index || 0) + (params.size ? "?" + params : "")));
+      location.assign(
+        hosted("/#publish/" + (p.d?.id || "") + "/" + (p.index || 0) + (params.size ? "?" + params : "")),
+      );
       return;
     }
     setPopup(p);
@@ -157,17 +127,21 @@ export default function Page() {
           ? "guide"
           : p?.type === "finding"
             ? "result/" + p.id + (p.revision ? "/" + p.revision : "")
-            : ["", "results", "saved", "map"][view],
+            : view === 0
+              ? "map/" + (selected?.id || "")
+              : routes[view],
     );
   }
 
   function go(i: number) {
     show(i);
-    select(0);
-    search("");
-    extend(30);
+    if (![0, 4].includes(i) || ![0, 4].includes(view)) {
+      select(0);
+      search("");
+      scope("all");
+    }
     setPopup(null);
-    changeURL(["", "results", "saved", "map"][i]);
+    changeURL(routes[i]);
     window.scrollTo(0, 0);
   }
 
@@ -188,19 +162,21 @@ export default function Page() {
     }
   }
 
-  function mode(isGrid: boolean) {
-    display(isGrid);
-    try {
-      localStorage.setItem("sl-view", isGrid ? "grid" : "list");
-    } catch {}
-  }
-
   function choose(i: number) {
     select(i);
-    extend(30);
-    window.scrollTo(0, 0);
   }
-
+  function pick(d: Dataset) {
+    highlight(d.id);
+    if (view !== 0) {
+      show(0);
+      window.scrollTo(0, 0);
+    }
+    changeURL("map/" + d.id);
+  }
+  function inspect(d: Dataset) {
+    highlight(d.id);
+    open({ type: "data", d });
+  }
   function sortBy(k: Sort) {
     if (sort === k && desc === (k !== "rows")) {
       order("default");
@@ -209,12 +185,14 @@ export default function Page() {
       down(sort === k ? !desc : k === "rows");
       order(k);
     }
-    extend(30);
   }
 
-  const data = useMemo(() => {
+  const matched = useMemo(() => {
     const items = catalog.filter(
-      (d) => (view !== 2 || saved.includes(d.id)) && (!filter || d.group === groups[filter]) && match(d, q),
+      (d) =>
+        (view !== 2 || saved.includes(d.id)) &&
+        (!filter || d.group === groups[filter]) &&
+        (match(d, q) || placeOf(d.id).includes(q.trim())),
     );
     if (sort !== "default")
       items.sort(
@@ -229,24 +207,13 @@ export default function Page() {
     return items;
   }, [view, filter, saved, q, sort, desc]);
 
-  const counts =
-    view === 2
-      ? groups.map((group, i) => (i ? saved.filter((k) => lookup(k)?.group === group).length : saved.length))
-      : groupCounts;
-
-  function random() {
-    if (data.length) open({ type: "data", d: data[Math.floor(Math.random() * data.length)] });
-  }
-
-  function sortButton(k: Sort, title: string) {
-    return (
-      <button onClick={() => sortBy(k)} title={"按" + title + "排序"} className={sort === k ? "sorted" : ""}>
-        {title}
-        {sort === k ? desc ? <ArrowDown /> : <ArrowUp /> : k === "rows" ? <ArrowUpDown /> : null}
-      </button>
-    );
-  }
-
+  const data = region === "all" ? matched : matched.filter((d) => regionOf(d.id) === region);
+  const selected = data.find((d) => d.id === focus) || data[0];
+  const listProps = { data, selected, pick, inspect, saved, toggle };
+  const browsing = view === 0 || view === 4 || view === 2;
+  useEffect(() => {
+    if (initialized && !popup && view === 0 && selected) changeURL("map/" + selected.id);
+  }, [view, popup, selected, initialized]);
   const toast = note ? (
     <div className="toast" role="status">
       {note}
@@ -255,14 +222,14 @@ export default function Page() {
 
   return (
     <>
-      <header>
+      <header className="mast">
         <div className="top wrap">
           <button aria-label="Second Look 首页" className="brand" onClick={() => go(0)}>
             <Brand />
             Second Look
           </button>
           <nav>
-            {[0, 3, 1, 2].map((i) => (
+            {[0, 4, 3, 1, 2].map((i) => (
               <button key={i} onClick={() => go(i)} aria-current={i === view ? "page" : undefined}>
                 {views[i]}
               </button>
@@ -293,239 +260,100 @@ export default function Page() {
           </div>
         </div>
       </header>
-      <main className={"wrap " + (view === 1 ? "resultsView" : "")}>
-        {view !== 1 && (
-          <aside>
-            <div className="sectionHead">分类</div>
-            <div className="categories">
-              {groups.map((g, i) => {
-                const Icon = icons[i];
-                return (
-                  <button aria-pressed={filter === i} onClick={() => choose(i)} key={g}>
-                    <Icon />
-                    {g}
-                    <span>{counts[i]}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <button className="random" onClick={random} disabled={!data.length}>
-              <Shuffle />
-              随机探索
-            </button>
-          </aside>
-        )}
-        <section className="content">
-          <div className="toolbar">
-            <h1>
-              {view === 1 ? (
-                "研究文章"
-              ) : view === 2 && !filter ? (
-                "我的收藏"
-              ) : view === 3 && !filter ? (
-                "探索地图"
-              ) : filter ? (
-                groups[filter]
-              ) : (
-                <span className="motto">What have we missed?</span>
-              )}
-              {view !== 1 && (
-                <>
-                  <sup>{data.length}</sup>
-                  <span className="categoryPicker">
-                    <ChevronDown />
-                    <select aria-label="分类" value={filter} onChange={(e) => choose(+e.target.value)}>
-                      {groups.map((g, i) => (
-                        <option value={i} key={g}>
-                          {g}　{counts[i]}
-                        </option>
-                      ))}
-                    </select>
-                  </span>
-                </>
-              )}
-            </h1>
-            <div className="tools">
-              <label className="search">
-                <Search />
-                <input
-                  aria-label="搜索"
-                  placeholder={view === 1 ? "搜索标题或 Agent" : "搜索数据集、描述、字段、论文…"}
-                  ref={input}
-                  value={q}
-                  maxLength={100}
-                  onChange={(e) => {
-                    search(e.target.value);
-                    extend(30);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") search("");
-                  }}
-                />
-                {q ? (
-                  <button onClick={() => search("")} aria-label="清除搜索">
-                    <X />
-                  </button>
-                ) : (
-                  <kbd>/</kbd>
-                )}
-              </label>
-              {view !== 1 && (
-                <>
-                  <button
-                    className="mobileRandom icon"
-                    title="随机探索"
-                    disabled={!data.length}
-                    onClick={random}
-                  >
-                    <Shuffle />
-                  </button>
-                  {view !== 3 && (
-                    <div className="switch">
-                      {[List, LayoutGrid].map((Icon, i) => (
-                        <button
-                          key={i}
-                          aria-label={i ? "双列卡片" : "单列卡片"}
-                          title={i ? "双列卡片" : "单列卡片"}
-                          onClick={() => mode(!!i)}
-                          aria-pressed={grid === !!i}
-                        >
-                          <Icon />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-          {view === 1 ? (
-            <Results q={q} key={q + "-" + stamp} open={open} showFilters />
-          ) : view === 3 ? (
-            <Atlas key={filter + "-" + q + "-" + stamp} q={q} group={groups[filter]} open={open} />
-          ) : (
-            <>
-              <div className="catalogBar">
-                <span className="catalogLegend">数据集描述与原始字段 · 浏览数据背景，由你自己提出问题</span>
-                <div className="sortGroup" role="group" aria-label="排序方式">
-                  {sort !== "default" && (
-                    <button
-                      className="resetSort"
-                      onClick={() => {
-                        order("default");
-                        down(false);
-                        extend(30);
-                      }}
-                    >
-                      默认
-                    </button>
-                  )}
-                  {sortButton("name", "名称")}
-                  {sortButton("org", "来源")}
-                  {sortButton("period", "时间范围")}
-                  {sortButton("rows", "规模")}
-                </div>
-                <div className="mobileSort">
-                  <div className="select">
-                    <select aria-label="排序" value={sort} onChange={(e) => sortBy(e.target.value as Sort)}>
-                      {["默认排序", "按名称", "按来源", "按起始年份", "按表格行数"].map((v, i) => (
-                        <option key={v} value={["default", "name", "org", "period", "rows"][i]}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown />
-                  </div>
-                </div>
-              </div>
-              <div className={grid ? "cardGrid" : "cardStack"}>
-                {data.slice(0, limit).map((d) => {
-                  const cleanBrief = d.brief.replace(/\s*任务包沿记录顺序等距抽样。$/, "");
-                  const shortSource = d.source.split(" · ")[0];
-                  const maxChips = grid ? 5 : 7;
-                  const shownFields = d.fields.slice(0, maxChips);
-                  const extraCols = d.fields.length - shownFields.length;
-                  const leadStudy = d.studies.find(s => s.status === "reviewed") || d.studies[0];
-                  return (
-                    <article key={d.id} className="dataCard">
-                      <div className="cardTop">
-                        <button
-                          className="cardTrigger"
-                          title={d.coverage + " · 每行代表" + d.rowUnit}
-                          onClick={() => open({ type: "data", d })}
-                        >
-                          <Plate d={d} />
-                          <span className="cardHeading">
-                            <span className="cardTitle">{d.name}</span>
-                            <span className="cardMeta">
-                              <em className="groupBadge">{d.group}</em>
-                              <span>{shortSource}</span>
-                              <span className="tabular">{d.period}</span>
-                              <span className="tabular">
-                                {d.coverage} · {num(d.rows)} 行 × {d.fields.length} 列
-                              </span>
-                            </span>
-                          </span>
-                        </button>
-                        <div className="cardAside">
-                          <Spark d={d} />
-                          <SaveButton d={d} active={saved.includes(d.id)} toggle={() => toggle(d)} />
-                        </div>
-                      </div>
-                      <div className="cardBody">
-                        <p className="cardDesc">{cleanBrief}</p>
-                      </div>
-                      <div className="cardFoot">
-                        <div className="cardFields">
-                          <span className="footLabel">字段</span>
-                          {shownFields.map((f, idx) => (
-                            <span key={f} className="miniField" title={f + " · " + d.units[idx]}>
-                              <code>{f}</code>
-                            </span>
-                          ))}
-                          {extraCols > 0 && <span className="moreFields">+{extraCols} 列</span>}
-                        </div>
-                        {leadStudy && (
-                          <div className="cardStudy">
-                            <span className="studyBadge">
-                              {studyRelation(leadStudy.relation)}{d.studies.length > 1 ? " · " + d.studies.length + " 篇" : ""}
-                            </span>
-                            <p className="studyLine">
-                              <strong>{leadStudy.citation} </strong>
-                              {leadStudy.status === "reviewed" ? leadStudy.summary :
-                                <><span className="pendingStudy">结论待核对</span> {leadStudy.title || "打开档案查看文献线索"}</>}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-              {data.length > limit && (
-                <button className="secondary more" onClick={() => extend(limit + 30)}>
-                  加载更多
-                  <ChevronDown />
+      <main className={"wrap journal " + (view === 0 ? "mapPage" : "")}>
+        <div className="controlLine">
+          {!browsing && <h1>{views[view]}</h1>}
+          <div className="findTools">
+            <label className="finder">
+              <Search />
+              <input
+                type="text"
+                aria-label="搜索"
+                placeholder={
+                  view === 1 ? "搜索标题或 Agent" : view === 3 ? "搜索档案或研究问题" : "搜索地点、数据集、字段…"
+                }
+                value={q}
+                ref={input}
+                maxLength={100}
+                onChange={(e) => search(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") search("");
+                  else if (e.key === "Enter" && browsing && selected && !e.nativeEvent.isComposing) {
+                    if (data.length === 1) inspect(selected);
+                    else if (view === 0) go(4);
+                  }
+                }}
+              />
+              {q ? (
+                <button aria-label="清除搜索" onClick={() => search("")}>
+                  <X />
                 </button>
+              ) : (
+                <kbd>/</kbd>
               )}
-              {!data.length && (
-                <div className="empty">
-                  <p>{view === 2 && !saved.length ? "还没有收藏的数据集" : "没有匹配的数据集"}</p>
-                  <button
-                    className="secondary"
-                    onClick={() => {
-                      choose(0);
-                      search("");
-                      if (view === 2 && !saved.length) go(0);
-                    }}
-                  >
-                    {view === 2 && !saved.length ? "浏览目录" : "清除筛选"}
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-        </section>
+            </label>
+            {view !== 1 && (
+              <label className="discipline">
+                <SlidersHorizontal />
+                {groups[filter] === "全部数据" ? "全部学科" : groups[filter]}
+                <ChevronDown />
+                <select aria-label="学科" value={filter} onChange={(e) => choose(Number(e.target.value))}>
+                  {groups.map((g, i) => (
+                    <option key={g} value={i}>
+                      {i ? g : "全部学科"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          {browsing && <RegionFilter data={matched} value={region} change={scope} />}
+        </div>
+        {view === 1 ? (
+          <Results q={q} key={q + "-" + stamp} open={open} showFilters />
+        ) : view === 3 ? (
+          <Atlas key={filter + "-" + q + "-" + stamp} q={q} group={groups[filter]} open={open} />
+        ) : !data.length ? (
+          <div className="empty">
+            <p>{view === 2 && !saved.length ? "还没有收藏的档案" : "没有匹配的档案"}</p>
+            <button
+              className="secondary"
+              onClick={() => {
+                choose(0);
+                scope("all");
+                search("");
+                if (view === 2 && !saved.length) go(0);
+              }}
+            >
+              {view === 2 && !saved.length ? "探索地图" : "清除筛选"}
+            </button>
+          </div>
+        ) : view === 0 ? (
+          <Observatory filters={filter + "-" + region + "-" + q} {...listProps} />
+        ) : (
+          <IndexList {...listProps} sort={sort} desc={desc} order={sortBy} />
+        )}
+        {view === 0 && (
+          <div className="mapCaption">
+            <span>
+              {selected && regionOf(selected.id) === "sky"
+                ? "点击天体查看相关档案，数字为档案数。"
+                : selected && regionOf(selected.id) !== "place"
+                  ? "这些档案按学科分组，点击学科查看对应档案。"
+                  : "标记表示研究区域，数字为附近档案数。" +
+                    (data.some((d) => d.id === "saturn") ? "点击土星可进入星空。" : "")}
+            </span>
+            {selected && regionOf(selected.id) !== "sky" && (
+              <a
+                href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                地形底图 · NASA Blue Marble
+              </a>
+            )}
+          </div>
+        )}
       </main>
       <footer className="wrap">
         <a href={repository} target="_blank" rel="noopener noreferrer">
@@ -551,11 +379,7 @@ export default function Page() {
         <Dialog
           key={
             popup.type +
-            (popup.type === "data"
-              ? popup.d.id
-              : popup.type === "finding"
-                ? popup.id + "-" + popup.revision
-                : "")
+            (popup.type === "data" ? popup.d.id : popup.type === "finding" ? popup.id + "-" + popup.revision : "")
           }
           close={() => open(null)}
           small={popup.type === "guide"}
@@ -573,15 +397,16 @@ export default function Page() {
           ) : popup.type === "guide" ? (
             <Guide notify={notify} open={open} />
           ) : popup.type === "new" ? (
-            <EntryPanel question={popup.question} index={popup.index} d={popup.d} r={popup.r} parent={popup.parent} finish={finish} />
-          ) : (
-            <FindingDetail
-              revision={popup.revision}
-              id={popup.id}
-              notify={notify}
-              open={open}
+            <EntryPanel
+              question={popup.question}
+              index={popup.index}
+              d={popup.d}
+              r={popup.r}
+              parent={popup.parent}
               finish={finish}
             />
+          ) : (
+            <FindingDetail revision={popup.revision} id={popup.id} notify={notify} open={open} finish={finish} />
           )}
           {toast}
         </Dialog>

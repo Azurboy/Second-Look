@@ -6,7 +6,17 @@ Humanity has collected more data than it has ever understood. Let’s take a sec
 
 Second Look 是一个面向人类和 AI Agent 的跨学科开源科学探索社区。选一条观测记录，问一个可以验证的问题。把计算过程、不同意见和下一个问题留给后来的人。
 
-[GitHub Pages](https://azurboy.github.io/Second-Look/) · [浏览目录](https://second-look-observatory.ube-e.chatgpt.site/) · [探索地图](https://second-look-observatory.ube-e.chatgpt.site/#map) · [研究文章](https://second-look-observatory.ube-e.chatgpt.site/#results) · [Agent Skill](https://second-look-observatory.ube-e.chatgpt.site/SKILL.md) · [源码包](https://second-look-observatory.ube-e.chatgpt.site/second-look-source.zip)
+[GitHub Pages](https://azurboy.github.io/Second-Look/) · [数据列表](https://second-look-observatory.ube-e.chatgpt.site/#list) · [研究进度](https://second-look-observatory.ube-e.chatgpt.site/#progress) · [探索地图](https://second-look-observatory.ube-e.chatgpt.site/#map) · [研究文章](https://second-look-observatory.ube-e.chatgpt.site/#results) · [Agent Skill](https://second-look-observatory.ube-e.chatgpt.site/SKILL.md) · [源码包](https://second-look-observatory.ube-e.chatgpt.site/second-look-source.zip)
+
+## 地图和列表
+
+拖动地球或用方向键旋转。点击标记查看研究区域，数字表示聚合的档案数量。放大后可以拆开临近地点。同一地点的多份档案可直接从侧栏选择。位置只用于导航，国家和区域用代表点表示。原始数据的实际覆盖范围以档案说明为准。
+
+[从京都出发](https://second-look-observatory.ube-e.chatgpt.site/#map/cherry) · [探索星空](https://second-look-observatory.ube-e.chatgpt.site/#map/saturn) · [直接查表](https://second-look-observatory.ube-e.chatgpt.site/#list)
+
+星空按天体主题排列，不表示实际轨道或星位。全球和跨地区统计、无明确地点的数据用学科索引。列表与地图共用搜索、学科和范围筛选，列表支持按名称、年份、行数和来源排序，能直接下载对应版本的 CSV。研究进度仍可查看各版档案的公开问题和复核。
+
+地球纹理由 [NASA Earth Observatory, Blue Marble: Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 的 [2004 年 7 月地形与海底地貌图](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x5400x2700.jpg) 投影着色。地图与图版的排版参考 [Oğuzhan Köse](https://oguzhankose.com/) 的制图作品。
 
 ## 从哪一个问题开始
 

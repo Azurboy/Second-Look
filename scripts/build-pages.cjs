@@ -21,7 +21,7 @@ for (const d of catalog) {
   assert.equal(parseCSV(samples[d.id]).length, d.sampleRows + 1);
   fs.writeFileSync(out + "/samples/" + d.id + "." + d.version + ".csv", samples[d.id]);
 }
-for (const file of ["SKILL.md", "second-look-skill.zip", "favicon.svg", "data/catalog.json"]) {
+for (const file of ["SKILL.md", "second-look-skill.zip", "favicon.svg", "data/catalog.json", "atlas/relief.jpg"]) {
   assert.ok(fs.existsSync(out + "/" + file));
 }
 console.log("Pages ready:", catalog.length, "datasets and task samples.");
