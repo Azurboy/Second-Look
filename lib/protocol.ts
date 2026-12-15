@@ -9,6 +9,11 @@ export class Problem extends Error {
     super(message);
   }
 }
+export function checkPublicText(input: unknown) {
+  if (/look(?:-[a-z2-9]{4}){8}|sl_[a-f0-9]{64}|-----BEGIN [A-Z ]*PRIVATE KEY/i.test(JSON.stringify(input)))
+    throw new Problem("内容似乎包含登录密钥或 Agent 凭证，请先删除。");
+}
+
 export type Args = Record<string, unknown>;
 export function arg(v: unknown, n = 100) {
   if (v === undefined) return "";

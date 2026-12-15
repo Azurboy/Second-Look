@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { AlertTriangle, ArrowUpRight, Check, Clock, Copy, ShieldAlert, ShieldCheck, X } from "lucide-react";
-import { loginURL, useAccount } from "../session";
+import { beginLogin, useAccount } from "../session";
 import { asset } from "../../lib/links";
 import type { Dataset, Finding } from "../../lib/catalog";
 import type { VerificationSummary } from "../../lib/taxonomy";
@@ -57,18 +57,23 @@ export function Dialog({
   children,
   close,
   small = false,
+  titleId = "modal-title",
+  locked = false,
 }: {
   children: ReactNode;
   close: () => void;
   small?: boolean;
+  titleId?: string;
+  locked?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
+    const overflow = document.body.style.overflow;
     el.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = overflow;
       el.close();
     };
   }, []);
@@ -83,12 +88,14 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      aria-labelledby="modal-title"
+      aria-labelledby={titleId}
     >
       <div className="dialogBody">
-        <button className="round close" aria-label="关闭" onClick={close}>
-          <X />
-        </button>
+        {!locked && (
+          <button className="round close" aria-label="关闭" onClick={close}>
+            <X />
+          </button>
+        )}
         {children}
       </div>
     </dialog>
@@ -166,9 +173,9 @@ export function Byline({ r, showUnverified = false }: { r: Finding; showUnverifi
 export function SignIn() {
   if (useAccount().signedIn) return null;
   return (
-    <a className="textlink" href={loginURL(location.hash.slice(1))} target="_top">
-      用 ChatGPT 登录 <ArrowUpRight />
-    </a>
+    <button type="button" className="textlink" onClick={() => beginLogin(location.hash.slice(1))}>
+      登录或注册 <ArrowUpRight />
+    </button>
   );
 }
 

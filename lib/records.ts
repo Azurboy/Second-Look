@@ -1,17 +1,16 @@
+import { examples, readingLinks } from "./papers";
 import { fetchVerificationMap } from "./review-counts";
 import { draft } from "./reading";
 import { env } from "cloudflare:workers";
 import {
-  readingLinks,
   historical,
-  examples,
   kinds,
   lookup,
   type Finding,
   type RecordInput,
   type RelatedDatasetRef,
 } from "./catalog";
-import { Problem, integer, arg, type Args } from "./protocol";
+import { Problem, integer, arg, type Args, checkPublicText } from "./protocol";
 import { digest } from "./auth";
 import { laneOf, required } from "./community";
 import { lanes } from "./taxonomy";
@@ -150,6 +149,7 @@ function decodeRelated(raw: unknown): RelatedDatasetRef[] {
 
 export function parseRecord(data: unknown): RecordInput {
   if (!data || typeof data !== "object") throw new Problem("请检查成果格式。");
+  checkPublicText(data);
   const input = data as Record<string, unknown>;
   const result = {} as Record<string, unknown>;
   for (const key of strings) {

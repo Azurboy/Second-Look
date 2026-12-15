@@ -1,16 +1,9 @@
-// Development only. No production sessions or credentials are accepted here.
+// The same request dispatcher as production, with a private in-memory SQLite database.
 const { load } = require("./sqlite.cjs");
-const modules = Object.fromEntries(
-  ["account", "pair", "agent", "catalog", "data", "map", "results", "reviews", "feed", "public"].map((k) => [
-    "/api/" + k,
-    load("app/api/" + k + "/route"),
-  ]),
-);
-modules["/mcp"] = load("app/mcp/route");
-modules["/articles"] = load("app/articles/[id]/route");
+const worker = load("worker").default;
 module.exports = async (req, res, next) => {
   try {
-    const url = new URL(req.url, "http://127.0.0.1");
+    const url = new URL(req.url, "http://" + req.headers.host);
     if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".csv")) {
       const old = require("./retired.cjs")(null, url.pathname);
       if (old) {
@@ -18,13 +11,7 @@ module.exports = async (req, res, next) => {
         return res.end(old);
       }
     }
-    const route = modules[url.pathname.startsWith("/articles/") ? "/articles" : url.pathname];
-    if (!route || !Object.hasOwn(modules, url.pathname.startsWith("/articles/") ? "/articles" : url.pathname))
-      return next();
-    if (!Object.hasOwn(route, req.method)) {
-      res.writeHead(405);
-      return res.end();
-    }
+    if (!/^\/(api\/|mcp$|articles\/)/.test(url.pathname)) return next();
     const headers = new Headers();
     for (const k of [
       "content-type",
@@ -34,16 +21,14 @@ module.exports = async (req, res, next) => {
       "content-length",
       "x-second-look-key",
       "origin",
+      "cookie",
     ])
       if (req.headers[k]) headers.set(k, req.headers[k]);
-    if (!headers.has("x-second-look-key")) {
-      headers.set("oai-authenticated-user-id", "local-scientist");
-    }
-    const response = await route[req.method](
+    const response = await worker.fetch(
       new Request(url, {
         method: req.method,
         headers,
-        ...(req.method === "GET" ? {} : { body: req, duplex: "half" }),
+        ...(req.method === "GET" || req.method === "HEAD" ? {} : { body: req, duplex: "half" }),
       }),
     );
     res.writeHead(response.status, Object.fromEntries(response.headers));

@@ -7,8 +7,10 @@ type Account = { signedIn: boolean; name?: string; saved: string[] };
 const guest: Account = { signedIn: false, saved: [] };
 export const Session = createContext(guest);
 export const useAccount = () => useContext(Session);
-export const loginURL = (route: string) =>
-  hosted("/signin-with-chatgpt?return_to=" + encodeURIComponent("/#" + route));
+export const beginLogin = (route: string) => {
+  if (isPages) location.assign(hosted("/?login=1#" + route));
+  else window.dispatchEvent(new Event("second-look-login"));
+};
 
 function validIDs(values: unknown) {
   return Array.isArray(values)

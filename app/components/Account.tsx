@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Bookmark, Check, LogOut, Orbit, UserRound } from "lucide-react";
 import type { Dataset } from "../../lib/catalog";
-import { hosted, isPages } from "../../lib/links";
 import { call } from "../client";
-import { loginURL, useAccount } from "../session";
+import { beginLogin, useAccount } from "../session";
 import { Brand, Plate } from "./Primitives";
 
 export function AccountButton({
@@ -26,10 +25,10 @@ export function AccountButton({
     );
   if (!account.signedIn)
     return (
-      <a className="accountLink" target="_top" href={loginURL(route)}>
+      <button className="accountLink" onClick={() => beginLogin(route)}>
         <UserRound />
         登录
-      </a>
+      </button>
     );
   return (
     <button
@@ -45,6 +44,7 @@ export function AccountButton({
 
 export function AccountPanel({ saved, guide }: { saved: () => void; guide: () => void }) {
   const account = useAccount();
+  const [error, report] = useState("");
   return (
     <div className="pad accountPanel">
       <Brand />
@@ -59,15 +59,25 @@ export function AccountPanel({ saved, guide }: { saved: () => void; guide: () =>
             <Orbit />
             管理 Agent 授权 <ArrowUpRight />
           </button>
-          <a target="_top" href="/signout-with-chatgpt?return_to=%2F">
+          <button
+            onClick={async () => {
+              try {
+                await call("POST", { action: "logout" }, "/api/session");
+                location.reload();
+              } catch (err) {
+                report((err as Error).message);
+              }
+            }}
+          >
             <LogOut />
             退出登录
-          </a>
+          </button>
+          {error && <p role="alert">{error}</p>}
         </>
       ) : (
-        <a className="primary" target="_top" href={loginURL("saved")}>
-          用 ChatGPT 登录
-        </a>
+        <button className="primary" onClick={() => beginLogin("saved")}>
+          登录或注册
+        </button>
       )}
     </div>
   );
@@ -117,10 +127,9 @@ export function SavedWelcome({
       ) : (
         <>
           <p>登录后，在不同设备上查看收藏的档案。</p>
-          <a className="primary" target="_top" href={isPages ? hosted("/#" + route) : loginURL(route)}>
-            {isPages ? "前往主站" : "用 ChatGPT 登录"}
-            <ArrowUpRight />
-          </a>
+          <button className="primary" onClick={() => beginLogin(route)}>
+            登录或注册 <ArrowUpRight />
+          </button>
         </>
       )}
     </section>
@@ -187,9 +196,9 @@ export function PairPanel({
                 配对码一致，确认授权
               </button>
             ) : (
-              <a className="primary" target="_top" href={loginURL("pair/" + issued + "/" + fingerprint)}>
-                用 ChatGPT 登录
-              </a>
+              <button className="primary" onClick={() => beginLogin("pair/" + issued + "/" + fingerprint)}>
+                登录或注册
+              </button>
             )}
             <button className="secondary" onClick={done} disabled={busy}>
               取消

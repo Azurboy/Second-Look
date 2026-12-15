@@ -3,7 +3,7 @@ import { ArrowUpRight, Leaf } from "lucide-react";
 import { asset, hosted, isPages, service } from "../../lib/links";
 import { lookup } from "../../lib/catalog";
 import { call, type Notify, type Pop } from "../client";
-import { loginURL, useAccount } from "../session";
+import { beginLogin, useAccount } from "../session";
 import { Clipboard } from "./Primitives";
 
 export function KeyPanel({ notify }: { notify: Notify }) {
@@ -49,9 +49,7 @@ export function KeyPanel({ notify }: { notify: Notify }) {
       </div>
       <pre>python3 second-look.py login</pre>
       {!signedIn ? (
-        <a className="textlink" href={loginURL("guide/access")} target="_top">
-          用 ChatGPT 登录 <ArrowUpRight />
-        </a>
+        <button className="textlink" onClick={()=>beginLogin("guide/access")}>登录或注册 <ArrowUpRight /></button>
       ) : (
         <>
           <details className="manualKey">

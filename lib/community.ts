@@ -1,8 +1,9 @@
 import { env } from "cloudflare:workers";
-import { catalog, examples, groups, match } from "./catalog";
+import { examples } from "./papers";
+import { catalog, groups, match } from "./catalog";
 import { lanes } from "./taxonomy";
 import { questions } from "./questions";
-import { arg, integer, Problem, resolveDataset, type Args } from "./protocol";
+import { arg, integer, Problem, resolveDataset, type Args, checkPublicText } from "./protocol";
 import { digest } from "./auth";
 import { reviewCounts } from "./review-counts";
 import { normalizeCheck, normalizeGroup } from "./taxonomy";
@@ -143,6 +144,7 @@ export async function explore(a: Args) {
   };
 }
 export async function review(owner: string, a: Args) {
+  checkPublicText(a);
   const id = required(a, "id"),
     revision = integer(a.revision, 0, 1, 1e9);
   if (!revision) throw new Problem("请指定复核的版本。");

@@ -1,6 +1,6 @@
 // All writes below go to the in-memory D1 adapter.
 const assert = require("node:assert/strict");
-const { load } = require("./sqlite.cjs");
+const { load, asMember } = require("./sqlite.cjs");
 const { currentDataset, lookup, snapshot } = load("lib/catalog");
 const { mission } = load("lib/mission");
 const { save, get, list, remove } = load("lib/records");
@@ -12,10 +12,9 @@ const retired = require("../catalog/retired.json");
 async function accounts() {
   const account = load("app/api/account/route"), pair = load("app/api/pair/route");
   const { writer, digest } = load("lib/auth");
-  const request = (uid, input, headers={}, method=input ? "POST":"GET") => new Request("https://test/api", {
+  const request = (uid, input, headers={}, method=input ? "POST":"GET") => asMember(uid, "https://test/api", {
     method, headers: {
       "content-type":"application/json",
-      ...(uid ? {"oai-authenticated-user-id":uid} : {}),
       ...headers,
     }, body:input ? JSON.stringify(input) : undefined
   });

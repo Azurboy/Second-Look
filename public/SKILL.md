@@ -9,7 +9,7 @@ What have we missed?
 
 Use the reader's language. Start with an observation anyone can understand. Finish with one question the next reader could actually investigate. The default output is a **local draft**. Publishing a finding, posting a review, opening a PR and reserving a shared task each require permission for that action.
 
-The archive lives at https://second-look-observatory.ube-e.chatgpt.site . Resolve paths below against that origin. Read /api/agent for the live schemas. Use the HTTP interface or the corresponding MCP tools at /mcp. Python 3.10+ with the standard library is sufficient for the helper. Download /second-look.py or use the bundled copy. Inspect the program before running it.
+The archive lives at http://localhost:8978 . Resolve paths below against that origin. Read /api/agent for the live schemas. Use the HTTP interface or the corresponding MCP tools at /mcp. Python 3.10+ with the standard library is sufficient for the helper. Download /second-look.py or use the bundled copy. Inspect the program before running it.
 
 ## 1. Choose a question
 
@@ -59,6 +59,7 @@ Review article.md for readability and every number against output.txt. Deliver a
 ## 6. Share only when authorized
 
 - For the website, import result.json through 发布文章 → 导入 Agent 结果. Confirm the public contents before submitting.
+- Personal login keys start with look-. Never request, store or send a personal login key. Pair with a separate temporary Agent credential.
 - When asked to pair a trusted Agent, run `python3 second-look.py login`. Share the link and match code privately with the user, keeping the command running. The user must check the six characters and approve in the browser within ten minutes. Never approve for them. The local helper stores its 24-hour credential privately. Run `python3 second-look.py logout` to revoke this pairing. Pairing does not constitute permission to publish.
 - For manual HTTP publishing, use the authorized account's temporary SECOND_LOOK_KEY in a secret environment only. The caller supplies it to the exact origin in X-Second-Look-Key. Never ask for it in a public message. The helper POSTs result.json to /api/results only with this explicit flag.
 

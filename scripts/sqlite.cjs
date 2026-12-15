@@ -27,6 +27,7 @@ function load(file) {
   if (file.startsWith("node:")) return require(file);
   if (file === "cloudflare:workers") return { env: { DB } };
   if (file.endsWith(".json")) return JSON.parse(readFileSync(file, "utf8"));
+  file = path.resolve(file);
   if (loaded[file]) return loaded[file];
   const { outputText } = ts.transpileModule(readFileSync(file + ".ts", "utf8"), {
     compilerOptions: {
@@ -40,4 +41,7 @@ function load(file) {
   new Function("exports", "require", outputText)(exports, imp);
   return (loaded[file] = exports);
 }
-module.exports = { load, db };
+function asMember(user, url, options) {
+  return load("lib/auth").identify(new Request(url, options), user || "");
+}
+module.exports = { load, db, asMember };

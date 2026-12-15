@@ -54,7 +54,11 @@ export async function article(req: Request) {
     const path = linkFor(r.id, version),
       raw = "/api/results?id=" + encodeURIComponent(r.id) + "&revision=" + version;
     const links = "/#result/" + encodeURIComponent(r.id) + "/" + version;
-    const text = r.article || draft(r);
+    // Keep the receipt-bound JSON intact. Repoint old links only in the reader.
+    const original = r.article || draft(r);
+    const text = r.community
+      ? original.replace(/https:\/\/second-look-observatory\.ube-e\.chatgpt\.site(?=\/(?:data|articles)\/)/g, url.origin)
+      : original;
     const ver = r.verification;
     const foot = [
       source.credit,

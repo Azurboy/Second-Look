@@ -401,7 +401,7 @@ export function EntryPanel({
               导出 JSON
             </button>
           </div>
-          <p className="hint">修订会保留旧版。请先导出 JSON，再登录或离开页面。</p>
+          <p className="hint">修订会保留旧版。离开页面前可导出 JSON 保存草稿。</p>
         </form>
       )}
       {error && (

@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { digest, viewer, writer, requireJSON } from "../../../lib/auth";
+import { digest, viewer, viewerName, writer, requireJSON } from "../../../lib/auth";
 import { currentDataset } from "../../../lib/catalog";
 import { body, failure, Problem, resolveDataset } from "../../../lib/protocol";
 
@@ -13,14 +13,7 @@ async function profile(req: Request, owner: string) {
     .bind(owner)
     .all<{ dataset: string }>();
   const saved = [...new Set(list.results.flatMap(({ dataset }) => currentDataset(dataset)?.id || []))];
-  let name = req.headers.get("oai-authenticated-user-full-name") || "";
-  if (req.headers.get("oai-authenticated-user-full-name-encoding") === "percent-encoded-utf-8") {
-    try {
-      name = decodeURIComponent(name);
-    } catch {
-      name = "";
-    }
-  }
+  const name = viewerName(req);
   return Response.json(
     { signedIn: true, name: name.trim().slice(0, 60) || "研究者 " + (await digest(owner)).slice(0, 5), saved },
     { headers },

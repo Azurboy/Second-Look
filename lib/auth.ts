@@ -4,12 +4,14 @@ export async function digest(s: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, "0")).join("");
 }
-export function viewer(req: Request) {
-  return (
-    req.headers.get("oai-authenticated-user-id") ||
-    (process.env.NODE_ENV === "development" ? "development-only" : "")
-  );
+// Trusted adapters attach an identity after session validation. No HTTP header is an identity.
+const identities = new WeakMap<Request, { id: string; name: string }>();
+export function identify(req: Request, id: string, name = "") {
+  identities.set(req, { id, name });
+  return req;
 }
+export const viewer = (req: Request) => identities.get(req)?.id || "";
+export const viewerName = (req: Request) => identities.get(req)?.name || "";
 export async function writer(req: Request, accountOnly = false) {
   if (req.headers.get("sec-fetch-site") === "cross-site")
     throw new Problem("请使用本站或已授权的客户端提交。", 403);

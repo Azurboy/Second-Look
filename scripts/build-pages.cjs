@@ -4,6 +4,8 @@ const assert = require("node:assert/strict");
 const { load } = require("./sqlite.cjs");
 const { parseCSV } = load("lib/csv");
 
+if(process.env.GITHUB_WORKFLOW === "Deploy Pages" && !load("lib/links").service.startsWith("https://"))
+  throw new Error("Set the independent HTTPS origin before updating the public mirror.");
 const out = "dist-pages";
 require("./retired.cjs")(out);
 const index = out + "/index.html";

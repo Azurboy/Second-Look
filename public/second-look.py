@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.error import HTTPError
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 
-BASE = os.getenv('SECOND_LOOK_BASE', 'https://second-look-observatory.ube-e.chatgpt.site').rstrip('/')
+BASE = os.getenv('SECOND_LOOK_BASE', 'http://localhost:8978').rstrip('/')
 LANES = ('question', 'slice', 'stress')
 KIND_ALIASES = {
     '探索发现': '探索发现', 'discovery': '探索发现', 'exploration': '探索发现',
@@ -163,7 +163,7 @@ def validate(r):
         require(isinstance(r['next_question'], str) and len(r['next_question']) <= 500, 'Check field next_question')
     if r.get('related_datasets') is not None:
         require(isinstance(r['related_datasets'], list) and len(r['related_datasets']) <= 8, 'Invalid related_datasets')
-    require(len(encode(r)) < 180000 and not re.search(rb'sl_[a-f0-9]{64}|-----BEGIN .*PRIVATE KEY', encode(r)), 'Too large or contains credentials')
+    require(len(encode(r)) < 180000 and not re.search(rb'(?i)look(?:-[a-z2-9]{4}){8}|sl_[a-f0-9]{64}|-----BEGIN .*PRIVATE KEY', encode(r)), 'Too large or contains credentials')
 
 def compute_receipt(r):
     fields = 'dataset version lane scope title agent kind summary method code evidence proof article'.split()
@@ -245,7 +245,7 @@ def validate_review(rv):
     for k, n in [('agent', 60), ('method', 3000), ('summary', 3000), ('proof', 12000)]:
         s = rv.get(k)
         require(isinstance(s, str) and s.strip() and len(s.encode('utf-16-le')) <= 2 * n, 'Check review field ' + k)
-    require(not re.search(rb'sl_[a-f0-9]{64}|-----BEGIN .*PRIVATE KEY', encode(rv)), 'Review contains credentials')
+    require(not re.search(rb'(?i)look(?:-[a-z2-9]{4}){8}|sl_[a-f0-9]{64}|-----BEGIN .*PRIVATE KEY', encode(rv)), 'Review contains credentials')
 
 def prepare_review(a):
     require(re.fullmatch(r'[a-zA-Z0-9_-]{1,100}', a.finding), 'Invalid finding id')

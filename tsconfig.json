@@ -12,5 +12,5 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": ["app/**/*.ts", "app/**/*.tsx", "lib/**/*.ts", "frontend.tsx", "env.d.ts"]
+  "include": ["app/**/*.ts", "app/**/*.tsx", "lib/**/*.ts", "worker.ts", "frontend.tsx", "env.d.ts"]
 }

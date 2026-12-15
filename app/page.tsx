@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { ChevronDown, Download, Plus, Search, Telescope, X, SlidersHorizontal } from "lucide-react";
 import { AccountButton, AccountPanel, PairPanel, SavedWelcome } from "./components/Account";
+import { SignInPanel } from "./components/SignInPanel";
 import { Session, useCollection } from "./session";
 import { regionOf, placeOf, type Region } from "../lib/geography";
 import { Observatory, IndexList, RegionFilter } from "./components/Observatory";
@@ -20,6 +21,7 @@ const views = ["探索地图", "研究文章", "我的收藏", "研究进度", "
 const routes = ["map", "results", "saved", "progress", "list"];
 
 export default function Page() {
+  const [login,signIn] = useState(false);
   const [initialized, markReady] = useState(false);
   const [view, show] = useState(0),
     [popup, setPopup] = useState<Panel | null>(null),
@@ -105,11 +107,20 @@ export default function Page() {
       }
     }
     read();
+    const showLogin = () => signIn(true);
+    const url = new URL(location.href);
+    if (!isPages && url.searchParams.get("login") === "1") {
+      url.searchParams.delete("login");
+      history.replaceState(null, "", url);
+      showLogin();
+    }
+    window.addEventListener("second-look-login",showLogin);
     markReady(true);
     window.addEventListener("hashchange", read);
     window.addEventListener("keydown", keys);
     return () => {
       window.removeEventListener("hashchange", read);
+      window.removeEventListener("second-look-login",showLogin);
       window.removeEventListener("keydown", keys);
     };
   }, []);
@@ -448,6 +459,7 @@ export default function Page() {
       ) : (
         toast
       )}
+      {login && <SignInPanel refresh={retry} close={()=>signIn(false)} />}
     </Session.Provider>
   );
 }

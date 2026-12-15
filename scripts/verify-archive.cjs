@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { readFileSync, existsSync } = require("node:fs");
-const { load, db } = require("./sqlite.cjs");
+const { load, db, asMember } = require("./sqlite.cjs");
 const { parseCSV, splitCSVRecords, formatCSV } = load("lib/csv");
 const { makePlot, reading, tableFor } = load("lib/plots");
 const { verificationMission, parseReviewImport } = load("lib/verification");
@@ -12,9 +12,8 @@ const rpc = async (method, params = {}, user = "owner") =>
   (
     await (
       await mcp.POST(
-        new Request("https://example.test/mcp", {
+        asMember(user, "https://example.test/mcp", {
           method: "POST",
-          headers: { "oai-authenticated-user-id": user },
           body: JSON.stringify({ jsonrpc: "2.0", method, id: 1, params }),
         }),
       )
@@ -27,9 +26,9 @@ async function invoke(name, args, user) {
 }
 const req = (method, data, user = "owner", search = "") =>
   api[method](
-    new Request("https://example.test/api/results" + search, {
+    asMember(user, "https://example.test/api/results" + search, {
       method,
-      headers: { "Content-Type": "application/json", "oai-authenticated-user-id": user },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     }),
   );
@@ -62,7 +61,10 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
     feed = load("app/api/feed/route");
   const first = await articleAPI.GET(new Request("https://test/articles/paper-berkeley?v=1"));
   assert.equal(first.status, 200);
-  assert.ok((await first.text()).includes("41.73%"));
+  const firstHTML = await first.text();
+  assert.ok(firstHTML.includes("41.73%"));
+  assert.ok(firstHTML.includes("https://test/data/berkeley."));
+  assert.ok(!firstHTML.includes("chatgpt.site"));
   const bridge = load("app/api/public/route");
   const remoteRead = q => bridge.GET(new Request("https://test/api/public?"+q, {
     headers:{"oai-authenticated-user-id":"owner",Origin:"https://azurboy.github.io"}
@@ -268,9 +270,9 @@ const read = (q, headers = {}) => dataAPI.GET(new Request("https://test/api/data
   assert.equal(v1.status, 404);
   const test = (module, method, args, uid = "reader", extra = {}) =>
     load("app/api/" + module + "/route")[method](
-      new Request("https://test/api/" + module, {
+      asMember(uid, "https://test/api/" + module, {
         method,
-        headers: { "oai-authenticated-user-id": uid, "Content-Type": "application/json", ...extra },
+        headers: { "Content-Type": "application/json", ...extra },
         body: method === "GET" ? undefined : JSON.stringify(args),
       }),
     );

@@ -12,10 +12,10 @@ const envVar = (key: string): string => {
 export const repository =
   envVar("VITE_SECOND_LOOK_REPO") || envVar("SECOND_LOOK_REPO") || "https://github.com/Azurboy/Second-Look";
 
-export const service = (
+const serviceOrigin = (
   envVar("VITE_SECOND_LOOK_ORIGIN") ||
   envVar("SECOND_LOOK_ORIGIN") ||
-  "https://second-look-observatory.ube-e.chatgpt.site"
+  "http://localhost:8978"
 ).replace(/\/+$/, "");
 
 export const pagesOrigin = (
@@ -32,10 +32,12 @@ export function allowedPublicOrigins(): string[] {
   return Array.from(new Set([pagesOrigin, ...extra]));
 }
 
-export const isPages =
+const isPagesMirror = () =>
   typeof document !== "undefined" && !!document.querySelector('meta[name="second-look-pages"]');
+export const isPages = isPagesMirror();
+export const service = !isPages && typeof window !== "undefined" ? window.location.origin : serviceOrigin;
 export const fullTable = (path: string, origin = service) =>
-  isPages ? new URL("." + path, document.baseURI).href : origin.replace(/\/$/, "") + path;
+  isPagesMirror() ? new URL("." + path, document.baseURI).href : origin.replace(/\/$/, "") + path;
 export const asset = (path: string) => (isPages ? "." + path : path);
 export const hosted = (path: string) => (isPages ? service + path : path);
 export const publicAPI = (path: string) => {

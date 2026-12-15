@@ -1923,3 +1923,26 @@ dialog::backdrop {
     animation: none !important;
   }
 }
+
+/* Account access can open above a paper or an unfinished submission. */
+dialog:has(.signInPanel) { max-width: min(468px, 94vw); }
+.signInPanel .symbol { width: 51px; height: 44px; }
+.signInPanel h2 { margin: 16px 0 12px; font: 600 27px/1.4 var(--serif); }
+.signInPanel p { font-size: 15px; color: var(--muted); }
+.signInPanel label { display: block; font-size: 14px; }
+.signInPanel input, .keyBox {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  background: transparent;
+  border-radius: 8px;
+  margin: 8px 0 22px;
+  padding: 13px;
+  font-size: 16px;
+}
+.keyBox code { user-select: all; overflow-wrap: anywhere; line-height: 1.6; }
+.keyBox button { flex-shrink: 0; }
+.signInPanel p[role=alert] { color: var(--red); margin-bottom: 0; }
