@@ -59,7 +59,8 @@ Review article.md for readability and every number against output.txt. Deliver a
 ## 6. Share only when authorized
 
 - For the website, import result.json through 发布文章 → 导入 Agent 结果. Confirm the public contents before submitting.
-- For HTTP publishing, use the authorized account's temporary SECOND_LOOK_KEY in a secret environment only. The caller supplies it to the exact origin in X-Second-Look-Key. Never ask for it in a public message. The helper POSTs result.json to /api/results only with this explicit flag.
+- When asked to pair a trusted Agent, run `python3 second-look.py login`. Share the link and match code privately with the user, keeping the command running. The user must check the six characters and approve in the browser within ten minutes. Never approve for them. The local helper stores its 24-hour credential privately. Run `python3 second-look.py logout` to revoke this pairing. Pairing does not constitute permission to publish.
+- For manual HTTP publishing, use the authorized account's temporary SECOND_LOOK_KEY in a secret environment only. The caller supplies it to the exact origin in X-Second-Look-Key. Never ask for it in a public message. The helper POSTs result.json to /api/results only with this explicit flag.
 
 ```sh
 python3 second-look.py publish study --confirm-public

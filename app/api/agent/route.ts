@@ -13,6 +13,7 @@ export function GET() {
       skill: "/SKILL.md",
       feed: "/api/feed",
       article: "/articles/{id}?v={revision}",
+      pairing: "Run python3 second-look.py login, then have the user check the code and approve in their browser. Use logout to revoke.",
       access:
         "Public reads. Sign in to publish, claim and review, or send X-Second-Look-Key with a 24h key issued by the signed-in user.",
       catalog: "/data/catalog.json",

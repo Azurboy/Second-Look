@@ -4,7 +4,10 @@ import { lookup, type Dataset, type Finding, type RecordInput } from "../lib/cat
 import type { VerificationSummary } from "../lib/taxonomy";
 
 export type Panel =
-  | { type: "guide" }
+  | { type: "guide"; access?:boolean }
+  | { type: "account" }
+  | { type: "save"; d:Dataset }
+  | { type: "pair"; issued:number; fingerprint:string }
   | { type: "data"; d: Dataset; index?: number; atlas?: boolean }
   | { type: "finding"; id: string; revision?: number }
   | { type: "new"; question?: string; d?: Dataset; index?: number; r?: Finding; parent?: { id: string; revision: number; question?: string } };
@@ -92,7 +95,7 @@ export async function call<T = { id: string }>(
     credentials: isPages ? "omit" : "same-origin",
     signal,
     method,
-    cache: path.startsWith("/api/results") ? "no-store" : "default",
+    cache: path === "/api/account" || path.startsWith("/api/results") ? "no-store" : "default",
     headers: body ? { "Content-Type": "application/json" } : {},
     body: body ? JSON.stringify(body) : undefined,
   });

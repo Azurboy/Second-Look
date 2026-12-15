@@ -58,12 +58,8 @@ body:before {
 .mast nav [aria-current]:after {
   background: var(--red);
 }
-.mast .repoLink span {
-  display: none;
-}
 .mast .guide:hover,
-.mast nav button:hover,
-.mast .repoLink:hover {
+.mast nav button:hover {
   color: var(--red);
 }
 .mast .guide svg {
@@ -92,12 +88,10 @@ body:before {
 .finder,
 .discipline,
 .regions,
-.mapCaption,
 .geoCaption,
 .geoDetails,
 .carousel,
 .mapTools,
-.mapTools span,
 .specimenActions,
 .localIndex > div,
 .indexTools,
@@ -189,17 +183,6 @@ body:before {
   height: 6px;
   background: currentColor;
   border-radius: 50%;
-}
-.mapCaption {
-  color: var(--muted);
-  font-size: 12px;
-  gap: 10px;
-  justify-content: space-between;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-.mapCaption a {
-  color: inherit;
 }
 footer.wrap {
   margin: 0 auto;
@@ -620,11 +603,6 @@ footer.wrap {
   color: var(--muted);
   gap: 6px;
 }
-.mapTools span {
-  font-size: 13px;
-  gap: 7px;
-  margin-right: 9px;
-}
 .mapTools button {
   width: 34px;
   height: 34px;
@@ -986,9 +964,6 @@ footer.wrap {
   .carousel .shuffle {
     gap: 4px;
   }
-  .mapCaption {
-    flex-wrap: wrap;
-  }
   .indexGrid {
     grid-template-columns: minmax(0, 2fr) 1fr 0.86fr 0.6fr 100px;
   }
@@ -1146,12 +1121,6 @@ footer.wrap {
     font-size: 14px;
     gap: 3px;
   }
-  .mast .repoLink {
-    min-width: 0;
-  }
-  .mast .repoLink svg {
-    width: 18px;
-  }
   .mast .top {
     grid-template-rows: 58px 40px;
   }
@@ -1263,9 +1232,6 @@ footer.wrap {
     top: -4%;
     font-size: 12px;
   }
-  .mapCaption {
-    padding: 12px 0;
-  }
   footer.wrap {
     gap: 12px;
   }
@@ -1324,14 +1290,8 @@ footer.wrap {
     width: 35px;
     height: 35px;
   }
-  .mapTools span {
-    font-size: 12px;
-  }
 }
 @media (max-width: 415px) {
-  .mast .repoLink {
-    display: none;
-  }
   .mast .guide svg {
     display: none;
   }
@@ -1376,21 +1336,6 @@ footer.wrap {
     justify-items: center;
     line-height: 1.2;
     gap: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .specimenBody {
-    animation: printIn 0.26s ease-out;
-  }
-  @keyframes printIn {
-    from {
-      opacity: 0.65;
-      transform: translateY(3px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 }
 .backEarth {
@@ -1521,5 +1466,460 @@ footer.wrap {
   }
   .globeZone {
     padding-bottom: 68px;
+  }
+}
+
+/* Account and pairing */
+.mast .accountLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  min-height: 36px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.mast .personal {
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid #20494a45;
+  background: #e9ede5;
+  color: var(--ink);
+  font: 600 17px var(--serif);
+}
+.mast .personal:hover {
+  border-color: currentColor;
+}
+.welcome {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 64px 25px;
+}
+main > .welcome {
+  align-content: center;
+  min-height: 64svh;
+}
+.welcome .plate {
+  width: 120px;
+  height: 120px;
+  mix-blend-mode: multiply;
+}
+.welcome .plate img {
+  max-height: none;
+}
+.welcome h2 {
+  margin-right: 0;
+}
+.dialogBody h2 {
+  font-family: var(--serif);
+  letter-spacing: 0.01em;
+}
+.dialogBody .close {
+  border-radius: 50%;
+  color: var(--muted);
+}
+.dialogBody .close:hover {
+  background: #20494a0e;
+}
+dialog {
+  border-radius: 12px;
+  box-shadow: 0 20px 90px #15231a29;
+}
+dialog::backdrop {
+  background: #13222254;
+  backdrop-filter: blur(6px);
+}
+.dialogBody .tabs button.on {
+  border-color: var(--red);
+}
+.dialogBody .tabs + pre,
+.dialogBody pre {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f1f0e9;
+}
+.dialogBody .buttons :is(.primary, .secondary) {
+  border-radius: 24px;
+}
+@media (max-width: 650px) {
+  dialog {
+    border-radius: 16px 16px 0 0;
+  }
+}
+.welcome .symbol,
+.accountPanel .symbol {
+  width: 58px;
+  height: 58px;
+}
+.welcome h2,
+.accountPanel h2,
+.pairPanel h2 {
+  font: 600 30px/1.35 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.welcome .primary {
+  min-height: 44px;
+  border-radius: 30px;
+  margin-top: 6px;
+  padding: 0 22px;
+}
+.accountPanel h2,
+.pairPanel h2 {
+  margin: 12px 0 24px;
+}
+.accountPanel > :is(button, a):not(.primary) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: start;
+  min-height: 58px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.accountPanel :is(small, svg:last-child) {
+  margin-left: auto;
+  color: var(--muted);
+}
+.legacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.manualKey {
+  margin: 28px 0 20px;
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+}
+.manualKey summary {
+  cursor: pointer;
+  font-size: 15px;
+}
+.manualKey button {
+  margin: 0 6px 6px 0;
+}
+.pairPanel > svg {
+  width: 34px;
+  height: 34px;
+  color: var(--red);
+}
+.pairCode {
+  display: block;
+  letter-spacing: 0.2em;
+  font: 500 32px/2 var(--mono);
+  color: var(--red);
+  border-block: 1px solid var(--line);
+}
+
+/* Ink, paper and map controls */
+.mast .brand {
+  letter-spacing: -1.35px;
+}
+.mast .symbol {
+  width: 41px;
+  height: 41px;
+}
+.mast .guide svg {
+  width: 20px;
+  height: 20px;
+}
+.mast .topActions {
+  gap: clamp(14px, 1.55vw, 28px);
+}
+.mast .primary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #24454960;
+  padding: 0 14px;
+}
+.mast .primary:hover {
+  border-color: var(--ink);
+  background: #23464608;
+}
+.specimenActions .primary {
+  padding: 0 22px 0 25px;
+  gap: 14px;
+}
+.specimenActions .save.marked {
+  background: #b9462e0a;
+  border-color: #b9462e65;
+}
+.geoCaption svg,
+.specimenActions svg,
+.mast svg:not(.symbol),
+.carousel svg {
+  stroke-width: 1.6;
+}
+.mapMark i {
+  box-shadow: 0 1px 3px #132e354f;
+  background: #24484a;
+}
+.mapMark:is([aria-pressed="true"], :hover, :focus-visible) i {
+  background: #c54a2a;
+  box-shadow:
+    0 0 0 4px #c54a2a35,
+    0 0 0 9px #c54a2a18;
+}
+.leader b {
+  box-shadow: none;
+  padding: 6px 11px;
+  border-radius: 2px;
+}
+.terra {
+  box-shadow:
+    10px 23px 42px #3e504723,
+    2px 7px 14px #324d481c;
+}
+.mapTools {
+  gap: 0;
+  border: 1px solid #274b4b42;
+  border-radius: 30px;
+  padding: 2px;
+  background: #faf9f4;
+}
+.mapTools button {
+  border: none;
+  background: transparent;
+}
+.mapTools button:hover:enabled {
+  background: #2445490d;
+}
+.mapTools button:disabled {
+  opacity: 0.36;
+}
+.mapTools button:last-child {
+  position: relative;
+  margin-left: 7px;
+}
+.mapTools button:last-child::before {
+  content: "";
+  position: absolute;
+  height: 15px;
+  left: -4px;
+  width: 1px;
+  background: var(--line);
+}
+.sphereBox[data-moving="true"] :is(.leader, .mapMark span) {
+  opacity: 0;
+}
+@media (max-width: 1150px) {
+  .mast .topActions {
+    gap: 12px;
+  }
+  .mast .top {
+    column-gap: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .mast .top {
+    column-gap: 4px;
+  }
+  .mast .symbol {
+    width: 32px;
+    height: 32px;
+  }
+  .mast .topActions {
+    gap: 10px;
+  }
+  .mast .primary {
+    padding: 0 10px;
+  }
+  .mapTools {
+    width: fit-content;
+  }
+}
+@media (max-width: 510px) {
+  .mast .guide svg,
+  .mast .accountLink svg {
+    display: none;
+  }
+  .mast .accountLink {
+    font-size: 13px;
+  }
+  .mast .topActions {
+    gap: 10px;
+  }
+  .mast .personal {
+    width: 30px;
+    min-height: 30px;
+  }
+  .mast .brand {
+    font-size: 23px;
+  }
+}
+@media (max-width: 380px) {
+  .mast .brand {
+    font-size: 20px;
+    gap: 3px;
+  }
+  .mast .symbol {
+    width: 26px;
+    height: 26px;
+  }
+  .mast .primary {
+    padding: 0 6px;
+  }
+  .mast .topActions {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(0.22, 0.72, 0.17, 1);
+  }
+  .specimenBody > :not(.specimenArt),
+  .localIndex,
+  .welcome,
+  .topicSphere,
+  .starAtlas {
+    animation: revealInk 0.42s var(--settle) backwards;
+  }
+  .specimenBody h1 {
+    animation-delay: 35ms;
+  }
+  .specimenBody p {
+    animation-delay: 60ms;
+  }
+  .specimenBody .geoDetails {
+    animation-delay: 85ms;
+  }
+  .specimenBody .specimenActions {
+    animation-delay: 110ms;
+  }
+  .specimenArt .plate img {
+    animation: unveilPlate 0.62s var(--settle) backwards;
+  }
+  dialog[open] {
+    animation: openFolio 0.36s var(--settle) both;
+  }
+  dialog[open]::backdrop {
+    animation: veil 0.28s ease-out both;
+  }
+  .sphereBox[data-moving="false"] .leader i {
+    transform-origin: left;
+    animation: leaderLine 0.24s var(--settle) backwards;
+  }
+  .sphereBox[data-moving="false"] .leader b {
+    animation: revealInk 0.32s 0.08s var(--settle) backwards;
+  }
+  .sphereBox[data-moving="false"] .mapMark.labelled span {
+    animation: veil 0.32s ease-out;
+  }
+  .sphereBox[data-moving="false"] .mapMark[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #c54a2aba;
+    border-radius: 50%;
+    animation: locate 0.96s var(--settle) both;
+  }
+  .satellite img,
+  .mapMark i,
+  .save svg,
+  .primary svg,
+  .carousel svg,
+  .mast .symbol,
+  .mapTools svg {
+    transition:
+      transform 0.36s var(--settle),
+      color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .mapMark:hover i,
+  .mapTools button:enabled:hover svg,
+  .save:hover svg {
+    transform: scale(1.13);
+  }
+  .save.marked svg {
+    animation: saveMark 0.42s var(--settle);
+  }
+  .satellite:hover img {
+    transform: translateY(-4px) rotate(5deg) scale(1.06);
+  }
+  .specimenActions .primary:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .carousel button:first-child:hover svg {
+    transform: translateX(-3px);
+  }
+  .carousel button:nth-child(3):hover svg {
+    transform: translateX(3px);
+  }
+  .carousel .shuffle:hover svg {
+    transform: rotate(18deg);
+  }
+  .brand:hover .symbol {
+    transform: scale(1.07);
+  }
+  .mast nav [aria-current]::after {
+    animation: leaderLine 0.32s var(--settle);
+  }
+  @keyframes unveilPlate {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.96) rotate(-2deg);
+    }
+  }
+  @keyframes revealInk {
+    from {
+      opacity: 0;
+      translate: 0 7px;
+    }
+  }
+  @keyframes openFolio {
+    from {
+      opacity: 0;
+      translate: 0 15px;
+      scale: 0.986;
+    }
+  }
+  @keyframes veil {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes leaderLine {
+    from {
+      scale: 0 1;
+      opacity: 0;
+    }
+  }
+  @keyframes locate {
+    from {
+      scale: 0.7;
+      opacity: 0.9;
+    }
+    to {
+      scale: 2.6;
+      opacity: 0;
+    }
+  }
+  @keyframes saveMark {
+    0% {
+      transform: scale(0.72);
+    }
+    50% {
+      transform: scale(1.18);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

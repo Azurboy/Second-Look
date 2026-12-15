@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Second Look. Inspect inputs, create portable articles and package independent reviews. Never runs downloaded code."""
-import argparse, csv, hashlib, io, json, os, re, sys
+import argparse, csv, hashlib, io, json, os, re, sys, secrets, tempfile, time
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.error import HTTPError
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 
@@ -43,16 +43,61 @@ def read(p):
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
-def request(path, data=None):
-    headers = {'User-Agent': 'second-look/3.1'}
-    if data is not None:
-        key = os.getenv('SECOND_LOOK_KEY', '')
-        require(re.fullmatch('sl_[a-f0-9]{64}', key), 'Set SECOND_LOOK_KEY in a private environment.')
+def credential_file():
+    return Path.home() / '.config' / 'second-look' / (sha(BASE.encode()) + '.json')
+
+def secure_origin():
+    url = urlsplit(BASE)
+    require(url.hostname and url.username is None and not url.path and not url.query and not url.fragment
+            and (url.scheme == 'https' or (url.scheme == 'http' and url.hostname in ('localhost', '127.0.0.1', '::1'))),
+            'Use an HTTPS site origin or a local development server.')
+
+def request(path, data=None, *, token=None, method=None):
+    headers = {'User-Agent': 'second-look/3.2'}
+    if data is not None or token is not None:
+        secure_origin()
+        key = token or os.getenv('SECOND_LOOK_KEY')
+        if not key and credential_file().exists():
+            key = read(credential_file())['key']
+        require(key and re.fullmatch('sl_[a-f0-9]{64}', key), 'Run second-look.py login first.')
         headers.update({'Content-Type': 'application/json', 'X-Second-Look-Key': key})
-    with build_opener(Direct).open(Request(BASE + path, data=data, headers=headers), timeout=35) as r:
+    with build_opener(Direct).open(Request(BASE + path, data=data, headers=headers, method=method), timeout=35) as r:
         b = r.read(24000001)
         require(len(b) <= 24000000, 'Response exceeded 24MB')
         return b
+
+def pairing(action):
+    secure_origin()
+    path = credential_file()
+    if path.exists():
+        saved = read(path)['key']
+        method = 'DELETE' if action == 'logout' else 'GET'
+        if json.loads(request('/api/pair', token=saved, method=method))['expires']:
+            print('本机 Agent 已配对。如需切换账号，请先运行 logout。')
+            return
+        path.unlink(missing_ok=True)
+    if action == 'logout':
+        print('本机已解除配对。环境变量 SECOND_LOOK_KEY 如有设置仍会优先使用。')
+        return
+    require(not os.getenv('SECOND_LOOK_KEY'), 'SECOND_LOOK_KEY is set. Unset it to use pairing.')
+    issued = int(time.time() * 1000)
+    key = 'sl_' + format(issued, '012x') + secrets.token_hex(26)
+    fingerprint = sha(key.encode())
+    print('请在 10 分钟内打开链接，核对配对码', fingerprint[-6:].upper(), '再授权。')
+    print(f'{BASE}/#pair/{issued}/{fingerprint}', flush=True)
+    deadline = time.monotonic() + 600
+    while time.monotonic() < deadline:
+        time.sleep(3)
+        expires = json.loads(request('/api/pair', token=key))['expires']
+        if expires:
+            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+                os.fchmod(f.fileno(), 0o600)
+                f.write(encode(dict(key=key, expires=expires)))
+            os.replace(f.name, path)
+            print('配对成功。24 小时内有效，运行 logout 可提前撤销。')
+            return
+    raise ValueError('配对已超时，请重新运行 login。')
 
 def get(path, **query):
     return json.loads(request('/api/' + path + '?' + urlencode(query)))
@@ -289,6 +334,8 @@ def publish_review(a):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cmd = cli.add_subparsers(dest='cmd', required=True)
+    cmd.add_parser('login', help='Pair this Agent with the website')
+    cmd.add_parser('logout', help='Revoke this pairing')
     ls = cmd.add_parser('list')
     ls.add_argument('query', nargs='?', default='')
     ls.add_argument('--cursor', type=int, default=0)
@@ -313,7 +360,9 @@ def main():
     rsend.add_argument('directory', type=Path)
     rsend.add_argument('--confirm-public', action='store_true')
     a = cli.parse_args()
-    if a.cmd == 'list':
+    if a.cmd in ('login', 'logout'):
+        pairing(a.cmd)
+    elif a.cmd == 'list':
         print(encode(get('map', q=a.query, cursor=a.cursor)).decode())
     elif a.cmd == 'prepare':
         prepare(a)

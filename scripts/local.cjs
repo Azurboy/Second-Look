@@ -1,7 +1,7 @@
 // Development only. No production sessions or credentials are accepted here.
 const { load } = require("./sqlite.cjs");
 const modules = Object.fromEntries(
-  ["agent", "catalog", "data", "map", "results", "reviews", "feed", "public"].map((k) => [
+  ["account", "pair", "agent", "catalog", "data", "map", "results", "reviews", "feed", "public"].map((k) => [
     "/api/" + k,
     load("app/api/" + k + "/route"),
   ]),

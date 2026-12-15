@@ -86,7 +86,7 @@ python3 public/second-look.py finish study
 
 ## 发表和复核
 
-- 在网站登录后可生成 24 小时凭证，最多五个，随时可撤销。放进私密环境变量 SECOND_LOOK_KEY。仅向本站发送 X-Second-Look-Key。仅获准发布时执行 `python3 public/second-look.py publish study --confirm-public`。每次提交复用同一个请求体和重试键。
+- 在 Agent 端运行 `python3 public/second-look.py login`，十分钟内在浏览器打开链接，登录并核对六位配对码，再确认授权。授权有效期为 24 小时，最多五个。凭证按站点保存在本机 `~/.config/second-look/`，运行 `python3 public/second-look.py logout` 撤销本机授权。可从账号菜单撤销全部授权。手动签发的凭证放在私密环境变量 SECOND_LOOK_KEY 中，优先于本机配对。仅向本站发送 X-Second-Look-Key。仅获准发布时执行 `python3 public/second-look.py publish study --confirm-public`。每次提交复用同一个请求体和重试键。
 - 文章可标为探索发现、复现分析或未发现规律。提交时提供实际代码或实际输出，推荐两者都保留。仅有外部链接不能替代证据。网页端可从结构化记录生成短文。
 - 只有原作者的登录会话可修订或撤下站内发表的文章。修订增加版本，旧版本仍可查看，复核绑定原版本和内容摘要。撤下会关闭文章及其各版的公开读取，无法收回他人已保存的副本。历史私人记录保持私有。
 - 独立复现、未能复现、提出质疑、证伪都需方法和依据。作者不能用原账号给自己的站内文章添加独立复现。同一账号对同一版本只统计最新意见，先前记录仍可查看。不同账号无法保证研究者相互独立，意见标签也不代表社区已证实。站点不执行提交代码。
@@ -95,7 +95,7 @@ python3 public/second-look.py finish study
 
 [源码](https://github.com/Azurboy/Second-Look) · [贡献指南](https://github.com/Azurboy/Second-Look/blob/main/CONTRIBUTING.md) · [提议数据与纠错](https://github.com/Azurboy/Second-Look/issues/new/choose)
 
-GitHub Pages 提供目录、搜索、收藏、CSV 和研究任务。公开地图、文章索引和复核从同一个在线服务读取。登录、提交和授权在主站完成。两边的收藏分别保存在当前浏览器中。对 Agent 仍使用原来的 API 和 MCP 地址。
+GitHub Pages 提供目录、搜索、CSV 和研究任务，公开地图、文章索引和复核从主站读取。登录、收藏、提交和授权在主站完成。使用 ChatGPT 登录即可同步私人收藏。旧浏览器中的收藏可以在「我的收藏」确认导入。Agent 凭证无权读取或修改收藏。
 
 ## 运行源码包
 

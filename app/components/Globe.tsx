@@ -23,7 +23,14 @@ const Stars = memo(function Stars() {
         const x = (83 + i * 569) % 740,
           y = (i * i * 173 + i * 293 + 17) % 620;
         return i % 16 ? (
-          <circle key={i} cx={x} cy={y} r={0.55 + (i % 6) * 0.13} fill="currentColor" opacity={0.18 + 0.09 * (i % 4)} />
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r={0.55 + (i % 6) * 0.13}
+            fill="currentColor"
+            opacity={0.18 + 0.09 * (i % 4)}
+          />
         ) : (
           <path key={i} d={"M" + x + " " + (y - 6) + "l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"} />
         );
@@ -37,7 +44,14 @@ function Sky({ id, ids, pick }: { id: string; ids: Set<string>; pick: PickIDs })
       <Stars />
       <svg viewBox="0 0 100 100" aria-hidden="true">
         {[17, 25, 33, 43, 47].map((r, i) => (
-          <ellipse key={r} cx="48" cy="48" rx={r} ry={r * 0.73} transform={"rotate(" + (-32 + i * 19) + " 48 48)"} />
+          <ellipse
+            key={r}
+            cx="48"
+            cy="48"
+            rx={r}
+            ry={r * 0.73}
+            transform={"rotate(" + (-32 + i * 19) + " 48 48)"}
+          />
         ))}
       </svg>
       {sky.map((a, i) => {
@@ -64,14 +78,14 @@ function Sky({ id, ids, pick }: { id: string; ids: Set<string>; pick: PickIDs })
           )
         );
       })}
-      <small>天体主题示意图 · 非实际星位</small>
+      <small>非实际星位</small>
     </div>
   );
 }
-function viewFor(id: string): Camera {
+function viewFor(id: string, zoom = 1): Camera {
   const a = pointFor(id);
-  if (!a) return { lon: 108, lat: 17, zoom: 1 };
-  return { lon: wrap(a.lon - 18), lat: clamp(a.lat - 13, -77, 77), zoom: 1 };
+  if (!a) return { lon: 108, lat: 17, zoom };
+  return { lon: wrap(a.lon - 18 / zoom), lat: clamp(a.lat - 13 / zoom, -90, 90), zoom };
 }
 export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: PickIDs }) {
   const [cam, set] = useState(() => viewFor(id)),
@@ -82,7 +96,16 @@ export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: P
   const section = useRef<HTMLDivElement>(null),
     canvas = useRef<HTMLCanvasElement>(null),
     frame = useRef(0);
-  const pointer = useRef<{ x: number; y: number; cam: Camera; id: number } | null>(null);
+  const pointer = useRef<{
+    x: number;
+    y: number;
+    cam: Camera;
+    id: number;
+    vx: number;
+    vy: number;
+    t: number;
+    queued: boolean;
+  } | null>(null);
   const ids = useMemo(() => new Set(data.map((d) => d.id)), [data]);
   const points = useMemo(
     () => anchors.map((a) => ({ ...a, ids: a.ids.filter((k) => ids.has(k)) })).filter((a) => a.ids.length),
@@ -141,57 +164,115 @@ export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: P
     const side = Math.round(Math.min(moving ? 430 : 1350, size * Math.min(devicePixelRatio || 1, 2)));
     if (side > 0) paint(canvas.current, texture, cam, side);
   }, [texture, cam, size, moving, stars]);
+  const destination = useRef<Camera | null>(null);
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function stop() {
     cancelAnimationFrame(frame.current);
+    destination.current = null;
+    pointer.current = null;
     move(false);
   }
   function fly(to: Camera) {
     stop();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !texture) {
+    const lon = wrap(to.lon - cam.lon),
+      lat = to.lat - cam.lat,
+      zoom = to.zoom - cam.zoom;
+    const angle = Math.hypot(lon, lat);
+    if (reduced() || !texture || angle + Math.abs(zoom) < 0.001) {
       set(to);
       return;
     }
+    const duration = zoom !== 0 && angle < 10 ? 310 : Math.min(960, 370 + 46 * Math.sqrt(angle));
     const start = performance.now();
+    destination.current = to;
     move(true);
     function tick(t: number) {
-      const f = clamp((t - start) / 620, 0, 1),
-        v = f * f * (3 - 2 * f);
-      set({
-        lon: wrap(cam.lon + v * wrap(to.lon - cam.lon)),
-        lat: cam.lat + v * (to.lat - cam.lat),
-        zoom: cam.zoom + v * (to.zoom - cam.zoom),
-      });
-      if (f < 1) frame.current = requestAnimationFrame(tick);
-      else move(false);
+      const f = clamp((t - start) / duration, 0, 1);
+      if (f >= 1) {
+        set(to);
+        move(false);
+        destination.current = null;
+        return;
+      }
+      const v = zoom !== 0 && angle < 10 ? 1 - (1 - f) ** 3 : f * f * f * (10 + f * (6 * f - 15));
+      set({ lon: wrap(cam.lon + v * lon), lat: cam.lat + v * lat, zoom: cam.zoom + v * zoom });
+      frame.current = requestAnimationFrame(tick);
     }
     frame.current = requestAnimationFrame(tick);
   }
   useEffect(() => {
     if (!stars && !thematic) fly(viewFor(id));
     else {
-      move(false);
+      stop();
       set(viewFor(id));
     }
     return () => cancelAnimationFrame(frame.current);
   }, [id, stars]);
   function turn(lon: number, lat: number) {
-    stop();
-    set({ ...cam, lon: wrap(cam.lon + lon), lat: clamp(cam.lat + lat, -90, 90) });
+    const base = destination.current || cam;
+    fly({ ...base, lon: wrap(base.lon + lon), lat: clamp(base.lat + lat, -90, 90) });
   }
   function zoom(change: number) {
-    stop();
-    set({ ...cam, zoom: clamp(cam.zoom + change, 1, 4) });
+    const base = destination.current || cam;
+    const target = clamp(base.zoom + change, 1, 4);
+    const focus = viewFor(id, base.zoom);
+    // Keep the selected marker in view, but respect a manually rotated camera.
+    fly(base.lon === focus.lon && base.lat === focus.lat ? viewFor(id, target) : { ...base, zoom: target });
   }
-  function release() {
-    pointer.current = null;
-    move(false);
+  function drag(e: React.PointerEvent) {
+    const p = pointer.current;
+    if (!p || p.id !== e.pointerId) return;
+    const dx = e.clientX - p.x,
+      dy = e.clientY - p.y;
+    if (!dx && !dy) return;
+    const dt = Math.max(5, e.timeStamp - p.t);
+    const factor = 138 / Math.max(1, size * p.cam.zoom);
+    const dxDeg = -dx * factor,
+      dyDeg = dy * factor;
+    const weight = 1 - Math.exp(-dt / 28);
+    p.vx += (dxDeg / dt - p.vx) * weight;
+    p.vy += (dyDeg / dt - p.vy) * weight;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    p.t = e.timeStamp;
+    p.cam = { ...p.cam, lon: wrap(p.cam.lon + dxDeg), lat: clamp(p.cam.lat + dyDeg, -90, 90) };
+    if (!p.queued) {
+      p.queued = true;
+      frame.current = requestAnimationFrame(() => {
+        p.queued = false;
+        move(true);
+        set(p.cam);
+      });
+    }
+  }
+  function release(e: React.PointerEvent) {
+    const p = pointer.current;
+    if (!p || p.id !== e.pointerId) return;
+    if (e.type === "pointerup") drag(e);
+    stop();
+    set(p.cam);
+    if (e.type !== "pointerup" || e.timeStamp - p.t > 75 || reduced()) return;
+    const speed = Math.hypot(p.vx, p.vy);
+    if (speed < 0.018) return;
+    const start = performance.now();
+    const distance = 155 * Math.min(1, 0.34 / (p.cam.zoom * speed));
+    move(true);
+    const { cam: origin, vx, vy } = p;
+    function coast(t: number) {
+      const decay = Math.exp(-Math.max(0, t - start) / 155);
+      const travel = distance * (1 - decay);
+      set({ ...origin, lon: wrap(origin.lon + vx * travel), lat: clamp(origin.lat + vy * travel, -90, 90) });
+      if (decay * distance * speed > 0.09) frame.current = requestAnimationFrame(coast);
+      else move(false);
+    }
+    frame.current = requestAnimationFrame(coast);
   }
   const shown = nodes.find((n) => n.ids.includes(id));
   const saturn = ids.has("saturn") && !stars && !thematic;
   return (
     <div className="globeZone">
       <Stars />
-      <div className="sphereBox" ref={section}>
+      <div className="sphereBox" data-moving={moving} ref={section}>
         <div aria-hidden="true" className="watchface" />
         <div aria-hidden="true" className="orbitPath" />
         {stars ? (
@@ -239,19 +320,18 @@ export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: P
                 if (!e.isPrimary || e.button !== 0 || (e.target as Element).closest("button")) return;
                 stop();
                 e.currentTarget.setPointerCapture(e.pointerId);
-                pointer.current = { x: e.clientX, y: e.clientY, cam, id: e.pointerId };
+                pointer.current = {
+                  x: e.clientX,
+                  y: e.clientY,
+                  cam,
+                  id: e.pointerId,
+                  vx: 0,
+                  vy: 0,
+                  t: e.timeStamp,
+                  queued: false,
+                };
               }}
-              onPointerMove={(e) => {
-                const p = pointer.current;
-                if (!p || p.id !== e.pointerId) return;
-                const factor = 138 / (size * p.cam.zoom);
-                move(true);
-                set({
-                  ...p.cam,
-                  lon: wrap(p.cam.lon - (e.clientX - p.x) * factor),
-                  lat: clamp(p.cam.lat + (e.clientY - p.y) * factor, -90, 90),
-                });
-              }}
+              onPointerMove={drag}
               onPointerUp={release}
               onPointerCancel={release}
               onLostPointerCapture={release}
@@ -307,6 +387,7 @@ export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: P
             {shown && !thematic && (
               <div
                 className="leader"
+                key={id}
                 data-flip={shown.x > 0.64}
                 data-low={shown.y < -0.74}
                 style={{ left: (shown.x + 1) * 50 + "%", top: (shown.y + 1) * 50 + "%" }}
@@ -337,10 +418,6 @@ export function Globe({ data, id, pick }: { data: Dataset[]; id: string; pick: P
       )}
       {!stars && !thematic && (
         <div className="mapTools">
-          <span>
-            <Rotate3d />
-            拖动旋转，点击标记
-          </span>
           <button disabled={cam.zoom <= 1} aria-label="缩小" title="缩小" onClick={() => zoom(-0.5)}>
             <Minus />
           </button>

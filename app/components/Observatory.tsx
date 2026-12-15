@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
+  ArrowUpRight,
   ArrowUp,
   ArrowUpDown,
   ChevronLeft,
@@ -8,7 +9,7 @@ import {
   Download,
   MapPin,
   Orbit,
-  Shuffle,
+  Dices,
   X,
 } from "lucide-react";
 import { asset } from "../../lib/links";
@@ -130,7 +131,7 @@ export function Observatory({ data, selected: d, pick, inspect, saved, toggle, f
             </div>
             <div className="specimenActions">
               <button className="primary" onClick={() => inspect(d)}>
-                查看档案
+                查看档案 <ArrowUpRight />
               </button>
               <SaveButton d={d} active={saved.includes(d.id)} toggle={() => toggle(d)} />
             </div>
@@ -159,7 +160,7 @@ export function Observatory({ data, selected: d, pick, inspect, saved, toggle, f
             disabled={data.length === 1}
             onClick={() => jump(at + 1 + Math.floor(Math.random() * (data.length - 1)))}
           >
-            <Shuffle />
+            <Dices />
             随机探索
           </button>
         </div>

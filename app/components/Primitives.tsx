@@ -1,15 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  Bookmark,
-  Check,
-  Clock,
-  Copy,
-  ShieldAlert,
-  ShieldCheck,
-  X,
-} from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Check, Clock, Copy, ShieldAlert, ShieldCheck, X } from "lucide-react";
+import { loginURL, useAccount } from "../session";
 import { asset } from "../../lib/links";
 import type { Dataset, Finding } from "../../lib/catalog";
 import type { VerificationSummary } from "../../lib/taxonomy";
@@ -114,7 +105,20 @@ export function SaveButton({ d, active, toggle }: { d: Dataset; active: boolean;
       aria-pressed={active}
       onClick={toggle}
     >
-      <Bookmark fill={active ? "currentColor" : "none"} />
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill={active ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeLinejoin="round"
+      >
+        <path d="M5 3.25A1.25 1.25 0 0 1 6.25 2h11.5A1.25 1.25 0 0 1 19 3.25V22l-7-4.75L5 22Z" />
+        <path
+          d="M12 5.1c.55 3.2 1.3 4 4.2 4.5-2.9.55-3.65 1.3-4.2 4.5-.55-3.2-1.3-3.95-4.2-4.5 2.9-.5 3.65-1.3 4.2-4.5Z"
+          stroke="none"
+          fill={active ? "var(--paper)" : "currentColor"}
+        />
+      </svg>
     </button>
   );
 }
@@ -160,21 +164,23 @@ export function Byline({ r, showUnverified = false }: { r: Finding; showUnverifi
 }
 
 export function SignIn() {
+  if (useAccount().signedIn) return null;
   return (
-    <a className="textlink" href="/signin-with-chatgpt?return_to=%2F%23guide" target="_top">
-      登录后可发布和复核 <ArrowUpRight />
+    <a className="textlink" href={loginURL(location.hash.slice(1))} target="_top">
+      用 ChatGPT 登录 <ArrowUpRight />
     </a>
   );
 }
 
 export function Brand() {
   return (
-    <svg className="symbol" viewBox="0 0 44 44" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.8" transform="rotate(36 22 22)">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <ellipse key={i} cx={14 + i * 4} cy="22" rx="9" ry="19" />
-        ))}
+    <svg className="symbol" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+      <g stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+        <path d="M2.5 24Q24 -2 45.5 24Q24 50 2.5 24Z" />
+        <circle cx="24" cy="24" r="12.8" />
       </g>
+      <path d="M24 14Q25 23 33.5 24Q25 25 24 34Q23 25 14.5 24Q23 23 24 14Z" fill="var(--red)" />
+      <circle cx="38" cy="9.2" r="3.4" fill="var(--red)" stroke="var(--paper)" strokeWidth="1.4" />
     </svg>
   );
 }

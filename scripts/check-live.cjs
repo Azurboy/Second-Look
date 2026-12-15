@@ -10,7 +10,7 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const read = url => execFileSync("curl", ["--fail", "--silent", "--show-error", "--max-time", "35",
   "--retry", "2", "-H", "Origin: " + new URL(pages).origin, url], {maxBuffer: 5000000});
 for (const base of process.argv.includes("--service") ? [service] : [service,pages]) {
-  for (const path of ["/data/catalog.json","/atlas/relief.jpg","/SKILL.md","/second-look.py","/second-look-skill.zip"]) {
+  for (const path of ["/data/catalog.json","/favicon.svg","/atlas/relief.jpg","/SKILL.md","/second-look.py","/second-look-skill.zip"]) {
     assert.equal(sha(read(base + path)), sha(readFileSync("public"+path)), base + path);
   }
   for (const id of ["wdi-demographics","barley","berkeley"]) {
@@ -19,6 +19,7 @@ for (const base of process.argv.includes("--service") ? [service] : [service,pag
   }
   console.log(base, archive.length, "catalogue, tools and CSV digests OK");
 }
+assert.deepEqual(JSON.parse(read(service + "/api/account")), {signedIn:false,saved:[]});
 const items = [];
 let cursor = 0;
 do {

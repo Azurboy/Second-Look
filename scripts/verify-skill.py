@@ -72,3 +72,24 @@ with tempfile.TemporaryDirectory() as folder:
     reject(lambda: api['publish_review'](ra), 'Changed since finish-review')
 
 print("Skill packaging, RFC 4180 CSV, independent review packaging, consent and integrity checks passed.")
+
+# Pairing stays local. No requests are made to a live site.
+from contextlib import redirect_stdout
+from unittest.mock import patch
+import os, re
+with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {'HOME':home, 'SECOND_LOOK_KEY':''}):
+    login = api['pairing']
+    path = api['credential_file']()
+    assert path.is_relative_to(home)
+    def paired(path, *, token, method='GET'):
+        assert path == '/api/pair' and re.fullmatch(r'sl_[a-f0-9]{64}', token)
+        return api['encode']({'expires': 0 if method == 'DELETE' else 86400000})
+    with patch.dict(login.__globals__, request=paired), patch('time.sleep'), redirect_stdout(io.StringIO()) as out:
+        login('login')
+        key = api['read'](path)['key']
+        assert key not in out.getvalue()
+        assert f"/#pair/{int(key[3:15], 16)}/{api['sha'](key.encode())}" in out.getvalue()
+        assert path.stat().st_mode & 0o777 == 0o600
+        login('logout')
+        assert not path.exists()
+print('Private CLI pairing, fingerprint and logout OK')

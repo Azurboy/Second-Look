@@ -9,7 +9,58 @@ const { investigation } = load("lib/serve");
 const { parseReviewImport, verificationMission } = load("lib/verification");
 const retired = require("../catalog/retired.json");
 
+async function accounts() {
+  const account = load("app/api/account/route"), pair = load("app/api/pair/route");
+  const { writer, digest } = load("lib/auth");
+  const request = (uid, input, headers={}, method=input ? "POST":"GET") => new Request("https://test/api", {
+    method, headers: {
+      "content-type":"application/json",
+      ...(uid ? {"oai-authenticated-user-id":uid} : {}),
+      ...headers,
+    }, body:input ? JSON.stringify(input) : undefined
+  });
+  const saved = async uid => (await (await account.GET(request(uid))).json()).saved;
+  const post = (uid,input,headers) => account.POST(request(uid,input,headers));
+  const item = {dataset:"cherry",saved:true};
+  const anonymous = await account.GET(request());
+  assert.match(anonymous.headers.get("cache-control"), /no-store/);
+  assert.deepEqual(await anonymous.json(),{signedIn:false,saved:[]});
+  assert.equal((await post("",item)).status,401);
+  assert.equal((await post("alice",item,{"sec-fetch-site":"cross-site"})).status,403);
+  assert.equal((await post("alice",item,{"content-type":"text/plain"})).status,415);
+  assert.equal((await post("alice",{...item,saved:"false"})).status,400);
+  for(let i=0;i<2;i++) assert.equal((await post("alice",item)).status,200);
+  assert.deepEqual(await saved("alice"),["cherry"]);
+  assert.deepEqual(await saved("bob"),[]);
+  assert.equal((await post("alice",{datasets:["whale","missing-dataset"]})).status,404);
+  assert.deepEqual(await saved("alice"),["cherry"]);
+  assert.equal((await post("alice",{datasets:["whale","cherry","sp-pop-totl"]})).status,200);
+  assert.equal((await post("alice",{...item,saved:false})).status,200);
+  assert.deepEqual((await saved("alice")).sort(),["wdi-demographics","whale"]);
+  const issued = Date.now(), token = "sl_"+issued.toString(16).padStart(12,"0")+"c".repeat(52);
+  const challenge = {issued,fingerprint:await digest(token)};
+  const headers = {"x-second-look-key":token};
+  const status = async () => (await (await pair.GET(request("",null,headers))).json()).expires;
+  assert.equal(await status(),0);
+  assert.equal((await pair.POST(request("",challenge))).status,401);
+  assert.equal((await pair.POST(request("alice",{...challenge,issued:issued-610000}))).status,410);
+  assert.equal((await pair.POST(request("alice",{...challenge,fingerprint:"bad"}))).status,400);
+  assert.equal((await pair.POST(request("alice",challenge))).status,200);
+  assert.ok((await status()) > issued+86300000);
+  assert.equal(await writer(request("",{},headers)),"alice");
+  assert.equal((await post("alice",item,headers)).status,403);
+  assert.equal((await pair.POST(request("alice",challenge,headers))).status,403);
+  assert.deepEqual(await (await account.GET(request("alice",null,headers))).json(),{signedIn:false,saved:[]});
+  assert.equal((await pair.POST(request("bob",challenge))).status,409);
+  assert.equal((await pair.DELETE(request("",null,headers,"DELETE"))).status,200);
+  assert.equal(await status(),0);
+  assert.equal((await pair.POST(request("alice",challenge))).status,409);
+  await assert.rejects(writer(request("",{},headers)),e=>e.status===401);
+  console.log("Private bookmarks, import, pairing approval, isolation, replay and revocation OK");
+}
+
 async function run() {
+  await accounts();
   const { anchors, sky, regionOf, pointFor } = load("lib/geography");
   const { project, cluster } = load("lib/globe");
   const assigned = [...anchors, ...sky].flatMap(a => a.ids);
